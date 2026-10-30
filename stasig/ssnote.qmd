@@ -362,4 +362,204 @@ $$\text{Var}(\hat{B}) \geq [I(\theta)^{-1}]_{22} = \frac{12\sigma^2}{N(N^2-1)}$$
 * 矩阵非对角线元素不为零（$I(\theta)_{12} \neq 0$），表明截距 $A$ 与线性趋势斜率 $B$ 的估计存在**耦合**。
 * 这种耦合导致单独估计 $A$ 时的方差下界（$\frac{2(2N-1)\sigma^2}{N(N+1)}$）高于已知 $B$ 时的理论下界（$\frac{\sigma^2}{N}$）。非对角项的大小决定了将 $A$ 与 $B$ 的变化趋势进行物理分离（分辨率）的极限能力——当 $N$ 越大时，耦合影响相对减弱，系统对两个参数的联合分辨能力显著提高。
 
-## 
+## ???
+
+### eg
+
+**经典线性观测模型（Classical Linear Model）下的最小方差无偏估计（MVUE）推导**，以及相关的**矩阵求导与正定矩阵性质**。
+
+---
+
+#### 一、 线性观测模型 (Linear Observation Model)
+
+1. 引例：高斯白噪声中的线性拟合
+
+考虑观测信号模型：
+
+
+$$x[n] = A + Bn + w[n], \quad n = 0, 1, \dots, N-1$$
+
+* **待估参数向量**：$\vec{\theta} = [A, B]^T \in \mathbb{R}^{2 \times 1}$（注：原笔记误写为 $\vec{H}=[A,B]^T$）。
+* **观测矩阵（已知确定性矩阵）**：
+
+$$\mathbf{H} = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ \vdots & \vdots \\ 1 & N-1 \end{bmatrix} \in \mathbb{R}^{N \times 2}$$
+
+
+
+2. 一般线性模型向量表示
+
+对于更一般的情形（$N$ 个观测样本，$p$ 个待估参数，满足 $N \ge p$）：
+
+
+$$\vec{x} = \mathbf{H}\vec{\theta} + \vec{w}$$
+
+* $\vec{x} \in \mathbb{R}^{N \times 1}$：观测数据向量
+* $\mathbf{H} \in \mathbb{R}^{N \times p}$：已知的满列秩观测矩阵（Observation Matrix），$\operatorname{rank}(\mathbf{H}) = p$
+* $\vec{\theta} \in \mathbb{R}^{p \times 1}$：未知待估参数向量
+* $\vec{w} \sim \mathcal{N}(\vec{0}, \sigma^2 \mathbf{I}_N)$：均值为零、方差为 $\sigma^2$ 的高斯白噪声（WGN）向量
+
+---
+
+#### 二、 似然函数与 MVUE 推导
+
+1. 概率密度函数（似然函数）
+
+由于 $\vec{w} = \vec{x} - \mathbf{H}\vec{\theta} \sim \mathcal{N}(\vec{0}, \sigma^2 \mathbf{I}_N)$，观测向量 $\vec{x}$ 关于参数 $\vec{\theta}$ 的似然函数为：
+
+
+$$p(\vec{x}; \vec{\theta}) = \frac{1}{(\sqrt{2\pi}\sigma)^N} \exp\left[ -\frac{(\vec{x} - \mathbf{H}\vec{\theta})^T(\vec{x} - \mathbf{H}\vec{\theta})}{2\sigma^2} \right]$$
+
+2. 对数似然函数及其梯度推导
+
+先取自然对数（注：原笔记将 $\ln p(\vec{x};\vec{\theta})$ 的展开式与求导结果直接连等，此处予以拆分并补齐遗漏的转置符号 $\vec{\theta}^T$）：
+
+
+$$\ln p(\vec{x}; \vec{\theta}) = -N \ln(\sqrt{2\pi}\sigma) - \frac{1}{2\sigma^2} \left( \vec{x}^T\vec{x} - \vec{x}^T\mathbf{H}\vec{\theta} - \vec{\theta}^T\mathbf{H}^T\vec{x} + \vec{\theta}^T\mathbf{H}^T\mathbf{H}\vec{\theta} \right)$$
+
+由于标量 $\vec{x}^T\mathbf{H}\vec{\theta} = (\vec{x}^T\mathbf{H}\vec{\theta})^T = \vec{\theta}^T\mathbf{H}^T\vec{x}$，上式二次型可合并为：
+
+
+$$\ln p(\vec{x}; \vec{\theta}) = -N \ln(\sqrt{2\pi}\sigma) - \frac{1}{2\sigma^2} \left( \vec{x}^T\vec{x} - 2(\mathbf{H}^T\vec{x})^T\vec{\theta} + \vec{\theta}^T(\mathbf{H}^T\mathbf{H})\vec{\theta} \right)$$
+
+对参数向量 $\vec{\theta}$ 求偏导（利用后文矩阵求导公式）：
+
+
+$$\begin{aligned} \frac{\partial \ln p(\vec{x}; \vec{\theta})}{\partial \vec{\theta}} &= \vec{0} - \frac{1}{2\sigma^2} \left( \vec{0} - 2\mathbf{H}^T\vec{x} + 2\mathbf{H}^T\mathbf{H}\vec{\theta} \right) \\ &= \frac{1}{\sigma^2} \left( \mathbf{H}^T\vec{x} - \mathbf{H}^T\mathbf{H}\vec{\theta} \right) \end{aligned}$$
+
+当 $\mathbf{H}^T\mathbf{H}$ 可逆时，提取公因式 $\frac{\mathbf{H}^T\mathbf{H}}{\sigma^2}$，配凑出 **Cramér-Rao 下界（CRLB）定理的标准形式** $\frac{\partial \ln p(\vec{x}; \vec{\theta})}{\partial \vec{\theta}} = \mathbf{I}(\vec{\theta}) \left( \hat{\vec{\theta}} - \vec{\theta} \right)$：
+
+
+$$\frac{\partial \ln p(\vec{x}; \vec{\theta})}{\partial \vec{\theta}} = \underbrace{\frac{\mathbf{H}^T\mathbf{H}}{\sigma^2}}_{\mathbf{I}(\vec{\theta})} \left[ \underbrace{(\mathbf{H}^T\mathbf{H})^{-1}\mathbf{H}^T\vec{x}}_{\hat{\vec{\theta}}} - \vec{\theta} \right]$$
+
+3. 核心定理结论
+
+> **定理（高斯白噪声下线性模型的 MVUE）**：
+> 对于线性模型 $\vec{x} = \mathbf{H}\vec{\theta} + \vec{w}$，其中 $\vec{w} \sim \mathcal{N}(\vec{0}, \sigma^2 \mathbf{I}_N)$ 且 $\mathbf{H} \in \mathbb{R}^{N \times p}$ 满列秩（$\operatorname{rank}(\mathbf{H}) = p, N \ge p$），参数 $\vec{\theta}$ 的**最小方差无偏估计量（MVUE）**（同时也是有效估计量与最大似然估计量 MLE）为：
+> 
+> $$\hat{\vec{\theta}} = (\mathbf{H}^T\mathbf{H})^{-1}\mathbf{H}^T\vec{x}$$
+> 
+> 
+> 
+> 其估计误差的协方差矩阵达到 CRLB，即 $\mathbf{C}_{\hat{\vec{\theta}}} = \mathbf{I}^{-1}(\vec{\theta})$：
+> 
+> $$\mathbf{C}_{\hat{\vec{\theta}}} = \sigma^2 (\mathbf{H}^T\mathbf{H})^{-1}$$
+> 
+> 
+结论：
+
+$$
+\hat{\theta} \sim \mathcal{N}(\vec{\theta},\sigma^2(H^TH)^{-1})
+$$
+
+**对于二次，三次拟合的模型，结论保持**
+
+---
+
+#### 三、 补充数学基础：矩阵求导与正定性
+
+常用向量/二次型求导法则
+
+设 $\vec{x}, \vec{b} \in \mathbb{R}^{p \times 1}$，$\mathbf{A} \in \mathbb{R}^{p \times p}$：
+
+1. **线性项求导**：
+
+$$\frac{\partial (\vec{b}^T\vec{x})}{\partial \vec{x}} = \frac{\partial (\vec{x}^T\vec{b})}{\partial \vec{x}} = \vec{b}$$
+
+
+2. **二次型求导**：
+
+$$\frac{\partial (\vec{x}^T\mathbf{A}\vec{x})}{\partial \vec{x}} = (\mathbf{A} + \mathbf{A}^T)\vec{x}$$
+
+
+* **特例**：当 $\mathbf{A}$ 为实对称矩阵（$\mathbf{A}^T = \mathbf{A}$，如 $\mathbf{A} = \mathbf{H}^T\mathbf{H}$）时，有：
+
+$$\frac{\partial (\vec{x}^T\mathbf{A}\vec{x})}{\partial \vec{x}} = 2\mathbf{A}\vec{x}$$
+
+---
+
+**实对称矩阵的正定（PD）与半正定（PSD）辨析**
+
+
+| 性质维度 | 半正定矩阵 (Positive Semidefinite, $\mathbf{A} \succeq 0$) | 严格正定矩阵 (Positive Definite, $\mathbf{A} \succ 0$) |
+| --- | --- | --- |
+| **二次型定义** | 对任意 $\vec{x} \neq \vec{0}$，有 $\vec{x}^T\mathbf{A}\vec{x} \ge 0$ | 对任意 $\vec{x} \neq \vec{0}$，严格有 $\vec{x}^T\mathbf{A}\vec{x} \gt 0$ |
+| **特征值 ($\lambda_i$)** | 所有特征值非负：$\lambda_i \ge 0$ | 所有特征值严格大于零：$\lambda_i \gt 0$ |
+| **正交相似对角化** | $\mathbf{A} = \mathbf{P}\operatorname{diag}\{\lambda_1, \dots, \lambda_p\}\mathbf{P}^T$（$\mathbf{P}$ 为正交矩阵） | 同左，且对角元全为正数 |
+| **行列式与可逆性** | $\det(\mathbf{A}) = \prod \lambda_i \ge 0$（**不一定可逆**） | $\det(\mathbf{A}) = \prod \lambda_i \gt 0$（**必可逆**，$\det(\mathbf{A}) \neq 0$） |
+| **主对角线元素** | $[\mathbf{A}]_{ii} = \vec{e}_i^T\mathbf{A}\vec{e}_i \ge 0$ | $[\mathbf{A}]_{ii} = \vec{e}_i^T\mathbf{A}\vec{e}_i \gt 0$（必要非充分条件） |
+| **矩阵分解 ($C^TC$)** | 存在矩阵 $\mathbf{C}$ 使得 $\mathbf{A} = \mathbf{C}^T\mathbf{C}$ | 存在**可逆方阵** $\mathbf{C}$（$\det(\mathbf{C}) \neq 0$）使得 $\mathbf{A} = \mathbf{C}^T\mathbf{C}$ |
+
+---
+
+$\mathbf{H}^T\mathbf{H}$ 的可逆性等价链
+
+对于任意实矩阵 $\mathbf{H} \in \mathbb{R}^{N \times p}$，格拉姆矩阵（Gram Matrix）$\mathbf{H}^T\mathbf{H}$ 天然是**半正定**的，因为：
+
+
+$$\vec{x}^T(\mathbf{H}^T\mathbf{H})\vec{x} = (\mathbf{H}\vec{x})^T(\mathbf{H}\vec{x}) = \Vert{}\mathbf{H}\vec{x}\Vert{}_2^2 \ge 0$$
+
+它进一步成为严格正定（即可逆）的充要条件链为：
+
+
+$$\mathbf{H}^T\mathbf{H} \text{ 严格正定 } (\succ 0) \iff \mathbf{H}^T\mathbf{H} \text{ 可逆} \iff \operatorname{rank}(\mathbf{H}^T\mathbf{H}) = \operatorname{rank}(\mathbf{H}) = p \quad (\text{要求 } N \ge p)$$
+
+
+*(推导核心：$\Vert{}\mathbf{H}\vec{x}\Vert{}_2^2 = 0 \iff \mathbf{H}\vec{x} = \vec{0}$。只有当 $\mathbf{H}$ 满列秩即 $\operatorname{rank}(\mathbf{H}) = p$ 时，零空间 $\mathcal{N}(\mathbf{H}) = \{\vec{0}\}$，从而保证对任意 $\vec{x} \neq \vec{0}$ 恒有 $\vec{x}^T\mathbf{H}^T\mathbf{H}\vec{x} \gt 0$。)*
+
+---
+
+### Fourier Transfer
+
+$x[n]=\sum_k (a_k \cos k \frac{2\pi}{N}n+b_k \sin k \frac{2 \pi}{N} n)+w[n]$
+
+$$
+[x[1],\dots,x[n]]^T=\vec{H} [a_1,a_2,\dots,a_M,b_1,\dots,b_M]^T + \vec{w}
+$$
+
+$\vec{H}=(\vec{h}_1,\dots,\vec{h}_M,\vec{h'}_1,\dots, \vec{h'}_M$, 
+
+$$
+\vec{h}_i^T\vec{h}_j=\sum_n \cos i \frac{2 \pi}{N}n \cos j\frac{2\pi}{N}n=\frac{1}{2}\sum (\cos (i+j)\frac{2\pi}{N}n=\cos (i-j)\frac{2\pi}{N}n)
+$$
+
+$$
+\sum \cos (i+j)\frac{2\pi}{N}n=Re(\frac{1-e^{}}{1-e^{}})=0, \sum cos(i-j)\frac{2\pi}{N}n=Re(\frac{1-e^{}}{1-e^{}})=\frac{N}{2}
+$$
+
+the same for $\vec{h'}$
+
+### 一般形式
+
+$\vec{x}=\vec{H}\vec{\theta}+\vec{s}+\vec{w}$, $\vec{s}$ 是确定信号，$\vec{w} \sim \mathcal{N}(0,C)$ 高斯非白噪声
+
+### eg example
+
+1
+$x[n]=A+w[n], w \sim \mathcal{N}(0,C)$
+
+$$
+\vec{x}=\mathbb{1} A+ \vec{w} = (H^TC^{-1}H)^{-1}H^TC^{-1}\vec{x}=
+$$
+
+$C_A=\frac{1}{\mathbb{1}^TC^{-1}\mathbb{1}}$
+
+$\hat{A}=(\mathbb{1}^T\mathbb{1})^{-1} \mathbb{1} ...= \frac{1}{N} \sum_{n=0}^{N-1} (x[n]-r^n)$
+
+2 不存在有效估计量，MVUE存在，
+
+$x[n]=A+w[n]$
+
+$S_1=\{x[0],\dots,x[n]\},S_2=\{x[0]+x[1],x[1]+x[2],\dots,x[n-2]+x[n-1]\},S_3=\{\sum_n x[n]\}$
+
+退化的高斯分布
+
+联合分布，退化的联合分布 $F(y|x)=P\{Y \leq y| X=x\}={1(x\leq y),0(others)},X=Y$ ，求导出来奇异函数 $\delta$
+
+$$
+\frac{p(x;A)\delta(T_0-T(x))}{p(T(x)=T_0);A}=\frac{\frac{1}{(\sqrt{2\pi}\sigma)^N} e^{} \delta(T_0-T(x))}{\frac{1}{(\sqrt{2\pi}\sigma)^N} e^{}}=
+$$
+
+与A无关，是充分统计量
+
+fisher 定理
+若pdf可以进行分解 $p(x;\theta)=g(T(x),\theta)h(x)$ ,则 $T(x)$ 是充分统计量
