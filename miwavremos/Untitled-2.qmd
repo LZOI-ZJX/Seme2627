@@ -5,9 +5,12 @@ format:
     code-fold: false
 resources:
   - 宿題一.pdf
+  - results/explainer.html
 ---
 
 [宿題一（PDF）](宿題一.pdf)
+
+[土壤水分反演与射频干扰抑制 · 互动导读](results/explainer.html)
 
 # Introduction to Remote Sensing
 

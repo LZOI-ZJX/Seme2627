@@ -18,7 +18,7 @@ echo ===== Current changes =====
 git status -sb
 echo.
 echo This uploads note changes that are not excluded by .gitignore.
-echo HTML, secrets, cookies, and the microwave download scripts stay local.
+echo Rendered HTML, secrets, cookies, and the microwave download scripts stay local.
 echo.
 
 set "GO="
@@ -40,9 +40,9 @@ if not errorlevel 1 (
 )
 
 git diff --cached --name-only > "%TEMP%\seme2627-staged.txt"
-findstr /i /r "\.env \.key \.pem cookie privatekey \.html$" "%TEMP%\seme2627-staged.txt" >nul
+findstr /i /r "\.env \.key \.pem cookie privatekey \.html$" "%TEMP%\seme2627-staged.txt" | findstr /i /v /c:"results/explainer.html" /c:"results\\explainer.html" >nul
 if not errorlevel 1 (
-  echo Staged files include a secret or HTML. Stopped. Nothing was uploaded.
+  echo Staged files include a secret or rendered HTML. Stopped. Nothing was uploaded.
   git reset >nul
   goto :done
 )

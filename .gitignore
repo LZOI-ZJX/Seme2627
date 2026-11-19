@@ -17,6 +17,8 @@ finmath/pre/
 
 *.pdf
 !miwavremos/宿題一.pdf
+!miwavremos/results/
+!miwavremos/results/explainer.html
 __pycache__/
 *.pyc
 .Rhistory
