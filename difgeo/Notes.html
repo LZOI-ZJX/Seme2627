@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -38,14 +38,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-66a38d7287321bc50e069add96f8c30e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-69961562f744cce4bc22a2c84bdc0b21.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -106,19 +107,18 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="网站">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Seme2627</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="搜索"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="展开或折叠导航栏" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="展开或折叠导航栏" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -162,6 +162,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="搜索"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -170,7 +171,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">该页面内容</h2>
    
   <ul>
@@ -218,13 +219,18 @@ window.Quarto = {
   <li><a href="#定义与矩阵表示-1" id="toc-定义与矩阵表示-1" class="nav-link" data-scroll-target="#定义与矩阵表示-1">1. 定义与矩阵表示</a></li>
   <li><a href="#变换性质与局部凹凸形态判定" id="toc-变换性质与局部凹凸形态判定" class="nav-link" data-scroll-target="#变换性质与局部凹凸形态判定">2. 变换性质与局部凹凸形态判定</a></li>
   <li><a href="#法曲率normal-curvature" id="toc-法曲率normal-curvature" class="nav-link" data-scroll-target="#法曲率normal-curvature">3. 法曲率（Normal Curvature）</a></li>
+  <li><a href="#一-旋转曲面的曲率" id="toc-一-旋转曲面的曲率" class="nav-link" data-scroll-target="#一-旋转曲面的曲率">一、 旋转曲面的曲率</a></li>
+  <li><a href="#二-常曲率旋转曲面对应图3下半部分图2上半部分" id="toc-二-常曲率旋转曲面对应图3下半部分图2上半部分" class="nav-link" data-scroll-target="#二-常曲率旋转曲面对应图3下半部分图2上半部分">二、 常曲率旋转曲面（对应图3下半部分、图2上半部分）</a></li>
+  <li><a href="#三-直纹面与可展曲面" id="toc-三-直纹面与可展曲面" class="nav-link" data-scroll-target="#三-直纹面与可展曲面">三、 直纹面与可展曲面</a></li>
+  <li><a href="#四-全脐曲面向量场与活动标架对应图1下半部分" id="toc-四-全脐曲面向量场与活动标架对应图1下半部分" class="nav-link" data-scroll-target="#四-全脐曲面向量场与活动标架对应图1下半部分">四、 全脐曲面、向量场与活动标架（对应图1下半部分）</a></li>
   </ul></li>
   </ul></li>
+  <li><a href="#标架与曲面论基本定理" id="toc-标架与曲面论基本定理" class="nav-link" data-scroll-target="#标架与曲面论基本定理">标架与曲面论基本定理</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -660,9 +666,137 @@ window.Quarto = {
 <p>又因为曲线的空间加速度为 <span class="math inline">\(\ddot{\alpha}(0) = \kappa\vec{n}_{\text{curve}}\)</span>（其中 <span class="math inline">\(\kappa, \vec{n}_{\text{curve}}\)</span> 分别为曲线 <span class="math inline">\(\alpha\)</span> 的空间曲率与主法向量），故有：</p>
 <p><span class="math display">\[\kappa_n(w) = \kappa \langle \vec{n}_{\text{curve}}, \vec{n}(P_0) \rangle = \kappa \cos\theta\]</span></p>
 <p>即<strong>法曲率 <span class="math inline">\(\kappa_n(w)\)</span> 等于曲面上沿 <span class="math inline">\(w\)</span> 方向的曲线在 <span class="math inline">\(P_0\)</span> 处的曲率向量 <span class="math inline">\(\ddot{\alpha}\)</span> 在曲面单位法向量 <span class="math inline">\(\vec{n}\)</span> 上的投影</strong>。特别地，过 <span class="math inline">\(w\)</span> 和 <span class="math inline">\(\vec{n}(P_0)\)</span> 的平面（法截面）与曲面相交所得截线（法截线）在 <span class="math inline">\(P_0\)</span> 处的有向曲率恰好等于 <span class="math inline">\(\kappa_n(w)\)</span>。</p>
-
-
 </section>
+<section id="一-旋转曲面的曲率" class="level3">
+<h3 class="anchored" data-anchor-id="一-旋转曲面的曲率">一、 旋转曲面的曲率</h3>
+<p>设旋转曲面的参数方程为：</p>
+<p><span class="math display">\[\vec{r}(u,v) = \big(f(u)\cos v,\; f(u)\sin v,\; g(u)\big) \quad (f(u) &gt; 0)\]</span></p>
+<p>不妨设母线 <span class="math inline">\((f(u), g(u))\)</span> 以 <span class="math inline">\(u\)</span> 为弧长参数，即满足 <span class="math inline">\((f')^2 + (g')^2 = 1\)</span>。</p>
+<ul>
+<li><strong>主曲率</strong>：当 <span class="math inline">\(g' \neq 0\)</span> 时，两个主曲率分别为：</li>
+</ul>
+<p><span class="math display">\[k_1 = -\frac{f''}{g'}, \qquad k_2 = \frac{g'}{f}\]</span></p>
+<p><em>(注：由 <span class="math inline">\((f')^2 + (g')^2 = 1\)</span> 求导得 <span class="math inline">\(f'f'' + g'g'' = 0\)</span>，可化简第一主曲率表达式)</em> * <strong>Gauss 曲率与平均曲率</strong>：</p>
+<p><span class="math display">\[K = k_1 k_2 = -\frac{f''}{f}, \qquad H = \frac{1}{2}(k_1 + k_2) = \frac{1}{2}\left(\frac{g'}{f} - \frac{f''}{g'}\right)\]</span></p>
+<hr>
+</section>
+<section id="二-常曲率旋转曲面对应图3下半部分图2上半部分" class="level3">
+<h3 class="anchored" data-anchor-id="二-常曲率旋转曲面对应图3下半部分图2上半部分">二、 常曲率旋转曲面（对应图3下半部分、图2上半部分）</h3>
+<section id="常-gauss-曲率旋转面k-textconst" class="level4">
+<h4 class="anchored" data-anchor-id="常-gauss-曲率旋转面k-textconst">1. 常 Gauss 曲率旋转面（<span class="math inline">\(K = \text{const}\)</span>）</h4>
+<ol type="1">
+<li><strong>常正曲率 <span class="math inline">\(K = c^2 &gt; 0 \;(c &gt; 0)\)</span></strong>：</li>
+</ol>
+<ul>
+<li><p>微分方程：<span class="math inline">\(-\frac{f''}{f} = c^2 \implies f(u) = a\cos(cu) + b\sin(cu)\)</span>。</p></li>
+<li><p><strong>【补充】</strong> 原笔记中 <span class="math inline">\(g(u)\)</span> 留空。通过平移弧长参数 <span class="math inline">\(u\)</span> 可令 <span class="math inline">\(b = 0\)</span>，此时 <span class="math inline">\(f(u) = a\cos(cu)\)</span>，由 <span class="math inline">\(g' = \sqrt{1 - (f')^2}\)</span> 得：</p></li>
+</ul>
+<p><span class="math display">\[g(u) = \int_0^u \sqrt{1 - a^2 c^2 \sin^2(ct)}\,dt\]</span></p>
+<ul>
+<li><strong>特例</strong>：当 <span class="math inline">\(b = 0, a = \frac{1}{c}\)</span> 时，<span class="math inline">\(f(u) = \frac{1}{c}\cos(cu)\)</span>，<span class="math inline">\(g(u) = \frac{1}{c}\sin(cu)\)</span>，此时曲面 <span class="math inline">\(S\)</span> 为半径是 <span class="math inline">\(\frac{1}{c}\)</span> 的<strong>球面</strong>。</li>
+</ul>
+<ol start="2" type="1">
+<li><strong>零曲率 <span class="math inline">\(K = 0\)</span></strong>：</li>
+</ol>
+<ul>
+<li><p>微分方程：<span class="math inline">\(f'' = 0 \implies f(u) = au + b\)</span>，<span class="math inline">\(g(u) = \sqrt{1 - a^2}\,u + c\)</span>。</p></li>
+<li><p><strong>【订正】</strong> 原笔记写 <span class="math inline">\((0 \le a \le 1)\)</span>，一般应为 <span class="math inline">\(\vert{}a\vert{} \le 1\)</span>（若取定向使 <span class="math inline">\(a \ge 0\)</span> 则为 <span class="math inline">\(0 \le a \le 1\)</span>）：</p></li>
+<li><p><span class="math inline">\(a = 0\)</span>（且 <span class="math inline">\(b &gt; 0\)</span>）：<strong>圆柱面</strong>；</p></li>
+<li><p><span class="math inline">\(0 &lt; \vert{}a\vert{} &lt; 1\)</span>：<strong>圆锥面</strong>；</p></li>
+<li><p><span class="math inline">\(\vert{}a\vert{} = 1\)</span>（此时 <span class="math inline">\(g(u) = c\)</span>）：<strong>平面</strong>。</p></li>
+</ul>
+<ol start="3" type="1">
+<li><strong>常负曲率 <span class="math inline">\(K = -c^2 &lt; 0 \;(c &gt; 0)\)</span></strong>：</li>
+</ol>
+<ul>
+<li><p>微分方程：<span class="math inline">\(f'' - c^2 f = 0 \implies f(u) = A\cosh(cu) + B\sinh(cu)\)</span>。</p></li>
+<li><p><strong>【笔误订正】</strong> 原笔记写 <span class="math inline">\(g(u)\)</span> 的变上限积分时，积分上限与积分变量混用了同一个字母 <span class="math inline">\(u\)</span>。应改为：</p></li>
+</ul>
+<p><span class="math display">\[g(u) = \int_0^u \sqrt{1 - c^2\big(A\sinh(ct) + B\cosh(ct)\big)^2}\,dt + C\]</span></p>
+<ul>
+<li><strong>特例（伪球面）</strong>：当取 <span class="math inline">\(f(u) = \frac{1}{c}e^{-cu}\;(u \ge 0)\)</span> 时，<span class="math inline">\(g(u) = \int_0^u \sqrt{1 - e^{-2ct}}\,dt\)</span>。其母线切线段长恒为 <span class="math inline">\(\frac{1}{c}\)</span>（即图中标注的 <span class="math inline">\(l_1 = l_2\)</span>），称为<strong>曳物线</strong>（tractrix），旋转所得曲面称为<strong>伪球面</strong>。</li>
+</ul>
+<hr>
+</section>
+<section id="常平均曲率旋转面h-textconst" class="level4">
+<h4 class="anchored" data-anchor-id="常平均曲率旋转面h-textconst">2. 常平均曲率旋转面（<span class="math inline">\(H = \text{const}\)</span>）</h4>
+<ol type="1">
+<li><strong>极小旋转面（<span class="math inline">\(H \equiv 0\)</span>）</strong>：</li>
+</ol>
+<ul>
+<li><p>定义：满足平均曲率 <span class="math inline">\(H \equiv 0\)</span> 的曲面片称为<strong>极小曲面</strong>。</p></li>
+<li><p>推导过程：</p></li>
+</ul>
+<p><span class="math display">\[H = 0 \Longleftrightarrow \frac{g'}{f} = \frac{f''}{g'} \Longleftrightarrow \begin{cases} f''f - (g')^2 = 0 \\ (f')^2 + (g')^2 = 1 \end{cases} \implies f''f + (f')^2 = 1 \Longleftrightarrow (ff')' = 1\]</span></p>
+<p>两边积分得：</p>
+<p><span class="math display">\[ff' = u + A \implies \left(\frac{f^2}{2}\right)' = u + A \implies f^2 = u^2 + 2Au + B \implies f(u) = \sqrt{u^2 + 2Au + B}\]</span></p>
+<p>代入 <span class="math inline">\(g' = \sqrt{1 - (f')^2}\)</span> 得（要求 <span class="math inline">\(B - A^2 &gt; 0\)</span>，否则 <span class="math inline">\(g' = 0\)</span> 退化为平面）：</p>
+<p><span class="math display">\[g'(u) = \sqrt{\frac{B - A^2}{u^2 + 2Au + B}}\]</span></p>
+<ul>
+<li><p>令 <span class="math inline">\(A = 0, B = a^2 \;(a &gt; 0)\)</span>，则 <span class="math inline">\(x = f(u) = \sqrt{u^2 + a^2}\)</span>。</p></li>
+<li><p><strong>【笔误订正】</strong> 原笔记在写 <span class="math inline">\(z = g(u)\)</span> 的积分时，被积函数分母写成了 <span class="math inline">\(\sqrt{a^2 + u^2}\)</span>，应将 <span class="math inline">\(u\)</span> 改为积分变量 <span class="math inline">\(t\)</span>：</p></li>
+</ul>
+<p><span class="math display">\[z = g(u) = \int_0^u \frac{a}{\sqrt{a^2 + t^2}}\,dt = a\,\operatorname{arcsinh}\frac{u}{a} \implies x = a\cosh\frac{z}{a}\]</span></p>
+<ul>
+<li><strong>【概念订正】</strong> 原笔记末尾写“悬链线”：母线 <span class="math inline">\(x = a\cosh\frac{z}{a}\)</span> 是<strong>悬链线</strong>，而它绕 <span class="math inline">\(z\)</span> 轴旋转生成的极小曲面称为<strong>悬链面</strong>（Catenoid）。</li>
+</ul>
+<ol start="2" type="1">
+<li><strong>非零常平均曲率旋转面（<span class="math inline">\(H \neq 0\)</span>）</strong>：</li>
+</ol>
+<ul>
+<li>满足 <span class="math inline">\(H = \text{const} \neq 0\)</span> 的旋转曲面统称为 <strong>Delaunay 曲面</strong>（包括球面、圆柱面、波状面、结状面）。</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="三-直纹面与可展曲面" class="level3">
+<h3 class="anchored" data-anchor-id="三-直纹面与可展曲面">三、 直纹面与可展曲面</h3>
+<ul>
+<li><strong>直纹面（Ruled Surface）定义</strong>：由单参数直线族构成的曲面，参数表示为：</li>
+</ul>
+<p><span class="math display">\[\vec{r}(u,v) = \vec{a}(u) + v\vec{b}(u)\]</span></p>
+<p>其中 <span class="math inline">\(\vec{a}(u)\)</span> 是空间曲线（准线），<span class="math inline">\(\vec{b}(u)\)</span> 是随 <span class="math inline">\(u\)</span> 变化的方向向量（直母线方向）。</p>
+<ul>
+<li><p><strong>性质</strong>：直纹面的 Gauss 曲率恒满足 <span class="math inline">\(K \le 0\)</span>。</p></li>
+<li><p><strong>常见例子</strong>：单叶双曲面、双曲抛物面、柱面、锥面、切线面。</p></li>
+<li><p><strong>可展曲面（Developable Surface）定义</strong>：满足 <span class="math inline">\(K \equiv 0\)</span> 的直纹面称为可展曲面。 (注：在 <span class="math inline">\(\mathbb{R}^3\)</span> 中，任意满足 <span class="math inline">\(K \equiv 0\)</span> 的光滑正则曲面片局部上必为直纹面，因此 <span class="math inline">\(K \equiv 0\)</span> 与可展曲面等价)</p></li>
+<li><p><strong>定理（直纹面可展的等价条件）</strong>：设直纹面 <span class="math inline">\(S: \vec{r}(u,v) = \vec{a}(u) + v\vec{b}(u)\)</span>，则以下命题等价：</p></li>
+</ul>
+<ol type="1">
+<li><p><span class="math inline">\(S\)</span> 是可展曲面（即 <span class="math inline">\(K \equiv 0\)</span>）；</p></li>
+<li><p>混合积 <span class="math inline">\((\vec{a}', \vec{b}, \vec{b}') \equiv 0\)</span>；</p></li>
+<li><p>沿同一条直母线，曲面的单位法向量保持不变，即 <span class="math inline">\(\forall v_1 \neq v_2,\; \vec{n}(u,v_1) = \vec{n}(u,v_2)\)</span>（等价于 <span class="math inline">\(\vec{n}_v(u,v) \equiv \vec{0}\)</span>）。</p></li>
+</ol>
+<ul>
+<li><strong>定理（可展曲面的局部结构）</strong>：可展曲面在局部上必为<strong>柱面</strong>、<strong>锥面</strong>或空间曲线的<strong>切线面</strong>（或它们的粘合）。</li>
+</ul>
+<hr>
+</section>
+<section id="四-全脐曲面向量场与活动标架对应图1下半部分" class="level3">
+<h3 class="anchored" data-anchor-id="四-全脐曲面向量场与活动标架对应图1下半部分">四、 全脐曲面、向量场与活动标架（对应图1下半部分）</h3>
+<section id="全脐曲面totally-umbilical-surface" class="level4">
+<h4 class="anchored" data-anchor-id="全脐曲面totally-umbilical-surface">1. 全脐曲面（Totally Umbilical Surface）</h4>
+<ul>
+<li><p><strong>定义</strong>：设正则曲面 <span class="math inline">\(S: \vec{r}: D \to \mathbb{R}^3\)</span>，若 <span class="math inline">\(S\)</span> 上的每一个点都为<strong>脐点</strong>（即每一点处两主曲率相等 <span class="math inline">\(k_1 = k_2\)</span>，或第二基本形式与第一基本形式成比例 <span class="math inline">\(\mathrm{II} = \lambda \mathrm{I}\)</span>），则称 <span class="math inline">\(S\)</span> 为全脐曲面。</p></li>
+<li><p><strong>分类定理</strong>：连通正则曲面片 <span class="math inline">\(S\)</span> 是全脐曲面 <span class="math inline">\(\Longleftrightarrow S\)</span> 是<strong>平面</strong>或<strong>球面</strong>的一部分。</p></li>
+</ul>
+</section>
+</section>
+</section>
+</section>
+<section id="标架与曲面论基本定理" class="level1">
+<h1>标架与曲面论基本定理</h1>
+<section id="向量场与活动标架" class="level4">
+<h4 class="anchored" data-anchor-id="向量场与活动标架">2. 向量场与活动标架</h4>
+<ul>
+<li><p><strong>光滑向量场（定义补全）</strong>：设 <span class="math inline">\(\vec{r}: D \subset \mathbb{R}^2 \to \mathbb{R}^3\)</span> 是参数曲面片 <span class="math inline">\(S\)</span>。曲面 <span class="math inline">\(S\)</span> 上的<strong>光滑向量场</strong> <span class="math inline">\(X\)</span> 是指一个光滑映射 <span class="math inline">\(X: D \to \mathbb{R}^3\)</span>，使得对任意 <span class="math inline">\((u,v) \in D\)</span>，给曲面上的点 <span class="math inline">\(\vec{r}(u,v)\)</span> 指定一个向量 <span class="math inline">\(X(u,v) \in \mathbb{R}^3\)</span>。</p></li>
+<li><p>若对每一点都有 <span class="math inline">\(X(u,v) \in T_p S\)</span>（即 <span class="math inline">\(X \cdot \vec{n} = 0\)</span>，可表示为 <span class="math inline">\(X = \xi(u,v)\vec{r}_u + \eta(u,v)\vec{r}_v\)</span>），则称 <span class="math inline">\(X\)</span> 为曲面 <span class="math inline">\(S\)</span> 上的<strong>光滑切向量场</strong>。</p></li>
+<li><p><strong>自然标架与活动标架</strong>：</p></li>
+<li><p><strong>自然标架</strong>：由坐标曲线的切向量与单位法向量构成的标架场 <span class="math inline">\(\{\vec{r}_u, \vec{r}_v, \vec{n}\}\)</span>（其中 <span class="math inline">\(\vec{r}_u, \vec{r}_v\)</span> 未必正交，也未必是单位向量）。</p></li>
+<li><p><strong>正交活动标架（Darboux 标架）</strong>：在曲面 <span class="math inline">\(S\)</span> 上每一点取切平面内的一组单位正交基 <span class="math inline">\(\{\vec{e}_1, \vec{e}_2\}\)</span>，连同单位法向量 <span class="math inline">\(\vec{e}_3 = \vec{n}\)</span> 构成的右手单位正交标架场 <span class="math inline">\(\{\vec{r}; \vec{e}_1, \vec{e}_2, \vec{e}_3\}\)</span>。</p></li>
+</ul>
+
+
 </section>
 </section>
 
@@ -745,7 +879,8 @@ window.Quarto = {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -754,8 +889,69 @@ window.Quarto = {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -769,6 +965,7 @@ window.Quarto = {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -931,44 +1128,54 @@ window.Quarto = {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1066,6 +1273,9 @@ window.Quarto = {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"可滚动的代码","output":"可滚动的输出"};
   </script>
 </div> <!-- /content -->
 

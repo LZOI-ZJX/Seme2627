@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -38,14 +38,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-66a38d7287321bc50e069add96f8c30e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-69961562f744cce4bc22a2c84bdc0b21.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -106,19 +107,18 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="网站">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Seme2627</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="搜索"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="展开或折叠导航栏" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="展开或折叠导航栏" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -162,6 +162,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="搜索"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -170,7 +171,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">该页面内容</h2>
    
   <ul>
@@ -195,13 +196,19 @@ window.Quarto = {
   <li><a href="#非线性变换与delta方法" id="toc-非线性变换与delta方法" class="nav-link" data-scroll-target="#非线性变换与delta方法">非线性变换与Delta方法</a></li>
   <li><a href="#实例分析" id="toc-实例分析" class="nav-link" data-scroll-target="#实例分析">实例分析</a></li>
   </ul></li>
-  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1"></a></li>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">???</a>
+  <ul class="collapse">
+  <li><a href="#eg" id="toc-eg" class="nav-link" data-scroll-target="#eg">eg</a></li>
+  <li><a href="#fourier-transfer" id="toc-fourier-transfer" class="nav-link" data-scroll-target="#fourier-transfer">Fourier Transfer</a></li>
+  <li><a href="#一般形式" id="toc-一般形式" class="nav-link" data-scroll-target="#一般形式">一般形式</a></li>
+  <li><a href="#eg-example" id="toc-eg-example" class="nav-link" data-scroll-target="#eg-example">eg example</a></li>
+  </ul></li>
   </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -504,9 +511,184 @@ f(\hat{A}) \approx f(A) + f'(A)(\hat{A} - A) = A^2 + 2A(\hat{A} - A)
 </section>
 </section>
 <section id="section-1" class="level2">
-<h2 class="anchored" data-anchor-id="section-1"></h2>
+<h2 class="anchored" data-anchor-id="section-1">???</h2>
+<section id="eg" class="level3">
+<h3 class="anchored" data-anchor-id="eg">eg</h3>
+<p><strong>经典线性观测模型（Classical Linear Model）下的最小方差无偏估计（MVUE）推导</strong>，以及相关的<strong>矩阵求导与正定矩阵性质</strong>。</p>
+<hr>
+<section id="一-线性观测模型-linear-observation-model" class="level4">
+<h4 class="anchored" data-anchor-id="一-线性观测模型-linear-observation-model">一、 线性观测模型 (Linear Observation Model)</h4>
+<ol type="1">
+<li>引例：高斯白噪声中的线性拟合</li>
+</ol>
+<p>考虑观测信号模型：</p>
+<p><span class="math display">\[x[n] = A + Bn + w[n], \quad n = 0, 1, \dots, N-1\]</span></p>
+<ul>
+<li><strong>待估参数向量</strong>：<span class="math inline">\(\vec{\theta} = [A, B]^T \in \mathbb{R}^{2 \times 1}\)</span>（注：原笔记误写为 <span class="math inline">\(\vec{H}=[A,B]^T\)</span>）。</li>
+<li><strong>观测矩阵（已知确定性矩阵）</strong>：</li>
+</ul>
+<p><span class="math display">\[\mathbf{H} = \begin{bmatrix} 1 &amp; 0 \\ 1 &amp; 1 \\ \vdots &amp; \vdots \\ 1 &amp; N-1 \end{bmatrix} \in \mathbb{R}^{N \times 2}\]</span></p>
+<ol start="2" type="1">
+<li>一般线性模型向量表示</li>
+</ol>
+<p>对于更一般的情形（<span class="math inline">\(N\)</span> 个观测样本，<span class="math inline">\(p\)</span> 个待估参数，满足 <span class="math inline">\(N \ge p\)</span>）：</p>
+<p><span class="math display">\[\vec{x} = \mathbf{H}\vec{\theta} + \vec{w}\]</span></p>
+<ul>
+<li><span class="math inline">\(\vec{x} \in \mathbb{R}^{N \times 1}\)</span>：观测数据向量</li>
+<li><span class="math inline">\(\mathbf{H} \in \mathbb{R}^{N \times p}\)</span>：已知的满列秩观测矩阵（Observation Matrix），<span class="math inline">\(\operatorname{rank}(\mathbf{H}) = p\)</span></li>
+<li><span class="math inline">\(\vec{\theta} \in \mathbb{R}^{p \times 1}\)</span>：未知待估参数向量</li>
+<li><span class="math inline">\(\vec{w} \sim \mathcal{N}(\vec{0}, \sigma^2 \mathbf{I}_N)\)</span>：均值为零、方差为 <span class="math inline">\(\sigma^2\)</span> 的高斯白噪声（WGN）向量</li>
+</ul>
+<hr>
+</section>
+<section id="二-似然函数与-mvue-推导" class="level4">
+<h4 class="anchored" data-anchor-id="二-似然函数与-mvue-推导">二、 似然函数与 MVUE 推导</h4>
+<ol type="1">
+<li>概率密度函数（似然函数）</li>
+</ol>
+<p>由于 <span class="math inline">\(\vec{w} = \vec{x} - \mathbf{H}\vec{\theta} \sim \mathcal{N}(\vec{0}, \sigma^2 \mathbf{I}_N)\)</span>，观测向量 <span class="math inline">\(\vec{x}\)</span> 关于参数 <span class="math inline">\(\vec{\theta}\)</span> 的似然函数为：</p>
+<p><span class="math display">\[p(\vec{x}; \vec{\theta}) = \frac{1}{(\sqrt{2\pi}\sigma)^N} \exp\left[ -\frac{(\vec{x} - \mathbf{H}\vec{\theta})^T(\vec{x} - \mathbf{H}\vec{\theta})}{2\sigma^2} \right]\]</span></p>
+<ol start="2" type="1">
+<li>对数似然函数及其梯度推导</li>
+</ol>
+<p>先取自然对数（注：原笔记将 <span class="math inline">\(\ln p(\vec{x};\vec{\theta})\)</span> 的展开式与求导结果直接连等，此处予以拆分并补齐遗漏的转置符号 <span class="math inline">\(\vec{\theta}^T\)</span>）：</p>
+<p><span class="math display">\[\ln p(\vec{x}; \vec{\theta}) = -N \ln(\sqrt{2\pi}\sigma) - \frac{1}{2\sigma^2} \left( \vec{x}^T\vec{x} - \vec{x}^T\mathbf{H}\vec{\theta} - \vec{\theta}^T\mathbf{H}^T\vec{x} + \vec{\theta}^T\mathbf{H}^T\mathbf{H}\vec{\theta} \right)\]</span></p>
+<p>由于标量 <span class="math inline">\(\vec{x}^T\mathbf{H}\vec{\theta} = (\vec{x}^T\mathbf{H}\vec{\theta})^T = \vec{\theta}^T\mathbf{H}^T\vec{x}\)</span>，上式二次型可合并为：</p>
+<p><span class="math display">\[\ln p(\vec{x}; \vec{\theta}) = -N \ln(\sqrt{2\pi}\sigma) - \frac{1}{2\sigma^2} \left( \vec{x}^T\vec{x} - 2(\mathbf{H}^T\vec{x})^T\vec{\theta} + \vec{\theta}^T(\mathbf{H}^T\mathbf{H})\vec{\theta} \right)\]</span></p>
+<p>对参数向量 <span class="math inline">\(\vec{\theta}\)</span> 求偏导（利用后文矩阵求导公式）：</p>
+<p><span class="math display">\[\begin{aligned} \frac{\partial \ln p(\vec{x}; \vec{\theta})}{\partial \vec{\theta}} &amp;= \vec{0} - \frac{1}{2\sigma^2} \left( \vec{0} - 2\mathbf{H}^T\vec{x} + 2\mathbf{H}^T\mathbf{H}\vec{\theta} \right) \\ &amp;= \frac{1}{\sigma^2} \left( \mathbf{H}^T\vec{x} - \mathbf{H}^T\mathbf{H}\vec{\theta} \right) \end{aligned}\]</span></p>
+<p>当 <span class="math inline">\(\mathbf{H}^T\mathbf{H}\)</span> 可逆时，提取公因式 <span class="math inline">\(\frac{\mathbf{H}^T\mathbf{H}}{\sigma^2}\)</span>，配凑出 <strong>Cramér-Rao 下界（CRLB）定理的标准形式</strong> <span class="math inline">\(\frac{\partial \ln p(\vec{x}; \vec{\theta})}{\partial \vec{\theta}} = \mathbf{I}(\vec{\theta}) \left( \hat{\vec{\theta}} - \vec{\theta} \right)\)</span>：</p>
+<p><span class="math display">\[\frac{\partial \ln p(\vec{x}; \vec{\theta})}{\partial \vec{\theta}} = \underbrace{\frac{\mathbf{H}^T\mathbf{H}}{\sigma^2}}_{\mathbf{I}(\vec{\theta})} \left[ \underbrace{(\mathbf{H}^T\mathbf{H})^{-1}\mathbf{H}^T\vec{x}}_{\hat{\vec{\theta}}} - \vec{\theta} \right]\]</span></p>
+<ol start="3" type="1">
+<li>核心定理结论</li>
+</ol>
+<blockquote class="blockquote">
+<p><strong>定理（高斯白噪声下线性模型的 MVUE）</strong>： 对于线性模型 <span class="math inline">\(\vec{x} = \mathbf{H}\vec{\theta} + \vec{w}\)</span>，其中 <span class="math inline">\(\vec{w} \sim \mathcal{N}(\vec{0}, \sigma^2 \mathbf{I}_N)\)</span> 且 <span class="math inline">\(\mathbf{H} \in \mathbb{R}^{N \times p}\)</span> 满列秩（<span class="math inline">\(\operatorname{rank}(\mathbf{H}) = p, N \ge p\)</span>），参数 <span class="math inline">\(\vec{\theta}\)</span> 的<strong>最小方差无偏估计量（MVUE）</strong>（同时也是有效估计量与最大似然估计量 MLE）为：</p>
+<p><span class="math display">\[\hat{\vec{\theta}} = (\mathbf{H}^T\mathbf{H})^{-1}\mathbf{H}^T\vec{x}\]</span></p>
+<p>其估计误差的协方差矩阵达到 CRLB，即 <span class="math inline">\(\mathbf{C}_{\hat{\vec{\theta}}} = \mathbf{I}^{-1}(\vec{\theta})\)</span>：</p>
+<p><span class="math display">\[\mathbf{C}_{\hat{\vec{\theta}}} = \sigma^2 (\mathbf{H}^T\mathbf{H})^{-1}\]</span></p>
+<p>结论：</p>
+</blockquote>
+<p><span class="math display">\[
+\hat{\theta} \sim \mathcal{N}(\vec{\theta},\sigma^2(H^TH)^{-1})
+\]</span></p>
+<p><strong>对于二次，三次拟合的模型，结论保持</strong></p>
+<hr>
+</section>
+<section id="三-补充数学基础矩阵求导与正定性" class="level4">
+<h4 class="anchored" data-anchor-id="三-补充数学基础矩阵求导与正定性">三、 补充数学基础：矩阵求导与正定性</h4>
+<p>常用向量/二次型求导法则</p>
+<p>设 <span class="math inline">\(\vec{x}, \vec{b} \in \mathbb{R}^{p \times 1}\)</span>，<span class="math inline">\(\mathbf{A} \in \mathbb{R}^{p \times p}\)</span>：</p>
+<ol type="1">
+<li><strong>线性项求导</strong>：</li>
+</ol>
+<p><span class="math display">\[\frac{\partial (\vec{b}^T\vec{x})}{\partial \vec{x}} = \frac{\partial (\vec{x}^T\vec{b})}{\partial \vec{x}} = \vec{b}\]</span></p>
+<ol start="2" type="1">
+<li><strong>二次型求导</strong>：</li>
+</ol>
+<p><span class="math display">\[\frac{\partial (\vec{x}^T\mathbf{A}\vec{x})}{\partial \vec{x}} = (\mathbf{A} + \mathbf{A}^T)\vec{x}\]</span></p>
+<ul>
+<li><strong>特例</strong>：当 <span class="math inline">\(\mathbf{A}\)</span> 为实对称矩阵（<span class="math inline">\(\mathbf{A}^T = \mathbf{A}\)</span>，如 <span class="math inline">\(\mathbf{A} = \mathbf{H}^T\mathbf{H}\)</span>）时，有：</li>
+</ul>
+<p><span class="math display">\[\frac{\partial (\vec{x}^T\mathbf{A}\vec{x})}{\partial \vec{x}} = 2\mathbf{A}\vec{x}\]</span></p>
+<hr>
+<p><strong>实对称矩阵的正定（PD）与半正定（PSD）辨析</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>性质维度</th>
+<th>半正定矩阵 (Positive Semidefinite, <span class="math inline">\(\mathbf{A} \succeq 0\)</span>)</th>
+<th>严格正定矩阵 (Positive Definite, <span class="math inline">\(\mathbf{A} \succ 0\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>二次型定义</strong></td>
+<td>对任意 <span class="math inline">\(\vec{x} \neq \vec{0}\)</span>，有 <span class="math inline">\(\vec{x}^T\mathbf{A}\vec{x} \ge 0\)</span></td>
+<td>对任意 <span class="math inline">\(\vec{x} \neq \vec{0}\)</span>，严格有 <span class="math inline">\(\vec{x}^T\mathbf{A}\vec{x} \gt 0\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>特征值 (<span class="math inline">\(\lambda_i\)</span>)</strong></td>
+<td>所有特征值非负：<span class="math inline">\(\lambda_i \ge 0\)</span></td>
+<td>所有特征值严格大于零：<span class="math inline">\(\lambda_i \gt 0\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>正交相似对角化</strong></td>
+<td><span class="math inline">\(\mathbf{A} = \mathbf{P}\operatorname{diag}\{\lambda_1, \dots, \lambda_p\}\mathbf{P}^T\)</span>（<span class="math inline">\(\mathbf{P}\)</span> 为正交矩阵）</td>
+<td>同左，且对角元全为正数</td>
+</tr>
+<tr class="even">
+<td><strong>行列式与可逆性</strong></td>
+<td><span class="math inline">\(\det(\mathbf{A}) = \prod \lambda_i \ge 0\)</span>（<strong>不一定可逆</strong>）</td>
+<td><span class="math inline">\(\det(\mathbf{A}) = \prod \lambda_i \gt 0\)</span>（<strong>必可逆</strong>，<span class="math inline">\(\det(\mathbf{A}) \neq 0\)</span>）</td>
+</tr>
+<tr class="odd">
+<td><strong>主对角线元素</strong></td>
+<td><span class="math inline">\([\mathbf{A}]_{ii} = \vec{e}_i^T\mathbf{A}\vec{e}_i \ge 0\)</span></td>
+<td><span class="math inline">\([\mathbf{A}]_{ii} = \vec{e}_i^T\mathbf{A}\vec{e}_i \gt 0\)</span>（必要非充分条件）</td>
+</tr>
+<tr class="even">
+<td><strong>矩阵分解 (<span class="math inline">\(C^TC\)</span>)</strong></td>
+<td>存在矩阵 <span class="math inline">\(\mathbf{C}\)</span> 使得 <span class="math inline">\(\mathbf{A} = \mathbf{C}^T\mathbf{C}\)</span></td>
+<td>存在<strong>可逆方阵</strong> <span class="math inline">\(\mathbf{C}\)</span>（<span class="math inline">\(\det(\mathbf{C}) \neq 0\)</span>）使得 <span class="math inline">\(\mathbf{A} = \mathbf{C}^T\mathbf{C}\)</span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><span class="math inline">\(\mathbf{H}^T\mathbf{H}\)</span> 的可逆性等价链</p>
+<p>对于任意实矩阵 <span class="math inline">\(\mathbf{H} \in \mathbb{R}^{N \times p}\)</span>，格拉姆矩阵（Gram Matrix）<span class="math inline">\(\mathbf{H}^T\mathbf{H}\)</span> 天然是<strong>半正定</strong>的，因为：</p>
+<p><span class="math display">\[\vec{x}^T(\mathbf{H}^T\mathbf{H})\vec{x} = (\mathbf{H}\vec{x})^T(\mathbf{H}\vec{x}) = \Vert{}\mathbf{H}\vec{x}\Vert{}_2^2 \ge 0\]</span></p>
+<p>它进一步成为严格正定（即可逆）的充要条件链为：</p>
+<p><span class="math display">\[\mathbf{H}^T\mathbf{H} \text{ 严格正定 } (\succ 0) \iff \mathbf{H}^T\mathbf{H} \text{ 可逆} \iff \operatorname{rank}(\mathbf{H}^T\mathbf{H}) = \operatorname{rank}(\mathbf{H}) = p \quad (\text{要求 } N \ge p)\]</span></p>
+<p><em>(推导核心：<span class="math inline">\(\Vert{}\mathbf{H}\vec{x}\Vert{}_2^2 = 0 \iff \mathbf{H}\vec{x} = \vec{0}\)</span>。只有当 <span class="math inline">\(\mathbf{H}\)</span> 满列秩即 <span class="math inline">\(\operatorname{rank}(\mathbf{H}) = p\)</span> 时，零空间 <span class="math inline">\(\mathcal{N}(\mathbf{H}) = \{\vec{0}\}\)</span>，从而保证对任意 <span class="math inline">\(\vec{x} \neq \vec{0}\)</span> 恒有 <span class="math inline">\(\vec{x}^T\mathbf{H}^T\mathbf{H}\vec{x} \gt 0\)</span>。)</em></p>
+<hr>
+</section>
+</section>
+<section id="fourier-transfer" class="level3">
+<h3 class="anchored" data-anchor-id="fourier-transfer">Fourier Transfer</h3>
+<p><span class="math inline">\(x[n]=\sum_k (a_k \cos k \frac{2\pi}{N}n+b_k \sin k \frac{2 \pi}{N} n)+w[n]\)</span></p>
+<p><span class="math display">\[
+[x[1],\dots,x[n]]^T=\vec{H} [a_1,a_2,\dots,a_M,b_1,\dots,b_M]^T + \vec{w}
+\]</span></p>
+<p><span class="math inline">\(\vec{H}=(\vec{h}_1,\dots,\vec{h}_M,\vec{h'}_1,\dots, \vec{h'}_M\)</span>,</p>
+<p><span class="math display">\[
+\vec{h}_i^T\vec{h}_j=\sum_n \cos i \frac{2 \pi}{N}n \cos j\frac{2\pi}{N}n=\frac{1}{2}\sum (\cos (i+j)\frac{2\pi}{N}n=\cos (i-j)\frac{2\pi}{N}n)
+\]</span></p>
+<p><span class="math display">\[
+\sum \cos (i+j)\frac{2\pi}{N}n=Re(\frac{1-e^{}}{1-e^{}})=0, \sum cos(i-j)\frac{2\pi}{N}n=Re(\frac{1-e^{}}{1-e^{}})=\frac{N}{2}
+\]</span></p>
+<p>the same for <span class="math inline">\(\vec{h'}\)</span></p>
+</section>
+<section id="一般形式" class="level3">
+<h3 class="anchored" data-anchor-id="一般形式">一般形式</h3>
+<p><span class="math inline">\(\vec{x}=\vec{H}\vec{\theta}+\vec{s}+\vec{w}\)</span>, <span class="math inline">\(\vec{s}\)</span> 是确定信号，<span class="math inline">\(\vec{w} \sim \mathcal{N}(0,C)\)</span> 高斯非白噪声</p>
+</section>
+<section id="eg-example" class="level3">
+<h3 class="anchored" data-anchor-id="eg-example">eg example</h3>
+<p>1 <span class="math inline">\(x[n]=A+w[n], w \sim \mathcal{N}(0,C)\)</span></p>
+<p><span class="math display">\[
+\vec{x}=\mathbb{1} A+ \vec{w} = (H^TC^{-1}H)^{-1}H^TC^{-1}\vec{x}=
+\]</span></p>
+<p><span class="math inline">\(C_A=\frac{1}{\mathbb{1}^TC^{-1}\mathbb{1}}\)</span></p>
+<p><span class="math inline">\(\hat{A}=(\mathbb{1}^T\mathbb{1})^{-1} \mathbb{1} ...= \frac{1}{N} \sum_{n=0}^{N-1} (x[n]-r^n)\)</span></p>
+<p>2 不存在有效估计量，MVUE存在，</p>
+<p><span class="math inline">\(x[n]=A+w[n]\)</span></p>
+<p><span class="math inline">\(S_1=\{x[0],\dots,x[n]\},S_2=\{x[0]+x[1],x[1]+x[2],\dots,x[n-2]+x[n-1]\},S_3=\{\sum_n x[n]\}\)</span></p>
+<p>退化的高斯分布</p>
+<p>联合分布，退化的联合分布 <span class="math inline">\(F(y|x)=P\{Y \leq y| X=x\}={1(x\leq y),0(others)},X=Y\)</span> ，求导出来奇异函数 <span class="math inline">\(\delta\)</span></p>
+<p><span class="math display">\[
+\frac{p(x;A)\delta(T_0-T(x))}{p(T(x)=T_0);A}=\frac{\frac{1}{(\sqrt{2\pi}\sigma)^N} e^{} \delta(T_0-T(x))}{\frac{1}{(\sqrt{2\pi}\sigma)^N} e^{}}=
+\]</span></p>
+<p>与A无关，是充分统计量</p>
+<p>fisher 定理 若pdf可以进行分解 <span class="math inline">\(p(x;\theta)=g(T(x),\theta)h(x)\)</span> ,则 <span class="math inline">\(T(x)\)</span> 是充分统计量</p>
 
 
+</section>
 </section>
 </section>
 
@@ -589,7 +771,8 @@ f(\hat{A}) \approx f(A) + f'(A)(\hat{A} - A) = A^2 + 2A(\hat{A} - A)
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -598,8 +781,69 @@ f(\hat{A}) \approx f(A) + f'(A)(\hat{A} - A) = A^2 + 2A(\hat{A} - A)
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -613,6 +857,7 @@ f(\hat{A}) \approx f(A) + f'(A)(\hat{A} - A) = A^2 + 2A(\hat{A} - A)
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -775,44 +1020,54 @@ f(\hat{A}) \approx f(A) + f'(A)(\hat{A} - A) = A^2 + 2A(\hat{A} - A)
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -910,6 +1165,9 @@ f(\hat{A}) \approx f(A) + f'(A)(\hat{A} - A) = A^2 + 2A(\hat{A} - A)
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"可滚动的代码","output":"可滚动的输出"};
   </script>
 </div> <!-- /content -->
 

@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>土壤水分反演与射频干扰抑制 · 互动导读</title>
+<style>
+  :root {
+    --ink: #1c1915;
+    --muted: #5c564c;
+    --navy: #1f3a5f;
+    --accent: #9d2c22;
+    --teal: #0f6e72;
+    --ochre: #8a5a12;
+    --paper: #f3efe6;
+    --card: #fffdf8;
+    --line: #e0d6c6;
+    --soft: #e7f0f0;
+    --warn: #f8ebe6;
+    --ok: #e7f2ea;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Noto Serif SC", "PMingLiU", serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.75;
+  }
+  a { color: var(--navy); }
+  .skip {
+    position: absolute; left: 1rem; top: -4rem;
+    background: var(--navy); color: white; padding: 0.4rem 0.7rem;
+  }
+  .skip:focus { top: 0.6rem; }
+  .layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    max-width: 1180px;
+    margin: 0 auto;
+    gap: 0 2rem;
+    padding: 0 1.25rem 4rem;
+  }
+  nav {
+    position: sticky; top: 0;
+    align-self: start;
+    max-height: 100vh;
+    overflow: auto;
+    padding: 1.4rem 0 2rem;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+  nav .brand {
+    color: var(--navy);
+    font-weight: 650;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.8rem;
+  }
+  nav ol { list-style: none; margin: 0; padding: 0; }
+  nav a {
+    display: block;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.32rem 0.55rem;
+    border-left: 2px solid transparent;
+  }
+  nav a[aria-current="true"] {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: transparent;
+  }
+  main { min-width: 0; padding-top: 1.6rem; }
+  header.hero { margin-bottom: 1.6rem; }
+  .kicker {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin: 0 0 0.45rem;
+  }
+  h1 {
+    font-family: var(--sans);
+    font-weight: 680;
+    font-size: 1.72rem;
+    line-height: 1.35;
+    color: var(--navy);
+    margin: 0 0 0.7rem;
+  }
+  h2 {
+    font-family: var(--sans);
+    font-size: 1.35rem;
+    line-height: 1.35;
+    color: var(--navy);
+    margin: 2.4rem 0 0.7rem;
+    padding-top: 0.4rem;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin: 1.4rem 0 0.4rem;
+  }
+  p { margin: 0.7rem 0; }
+  .lede { font-size: 1.08rem; }
+  .verdict {
+    border-left: 3px solid var(--navy);
+    margin: 1rem 0 1.3rem;
+    padding: 0.15rem 0 0.15rem 1rem;
+  }
+  .verdict .tag {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+  button.term {
+    font: inherit;
+    color: var(--navy);
+    background: none;
+    border: 0;
+    border-bottom: 1px dashed var(--teal);
+    padding: 0 0.05em;
+    cursor: pointer;
+  }
+  button.term:hover, button.term:focus-visible { background: var(--soft); }
+  .eq {
+    font-family: var(--serif);
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 0.75rem 1rem;
+    margin: 0.9rem 0;
+    overflow-x: auto;
+    text-align: center;
+    line-height: 1.55;
+  }
+  .eq .note {
+    display: block;
+    text-align: left;
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-top: 0.35rem;
+  }
+  .lab {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 0.9rem 1rem 1.1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .lab h3 { margin-top: 0.2rem; }
+  .lab-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+    font-family: var(--sans);
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem 1.2rem;
+    margin: 0.6rem 0 0.8rem;
+    font-family: var(--sans);
+    font-size: 0.86rem;
+  }
+  .ctrl { display: block; color: var(--muted); margin: 0; }
+  .ctrl output { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 650; }
+  input[type="range"] { display: block; width: 100%; margin-top: 0.2rem; accent-color: var(--navy); }
+  .readout {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin: 0.4rem 0 0.8rem;
+  }
+  .stat {
+    background: var(--paper);
+    padding: 0.4rem 0.55rem 0.5rem;
+    min-width: 0;
+  }
+  .stat b {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 650;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat span {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .charts.one { grid-template-columns: 1fr; }
+  figure { margin: 0; }
+  figcaption {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.45;
+    margin-top: 0.3rem;
+  }
+  svg.chart { width: 100%; height: auto; background: white; border: 1px solid var(--line); }
+  svg text { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.3rem 0 0.6rem; }
+  button.chip, button.ghost {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--navy);
+    padding: 0.28rem 0.55rem;
+    cursor: pointer;
+  }
+  button.chip[aria-pressed="true"] { background: var(--navy); color: white; border-color: var(--navy); }
+  button.ghost:hover, button.chip:hover { border-color: var(--navy); }
+  .call {
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    padding: 0.7rem 0.8rem;
+    background: var(--soft);
+    margin: 0.6rem 0;
+  }
+  .call.warn { background: var(--warn); }
+  .call.ok { background: var(--ok); }
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+    margin: 0.6rem 0;
+    font-family: var(--sans);
+  }
+  .flow button {
+    font: inherit;
+    font-size: 0.82rem;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--navy);
+    color: var(--navy);
+    padding: 0.45rem 0.6rem;
+    cursor: pointer;
+    max-width: 11rem;
+  }
+  .flow button[aria-pressed="true"] { background: var(--navy); color: white; }
+  .flow .arr { color: var(--muted); }
+  .chain {
+    display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;
+    font-family: var(--sans); font-size: 0.84rem; margin: 0.8rem 0;
+  }
+  .chain span {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 0.35rem 0.5rem;
+  }
+  .chain i { color: var(--teal); font-style: normal; }
+  table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 0.84rem; line-height: 1.4; }
+  th, td { border-bottom: 1px solid var(--line); padding: 0.32rem 0.45rem; text-align: right; vertical-align: top; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--navy); font-weight: 650; }
+  .table-wrap { overflow-x: auto; margin: 0.6rem 0 1rem; }
+  details {
+    margin: 0.7rem 0;
+    border-top: 1px solid var(--line);
+    padding-top: 0.4rem;
+  }
+  summary { cursor: pointer; color: var(--navy); font-family: var(--sans); font-size: 0.92rem; }
+  .q { margin: 0.8rem 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem 1.2rem; }
+  #glossary .entry { border-top: 1px solid var(--line); padding: 0.85rem 0; }
+  #glossary h3 { margin: 0 0 0.25rem; }
+  #glossary h3 i { font-weight: 450; color: var(--muted); font-size: 0.86rem; }
+  #gsearch {
+    width: 100%;
+    font: inherit;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--line);
+    background: white;
+    margin: 0.4rem 0 0.6rem;
+  }
+  #drawer {
+    position: fixed;
+    top: 0; right: 0;
+    width: min(420px, 100%);
+    height: 100vh;
+    background: var(--card);
+    border-left: 1px solid var(--line);
+    padding: 1rem 1.1rem 2rem;
+    overflow: auto;
+    transform: translateX(105%);
+    transition: transform 0.18s ease;
+    z-index: 20;
+  }
+  #drawer.open { transform: none; }
+  #drawer .drawer-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--sans); font-size: 0.8rem; color: var(--muted);
+  }
+  footer.note {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+    padding-top: 0.8rem;
+  }
+  #selftest.bad { color: var(--accent); }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    nav { position: sticky; top: 0; background: var(--paper); z-index: 5; max-height: none; border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+    nav ol { display: flex; gap: 0.2rem; overflow: auto; }
+    nav a { border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+    nav a[aria-current="true"] { border-bottom-color: var(--accent); }
+    .controls, .readout { grid-template-columns: 1fr 1fr; }
+    .charts, .cols { grid-template-columns: 1fr; }
+    h1 { font-size: 1.4rem; }
+  }
+  @media (max-width: 560px) {
+    .readout, .controls { grid-template-columns: 1fr; }
+    body { font-size: 16.5px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#start">跳到正文</a>
+<div class="layout">
+<nav aria-label="章节">
+  <div class="brand">互动导读</div>
+  <ol>
+    <li><a href="#start">先看结论</a></li>
+    <li><a href="#physics">水如何改变微波</a></li>
+    <li><a href="#pipeline">四步怎么串</a></li>
+    <li><a href="#mismatch">误差流向谁</a></li>
+    <li><a href="#crlb">森林里为何变差</a></li>
+    <li><a href="#rfi">干扰如何检出</a></li>
+    <li><a href="#fill">缺了的数如何补</a></li>
+    <li><a href="#invert">楔形与置信度</a></li>
+    <li><a href="#limits">局限与自测</a></li>
+    <li><a href="#glossary">术语表</a></li>
+  </ol>
+</nav>
+<main id="start">
+<header class="hero">
+  <p class="kicker">GOSAT-GW / AMSR3 · 给有微积分与线性代数基础的读者</p>
+  <h1>土壤水分反演与 C 波段射频干扰抑制</h1>
+  <p class="lede">卫星量到的不是土壤照片，而是地面自己发出的微波有多强。水越多，土壤越“亮”地反射微波、越少地向外发射，天线收到的功率就越低。这份报告把这件事倒过来做：由功率估计含水量，并处理植被、地面起伏和地面通信信号造成的干扰。下面每一节都先给结论，再让你拖动与论文同一套物理模型，自己看到数字为什么是那样。</p>
+  <p>虚线下划线的词可以点开。页面不依赖网络。滑块在浏览器里现算 Dobson 介电、Fresnel 反射、Q-H 粗糙度和零阶 τ–ω 辐射传输；页脚会核对它与论文表格是否对齐。</p>
+</header>
+
+<div class="verdict">
+  <span class="tag">三句话结论</span>
+  <p>粗糙度若在 10.65 GHz 仍沿用 C 波段的常数，σ = 0.45 cm 时亏损 Δh = 0.059。植被光学厚度被钉死时，水分被低估 0.0243 m³/m³（每立方米土壤少算约 24 升水）；两个参数一起估计时，这笔误差改道进入光学厚度，升高约 0.019。</p>
+  <p>密植被区变差，是土壤信号被冠层吃掉。m<sub>v</sub> = 0.25 时，水分灵敏度从 τ = 0.10 的 171 K 降到 τ = 1.10 的 7 K，误差下界从 0.0041 升到 0.0593。两个未知数的夹角其实在变好，信息矩阵一直良态。</p>
+  <p>6.925 GHz 上的人为射频干扰会把亮温抬高。按真实地表标定的谱残差门限，V 极化大约要 8.7 K 才响，所以 5–8.7 K 的中等干扰要靠与 7.3 GHz 的差值来补。补上的亮温自带方差 0.27 K²，这个方差写进该像元的误差下界，不丢弃。</p>
+</div>
+
+<h2>这份数据是什么</h2>
+<p>仪器是 2025 年 6 月发射的温室气体与水循环卫星 <button class="term" data-term="t-amsr" type="button">GOSAT-GW / AMSR3</button>。AMSR3 是一台圆锥扫描微波辐射计：天线斜着转圈，地面入射角几乎全程保持 55°。报告使用 2026 年 6 月 30 日的 <button class="term" data-term="t-l1b" type="button">L1B 降轨</button>亮温，研究区为北美中东部（22.57°N–61.31°N，94.86°W–62.13°W），去掉海洋后有 63992 个陆表像元。这里同时有大平原农田、五大湖水陆交界、阿巴拉契亚森林和东海岸城市群，土壤湿度、植被和人为无线电干扰都足够丰富。</p>
+<p>反演真正使用的低频通道是 6.925、7.30、10.25、10.65、18.70 GHz。36.42 GHz 的 V 极化用来估计地表温度，不直接反演水分。星上反演做在 6.925 GHz，因为这个频率对水最敏感；更高频率是检测干扰和填补空洞时的参照。</p>
+
+<h2 id="physics">水如何改变卫星看到的微波</h2>
+<div class="verdict">
+  <span class="tag">先看结论</span>
+  <p>干燥土壤在 6.925 GHz 的介电实部约 4，体积含水量 0.40 时约 23。界面反射因此大幅增强，亮温下降。AMSR3 的 55° 落在 V 极化伪布儒斯特角的低角一侧：V 极化已经比较“亮”，H 极化仍对水很敏感。两个极化合在一起，才有机会把含水量和植被分开。</p>
+</div>
+
+<p><button class="term" data-term="t-passive" type="button">被动微波辐射计</button>不发射信号，只接收地物自己的热辐射。在微波频段，一个物体发出的功率可以用 <button class="term" data-term="t-tb" type="button">亮温</button> T<sub>B</sub> 来记。瑞利–金斯近似说：频率足够低时，功率与物理温度成正比，所以亮温大约等于“发射率 × 物理温度”，再被植被改写。</p>
+<p>液态水分子是极性分子，会跟着微波电场来回转向，这叫 <button class="term" data-term="t-debye" type="button">Debye 弛豫</button>。水的 <button class="term" data-term="t-eps" type="button">相对介电常数</button>因此远大于干土矿物。土壤变湿，混合介电常数上升，土壤–空气界面的 <button class="term" data-term="t-fresnel" type="button">Fresnel 反射率</button>上升，<button class="term" data-term="t-emis" type="button">发射率</button> e = 1 − R 下降，卫星收到的亮温下降。方向和“湿地在可见光里更暗”一致，机制是介电，不是颜色。</p>
+
+<div class="chain" aria-label="正向模型的复合顺序">
+  <span>含水量 m<sub>v</sub></span><i>→</i>
+  <span>Dobson 介电 ε</span><i>→</i>
+  <span>Fresnel 反射 R</span><i>→</i>
+  <span>Q-H 粗糙反射 Γ</span><i>→</i>
+  <span>τ–ω 亮温 T<sub>B</sub></span>
+</div>
+<p>这条链就是报告里的正向算子 F。它把未知数 θ = [m<sub>v</sub>, τ]<sup>T</sup> 变成两个极化的亮温。反演是它的逆。链上每一环都可导，所以整条链可导，这就是标题里“可微”的意思。</p>
+
+<h3>把植被和粗糙地面写进同一条公式</h3>
+<p>冠层被看成一层弱散射的雾。<button class="term" data-term="t-tau" type="button">植被光学厚度</button> τ 越大，雾越浓。斜视时路径更长，单程透过率是</p>
+<div class="eq">γ = exp(−τ / cos θ)</div>
+<p><button class="term" data-term="t-omega" type="button">单次散射反照率</button> ω 是冠层收到辐射后不再朝辐射计发出的那一部分。忽略冠层内的多次散射、也忽略天空向下的辐射，就得到零阶模型：</p>
+<div class="eq">
+  T<sub>Bp</sub> = T<sub>s</sub> (1 − Γ<sub>p</sub>) γ + T<sub>c</sub> (1 − ω) (1 − γ) [1 + Γ<sub>p</sub> γ]
+  <span class="note">第一项：土壤发出的辐射，穿过冠层到达卫星。第二项：冠层自己向上的辐射，加上先向下、被土壤反射、再穿过冠层的那一份。p 是 H 或 V 极化。报告的数值实验取 T<sub>s</sub> = T<sub>c</sub> = 295 K，ω = 0.06，天空下行亮温为 0。</span>
+</div>
+<p>真实地面不是镜子。<button class="term" data-term="t-qh" type="button">Q-H 模型</button>用两个数修改光滑表面的反射率：h 把镜面反射乘上 e<sup>−h</sup>（起伏把能量散射掉，反射变小、发射变大），q 把一部分能量混进另一个极化。</p>
+<div class="eq">Γ<sub>p</sub> = [(1 − q) R<sub>p</sub> + q R<sub>q</sub>] exp(−h)</div>
+<p>同一块地面，波长越短，同样的高度起伏显得越崎岖。报告不把每个频率的 h 都当成新未知数，而用一个几何量 σ（表面高度的均方根，单位厘米）通过幂律管住全部通道。基准频率 f<sub>0</sub> = 6.925 GHz，相关长度 l = 6.0 cm：</p>
+<div class="eq">
+  h(f) = h<sub>0</sub> (f / f<sub>0</sub>)<sup>0.55</sup>，&nbsp; h<sub>0</sub> = 0.22 (σ / 0.45 cm)<sup>2</sup><br>
+  q(f) = clip[ 0.08 (σ / l) (f / f<sub>0</sub>)<sup>0.35</sup> , 0 , 0.25 ]
+  <span class="note">σ = 0.45 cm 时，基准频率上 h<sub>0</sub> = 0.22、q<sub>0</sub> = 0.006。频率升高，h 变大。这就是波数频散：电尺寸 k<sub>0</sub>σ = 2πσ/λ 随频率改变。</span>
+</div>
+<p>物理温度会同时抬高两个极化。微波极化差指数把它消掉一阶：</p>
+<div class="eq">MPDI = (T<sub>BV</sub> − T<sub>BH</sub>) / (T<sub>BV</sub> + T<sub>BH</sub>)</div>
+
+<div class="lab" id="lab-physics">
+  <div class="lab-head">
+    <h3>实验台：同一套正向模型</h3>
+    <button class="ghost" type="button" id="phy-reset">恢复默认</button>
+  </div>
+  <div class="presets">
+    <button class="chip" type="button" data-phy="dry">偏干裸土</button>
+    <button class="chip" type="button" data-phy="mid">论文多频表的设置</button>
+    <button class="chip" type="button" data-phy="wet">湿土</button>
+    <button class="chip" type="button" data-phy="forest">密冠层</button>
+  </div>
+  <div class="controls">
+    <label class="ctrl">体积含水量 m<sub>v</sub>（m³/m³）<output id="o-mv"></output>
+      <input id="phy-mv" type="range" min="0.02" max="0.48" step="0.005" value="0.25">
+    </label>
+    <label class="ctrl">植被光学厚度 τ <output id="o-tau"></output>
+      <input id="phy-tau" type="range" min="0" max="1.2" step="0.01" value="0.10">
+    </label>
+    <label class="ctrl">入射角 θ（度）<output id="o-th"></output>
+      <input id="phy-th" type="range" min="0" max="80" step="0.5" value="55">
+    </label>
+    <label class="ctrl">均方根高度 σ（cm）<output id="o-sig"></output>
+      <input id="phy-sig" type="range" min="0" max="0.8" step="0.01" value="0.40">
+    </label>
+    <label class="ctrl">单次散射反照率 ω <output id="o-om"></output>
+      <input id="phy-om" type="range" min="0" max="0.15" step="0.005" value="0.06">
+    </label>
+    <label class="ctrl">当前读数的频率（GHz）<output id="o-f"></output>
+      <input id="phy-f" type="range" min="6.9" max="36.5" step="0.025" value="6.925">
+    </label>
+  </div>
+  <div class="readout" id="phy-stats"></div>
+  <div class="charts">
+    <figure>
+      <svg id="chart-ang" class="chart" viewBox="0 0 520 340" role="img"></svg>
+      <figcaption>光滑裸土（σ = 0、无植被）的发射率随入射角变化。实线 V，虚线 H。竖线是当前入射角。这张图对应论文图 2.1 的物理内容。</figcaption>
+    </figure>
+    <figure>
+      <svg id="chart-tb" class="chart" viewBox="0 0 520 340" role="img"></svg>
+      <figcaption>C / X / Ka 三个通道的 V 极化亮温随含水量变化，使用上面的 τ、σ、θ、ω。竖线是当前 m<sub>v</sub>。频率越高，曲线越平，水分越难看出来。</figcaption>
+    </figure>
+  </div>
+  <p id="phy-sentence" class="call"></p>
+</div>
+
+<p>论文在光滑界面上给出的伪布儒斯特角：m<sub>v</sub> = 0.08 时 66.5°，0.22 时 74.0°，0.38 时 78.0°，峰值发射率都在 0.996 以上。55° 位于这些角的左侧。把实验台的 τ、σ 设为 0、入射角拖过 55°，可以看到 V 极化发射率先升后降，H 极化则一路下降。</p>
+<p>含水量从 0.05 增到 0.40、τ = 0.10、σ = 0.40 cm 时，论文给出的亮温动态范围是：C 波段 H 极化 59.3 K、V 极化 38.0 K；到 Ka 波段只剩 39.3 K 和 17.0 K。高频同时有两件不利的事：土壤介电对比变弱，粗糙度参数 h 从 0.174 升到 0.433，反射被压得更低，水分造成的差别被缩小。</p>
+
+<h2 id="pipeline">四步算法怎么串在一起</h2>
+<p>观测写成 y = F(θ) + w。对星上反演，y 是一个像元的亮温，θ 是 [m<sub>v</sub>, τ]<sup>T</sup>，w 是辐射计噪声。C 波段噪声标准差取 0.34 K。整条处理链是：</p>
+<div class="flow" role="tablist">
+  <button type="button" data-stage="1" aria-pressed="true">1 · 正向算子 F</button>
+  <span class="arr">→</span>
+  <button type="button" data-stage="2">2 · 检测干扰</button>
+  <span class="arr">→</span>
+  <button type="button" data-stage="3">3 · 邻频补数</button>
+  <span class="arr">→</span>
+  <button type="button" data-stage="4">4 · 查找表反演</button>
+</div>
+<div id="stage-copy" class="call"></div>
+<p>没被告警的像元跳过第 3 步，原始亮温直接进入查找表。被告警的像元用邻频预测替换 6.925 GHz，并把预测误差当作这个像元更大的观测噪声。误差没有被藏起来。</p>
+
+<h2 id="mismatch">同一笔粗糙度误差，会流向不同的未知数</h2>
+<div class="verdict">
+  <span class="tag">先看结论</span>
+  <p>h 和 τ 出现在同一个指数里。谁是自由未知数，误差就进谁。τ 固定时，10.65 GHz 沿用 C 波段粗糙度会造成水分干偏；联合反演时水分几乎不受影响，光学厚度被高估，高估量接近 ½ Δh cos θ。</p>
+</div>
+<p>星上业务反演做在基准频率 6.925 GHz，此时 (f/f<sub>0</sub>)<sup>0.55</sup> = 1，频散项不参与。频散成为问题，是在 6.925 GHz 被干扰毁了、又无法重构、不得不改用 10.65 GHz 的时候。若这时仍把 h 写成 h<sub>0</sub>，模型比真实地表更光滑。</p>
+<p>在 ω 很小、土壤和冠层温度相同的条件下，零阶模型收成：</p>
+<div class="eq">
+  1 − T<sub>Bp</sub> / T<sub>s</sub> ≈ [(1 − q) R<sub>p</sub> + q R<sub>q</sub>] exp( − h − 2τ / cos θ )
+  <span class="note">指数里只有一个组合：h + 2τ/cos θ。反射率那一项才含有 m<sub>v</sub>。Δh = h(f) − h<sub>0</sub> 是结构误差，不是随机噪声。</span>
+</div>
+<p>真实的 10.65 GHz 更粗糙，h 更大，指数更负，反射更弱，亮温更高。反演模型若少写了这段 h，就得用别的未知数把亮温补高。</p>
+<div class="cols">
+  <div>
+    <h3>配置 A：τ 被先验钉死</h3>
+    <p>指数里没有自由参数能吸收 Δh。模型只能把反射率 R(m<sub>v</sub>) 调低。反射率低意味着土壤更干，于是 m̂<sub>v</sub> 系统性偏干。σ = 0.45 cm 时，论文在 τ = 0.10 上得到双极化干偏 −0.0243；σ = 0.60 cm 时干偏 −0.0417，超过 0.04 的常用精度指标。</p>
+  </div>
+  <div>
+    <h3>配置 B：m<sub>v</sub> 与 τ 一起估</h3>
+    <p>把 τ 增大，可以让指数里的和保持不变：</p>
+    <div class="eq">Δτ̂ ≈ ½ Δh cos θ</div>
+    <p>σ = 0.45 cm、θ = 55° 时，Δh = 0.059，预测值是 0.0169。无噪声联合反演得到的光学厚度偏差是 +0.0192，水分偏差只有 −0.0015。水分上剩下的那一点来自 q 和 ω 的二阶效应。</p>
+  </div>
+</div>
+
+<div class="table-wrap">
+<table>
+  <caption style="caption-side:bottom;text-align:left;font-family:var(--sans);font-size:0.78rem;color:var(--muted);padding-top:0.4rem">论文在 10.65 GHz 的无噪声实验。联合反演对 12 个含水量和 3 个光学厚度取内部解平均；单参数实验把 τ 固定为真值 0.10。</caption>
+  <thead>
+    <tr><th>σ (cm)</th><th>Δh</th><th>联合反演的水分偏差</th><th>联合反演的 τ 偏差</th><th>½Δh cos 55°</th><th>τ 固定时的水分干偏</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0.30</td><td>0.026</td><td>+0.0008</td><td>+0.0100</td><td>0.0075</td><td>−0.0111</td></tr>
+    <tr><td>0.45</td><td>0.059</td><td>−0.0015</td><td>+0.0192</td><td>0.0169</td><td>−0.0243</td></tr>
+    <tr><td>0.60</td><td>0.104</td><td>−0.0107</td><td>+0.0283</td><td>0.0300</td><td>−0.0417</td></tr>
+  </tbody>
+</table>
+</div>
+<p>再加上标准差 0.70 K 的高斯噪声、重复 200 次，σ = 0.45 cm 的联合反演仍给出水分偏差 −0.0042（RMSE 0.0133）和光学厚度偏差 +0.0166（RMSE 0.0200），没有解贴到搜索边界上。噪声没有改变误差的去向。</p>
+
+<div class="lab" id="lab-mis">
+  <div class="lab-head">
+    <h3>实验台：在 10.65 GHz 沿用 C 波段粗糙度</h3>
+    <button class="ghost" type="button" id="mis-reset">恢复 σ = 0.45</button>
+  </div>
+  <div class="controls">
+    <label class="ctrl">真实 σ（cm）<output id="o-msig"></output>
+      <input id="mis-sig" type="range" min="0.2" max="0.8" step="0.01" value="0.45">
+    </label>
+    <label class="ctrl">真实 m<sub>v</sub> <output id="o-mmv"></output>
+      <input id="mis-mv" type="range" min="0.08" max="0.36" step="0.01" value="0.25">
+    </label>
+    <label class="ctrl">真实 τ <output id="o-mtau"></output>
+      <input id="mis-tau" type="range" min="0.05" max="0.8" step="0.01" value="0.15">
+    </label>
+  </div>
+  <div class="readout" id="mis-stats"></div>
+  <p id="mis-sentence" class="call"></p>
+  <div class="charts one">
+    <figure>
+      <svg id="chart-mis" class="chart" viewBox="0 0 720 280" role="img"></svg>
+      <figcaption>左：你选定的这一组真值。右：与论文相同的 36 组真值平均（m<sub>v</sub> 从 0.08 到 0.36 共 12 档，τ 为 0.05、0.15、0.30）。查找表步长与论文一致：联合反演 Δm<sub>v</sub> = 0.005、Δτ = 0.01。单参数的 τ 锁在真值上；右侧平均的单参数则按论文锁在 0.10。</figcaption>
+    </figure>
+  </div>
+</div>
+<details>
+  <summary>为什么指数里是 2τ 而不是 τ</summary>
+  <p>土壤辐射要穿过冠层一次，所以先乘 γ。它在总亮温里占的比重还要和“没有被反射”的部分一起看。当冠层和土壤同温、ω 可以忽略时，整理 1 − T<sub>B</sub>/T<sub>s</sub> 会再出现一个 γ，因为冠层向下的辐射被土壤反射后还要再穿过冠层。γ² = exp(−2τ/cos θ)，于是 h 和 2τ/cos θ 加在同一个指数上。系数 1/2 就是从这个 2 来的：要抵消 Δh，τ 只需增加 ½ Δh cos θ。</p>
+</details>
+
+<h2 id="crlb">密植被区变差，是信号变弱</h2>
+<div class="verdict">
+  <span class="tag">先看结论</span>
+  <p>任何无偏估计的标准差都不可能低于克拉美–罗下界。这个下界可以拆成“水分灵敏度”和“两个参数分得开分不开”。植被变密时，分得开的程度在变好，灵敏度却下降约 25 倍。精度失效来自灵敏度衰减。</p>
+</div>
+<p>设两个极化的噪声互不相关、标准差都是 σ<sub>n</sub>。正向算子对两个未知数的偏导数排成雅可比矩阵 J = [j<sub>m<sub>v</sub></sub>, j<sub>τ</sub>]。每一列是一个二维向量：这个参数增加一点点时，T<sub>BV</sub> 和 T<sub>BH</sub> 各自改变多少开尔文。</p>
+<div class="eq">
+  CRLB<sub>std</sub>(m<sub>v</sub>) = σ<sub>n</sub> / ( ‖j<sub>m<sub>v</sub></sub>‖<sub>2</sub> · |sin ψ| )
+  <span class="note">ψ 是水分灵敏度向量和植被灵敏度向量的夹角。分母第一项是信号有多强，第二项是两个信号的方向差多少。σ<sub>n</sub> = 0.34 K。</span>
+</div>
+<details>
+  <summary>这个分解是怎么从矩阵里变出来的</summary>
+  <p>Fisher 信息矩阵是 I = J<sup>T</sup> J / σ<sub>n</sub>²。两列向量的 Gram 行列式等于 ‖j<sub>m<sub>v</sub></sub>‖² ‖j<sub>τ</sub>‖² sin²ψ。逆矩阵左上角是 ‖j<sub>τ</sub>‖² / det(J<sup>T</sup>J) = 1 / (‖j<sub>m<sub>v</sub></sub>‖² sin²ψ)。再乘 σ<sub>n</sub>² 并开方，就得到上面的公式。|sin ψ| 接近 0 时，两列几乎平行，矩阵病态，两个参数交换一点、观测几乎不变。|sin ψ| 接近 1 时，两个方向垂直，参数分得开。</p>
+</details>
+<p>报告对整条 Dobson → Fresnel → Q-H → τ–ω 的链做了解析求导，并与步长 10<sup>−5</sup> 的中心差分比较，最大差 1.814×10<sup>−7</sup> K。本页使用中心差分，因此你在下面看到的数应与论文表接近，而不是另一套模型。</p>
+
+<div class="table-wrap">
+<table>
+  <caption style="caption-side:bottom;text-align:left;font-family:var(--sans);font-size:0.78rem;color:var(--muted);padding-top:0.4rem">论文表：m<sub>v</sub> = 0.25，σ = 0.45 cm，h = 0.220，σ<sub>n</sub> = 0.34 K，C 波段。</caption>
+  <thead>
+    <tr><th>τ</th><th>‖j<sub>m<sub>v</sub></sub>‖ (K)</th><th>|sin ψ|</th><th>条件数</th><th>CRLB</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0.10</td><td>171.0</td><td>0.4845</td><td>19.34</td><td>0.0041</td></tr>
+    <tr><td>0.30</td><td>87.67</td><td>0.5108</td><td>16.25</td><td>0.0076</td></tr>
+    <tr><td>0.50</td><td>45.42</td><td>0.5499</td><td>12.82</td><td>0.0136</td></tr>
+    <tr><td>0.70</td><td>23.86</td><td>0.6085</td><td>9.32</td><td>0.0234</td></tr>
+    <tr><td>0.90</td><td>12.76</td><td>0.6965</td><td>6.16</td><td>0.0383</td></tr>
+    <tr><td>1.10</td><td>6.98</td><td>0.8217</td><td>3.70</td><td>0.0593</td></tr>
+  </tbody>
+</table>
+</div>
+<p>读表时把两列分开看。|sin ψ| 从 0.48 升到 0.82，条件数从 19 降到 3.7，矩阵变得更健康。与此同时 ‖j<sub>m<sub>v</sub></sub>‖ 掉了约 25 倍，CRLB 从 0.0041 升到 0.0593，在 τ = 0.90 时是 0.0383，紧贴 0.04 的指标。</p>
+<p>湿土会更早越过这条线。Fresnel 反射率对介电常数是凹的：介电实部只有 4–6 时，反射率对水分的斜率大；实部到了 20–25，反射率趋于饱和，同样的冠层衰减会让 CRLB 更早超过阈值。m<sub>v</sub> ≤ 0.10 时，τ 一直到 1.10，CRLB 都还低于 0.04。m<sub>v</sub> = 0.45 时，τ 到 0.73 左右就碰到 0.04。</p>
+
+<div class="lab" id="lab-crlb">
+  <div class="lab-head">
+    <h3>实验台：两个箭头，和一个下界</h3>
+    <button class="ghost" type="button" id="crlb-reset">回到 m<sub>v</sub> = 0.25</button>
+  </div>
+  <div class="controls">
+    <label class="ctrl">m<sub>v</sub> <output id="o-cmv"></output>
+      <input id="crlb-mv" type="range" min="0.05" max="0.45" step="0.01" value="0.25">
+    </label>
+    <label class="ctrl">τ <output id="o-ctau"></output>
+      <input id="crlb-tau" type="range" min="0.05" max="1.15" step="0.01" value="0.10">
+    </label>
+    <label class="ctrl">噪声 σ<sub>n</sub>（K）<output id="o-cn"></output>
+      <input id="crlb-n" type="range" min="0.20" max="1.20" step="0.01" value="0.34">
+    </label>
+    <label class="ctrl" style="justify-content:flex-end">
+      <span><input id="crlb-rec" type="checkbox"> 这个像元的 C 波段是重构的（方差改用 0.271 与 0.274 K²）</span>
+    </label>
+  </div>
+  <div class="readout" id="crlb-stats"></div>
+  <div class="charts">
+    <figure>
+      <svg id="chart-vec" class="chart" viewBox="0 0 520 360" role="img"></svg>
+      <figcaption>在 (T<sub>BH</sub>, T<sub>BV</sub>) 平面上，红箭头是水分灵敏度，青箭头是植被灵敏度，海军蓝虚线是水分箭头垂直于植被箭头的分量。下界只跟这条垂直分量的长度有关。</figcaption>
+    </figure>
+    <figure>
+      <svg id="chart-crlb" class="chart" viewBox="0 0 520 360" role="img"></svg>
+      <figcaption>固定当前含水量，CRLB（海军蓝，左轴）和 |sin ψ|（青色，右轴）随 τ 的变化。水平线是 0.04。圆点是当前 τ。</figcaption>
+    </figure>
+  </div>
+  <p id="crlb-sentence" class="call"></p>
+</div>
+
+<h2 id="rfi">怎样在未知背景上认出射频干扰</h2>
+<div class="verdict">
+  <span class="tag">先看结论</span>
+  <p>自然地表在 6.9–18.7 GHz 的亮温，大致落在“对数频率”的一条直线上。直线的斜率和截距因地而异，可以未知。把观测投影到这条直线的正交补空间，背景就被消掉，剩下的能量只来自噪声和干扰。真实地表的残差比理论分布肥，所以门限用干净像元的 99.5% 分位数，V 极化对应约 8.7 K。门限以下的中等干扰，改由 6.925 与 7.30 GHz 的正差值来抓。</p>
+</div>
+<p><button class="term" data-term="t-rfi" type="button">射频干扰</button>来自地面通信和雷达。它不是热辐射，只会把某个通道的亮温抬高，在频谱上像一根刺。C 波段和 X 波段的陆表观测特别容易遇到它。</p>
+<p>五个通道的频率是 6.925、7.30、10.25、10.65、18.70 GHz，噪声标准差分别是 0.34、0.43、0.70、0.70、0.60 K。无干扰时把亮温写成对数频率的直线：</p>
+<div class="eq">
+  y = H β + w，&nbsp; H 的第 k 行是 [ 1 , ln(f<sub>k</sub> / f<sub>1</sub>) ]
+  <span class="note">β 是二维的，含截距和斜率，每个像元不同，而且不需要事先知道。这就是“谱流形”：所有干净像元都落在 H 的列空间附近，只是落在不同位置。</span>
+</div>
+<p>各通道噪声大小不同。先做白化：每个通道除以自己的 σ<sub>k</sub>，白化后的噪声方差都是 1。再做正交补投影</p>
+<div class="eq">P<sup>⊥</sup> = I − H̃ (H̃<sup>T</sup> H̃)<sup>−1</sup> H̃<sup>T</sup></div>
+<p>P<sup>⊥</sup> H̃ = 0，所以 P<sup>⊥</sup> ỹ 里不再含有 β。背景被盲消掉了。检测统计量是残差能量</p>
+<div class="eq">T<sub>GLRT</sub> = ‖ P<sup>⊥</sup> ỹ ‖<sub>2</sub>²</div>
+<p>五个观测量减去两个被估计的背景参数，剩下 3 个自由度。若直线模型严格成立，无干扰时 T 服从 χ²<sub>3</sub>。这个分布的中位数是 2.366；若按虚警率 10<sup>−4</sup> 取理论门限，门限是 21.1。</p>
+<p>真实地表并不是一条完美直线。报告在 |T<sub>B,6.925</sub> − T<sub>B,7.30</sub>| &lt; 1 K 的参考像元上，看到 V 极化 T 的中位数是 6.32，明显高于 2.366。上尾来自三件事：自然频谱本来就有一点弯曲；X 或 K 波段单独被干扰，而参考集只检查了最低的两个通道；18.7 GHz 的足印比 6.9 GHz 小，海岸和湖边上两个频率看到的水陆比例不同，频谱会被掰弯。若仍用 21.1 做门限，大量干净像元会被当成干扰。</p>
+<p>因此门限改用参考集的 99.5% 分位数：V 极化 η = 263.11，H 极化 η = 611.61。只在 6.925 GHz 上抬高 A 开尔文时，统计量增加 A² ‖P<sup>⊥</sup> e<sub>1</sub> / σ<sub>1</sub>‖²。反解得到最小可检幅度：V 极化 8.7 K，H 极化 13.3 K。5–8.7 K 的中等干扰会从谱残差检测里漏掉。V 极化上这样的像元有 4287 个。</p>
+<div class="eq">
+  掩膜 D = {ΔT<sub>B</sub> &gt; 0} ∩ ( {ΔT<sub>B</sub> &gt; 5 K} ∪ {T<sub>GLRT</sub> ≥ η} )
+  <span class="note">ΔT<sub>B</sub> = T<sub>B,6.925</sub> − T<sub>B,7.30</sub>。干扰只会抬高亮温，所以要求差值为正。差值分支填上窄带盲区；谱残差分支保留对跨频率异常的敏感。</span>
+</div>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th></th><th>V 极化</th><th>H 极化</th></tr></thead>
+  <tbody>
+    <tr><td>参考集中位数（理论 2.366）</td><td>6.32</td><td>5.61</td></tr>
+    <tr><td>99.5% 分位数 η</td><td>263.11</td><td>611.61</td></tr>
+    <tr><td>折合 6.925 GHz 幅度</td><td>8.7 K</td><td>13.3 K</td></tr>
+    <tr><td>差值 &gt; 5 K</td><td>13596</td><td>10093</td></tr>
+    <tr><td>谱残差告警</td><td>9580</td><td>4596</td></tr>
+    <tr><td>两者都告警 / 仅差值 / 仅谱残差</td><td>9309 / 4287 / 271</td><td>— / 5713 / 216</td></tr>
+    <tr><td>该极化的并集</td><td>13867</td><td>10309</td></tr>
+  </tbody>
+</table>
+</div>
+<p>两个极化再取并集，得到 14480 个像元的联合掩膜。只要有一个极化告警，V 和 H 同时被替换。若只换其中一个，MPDI 会把“处理过的极化”和“没处理的极化”拼在一起，植被和水分的差别指数就脏了。</p>
+<p>仅被谱残差抓住的那一小撮（V 271 个、H 216 个）双频差的中位数只有 2.26 K 和 1.97 K，而且 97.4%–100% 的最大白化残差落在 10.25 GHz 或更高的通道。它们主要是参考通道自己坏了，不是 6.925 GHz 上的窄带刺。这一点会在重构时变成问题，因为坏掉的通道恰恰是用来预测的输入。</p>
+
+<div class="lab" id="lab-rfi">
+  <div class="lab-head">
+    <h3>实验台：把一个通道从直线上拨开</h3>
+    <button class="ghost" type="button" id="rfi-reset">清空干扰</button>
+  </div>
+  <div class="presets" id="rfi-presets">
+    <button class="chip" type="button" data-ac="0" data-ax="0">干净频谱</button>
+    <button class="chip" type="button" data-ac="6" data-ax="0">中等 C 波段，6 K</button>
+    <button class="chip" type="button" data-ac="15" data-ax="0">强 C 波段，15 K</button>
+    <button class="chip" type="button" data-ac="2.4" data-ax="16">参考通道受扰</button>
+  </div>
+  <div class="controls">
+    <label class="ctrl">背景土壤 m<sub>v</sub> <output id="o-rmv"></output>
+      <input id="rfi-mv" type="range" min="0.05" max="0.45" step="0.01" value="0.25">
+    </label>
+    <label class="ctrl">背景 τ <output id="o-rtau"></output>
+      <input id="rfi-tau" type="range" min="0" max="1.1" step="0.01" value="0.30">
+    </label>
+    <label class="ctrl">6.925 GHz 被额外抬高（K）<output id="o-ac"></output>
+      <input id="rfi-ac" type="range" min="0" max="25" step="0.1" value="0">
+    </label>
+    <label class="ctrl">10.65 GHz 被额外抬高（K）<output id="o-ax"></output>
+      <input id="rfi-ax" type="range" min="0" max="25" step="0.1" value="0">
+    </label>
+  </div>
+  <div class="readout" id="rfi-stats"></div>
+  <figure>
+    <svg id="chart-rfi" class="chart" viewBox="0 0 720 360" role="img"></svg>
+    <figcaption>横轴是 ln(f / 6.925 GHz)，纵轴是 V 极化亮温。直线是五个点的最小二乘拟合，也就是被投影掉的背景。检测用的是白化之后的残差能量，图上的距离只是它的直观版本。门限使用论文在真实轨道上标定的 η = 263.11，不是 χ² 的理论门限 21.1。</figcaption>
+  </figure>
+  <p id="rfi-sentence" class="call"></p>
+</div>
+<details>
+  <summary>为什么 18.7 GHz 上单独鼓起一块，检测不太敏感</summary>
+  <p>直线有一个自由的斜率。最高频率离其余点最远，斜率可以倾斜过去解释它的一部分抬升。算出来，要让 T 达到 263，18.7 GHz 单独大约需要抬高 23 K；10.65 GHz 单独大约 12 K；6.925 GHz 单独 8.7 K。所以这套检测器的设计目标是 C 波段窄带干扰。更高频率的异常要么被斜率吸收，要么污染后面的重构输入。</p>
+</details>
+
+<h2 id="fill">缺测的 6.925 GHz 怎样用邻频补上</h2>
+<div class="verdict">
+  <span class="tag">先看结论</span>
+  <p>在已经确认干扰的前提下，用 7.30、10.65、18.70 GHz 线性预测 6.925 GHz，交叉验证 RMSE 是 0.536 K（V）和 0.541 K（H）。把漏检也算进去，端到端 RMSE 升到 0.799 K 和 0.859 K。预测误差方差 0.271 / 0.274 K² 会进入该像元的后验误差下界。</p>
+</div>
+<p>线性最小均方误差估计，是“用参考通道的线性函数去猜目标通道，并使参考数据集上的平均平方误差最小”。参考通道是 y<sub>u</sub> = [T<sub>B,7.30</sub>, T<sub>B,10.65</sub>, T<sub>B,18.70</sub>]<sup>T</sup>，目标是 y<sub>c</sub> = T<sub>B,6.925</sub>。均值和协方差在无干扰参考子集上按极化分开估计（V 28686 个样本，H 25566 个）：</p>
+<div class="eq">
+  ŷ<sub>c</sub> = μ<sub>c</sub> + s<sub>uc</sub><sup>T</sup> S<sub>uu</sub><sup>−1</sup> (y<sub>u</sub> − μ<sub>u</sub>)<br>
+  Σ<sub>rec</sub> = s<sub>cc</sub> − s<sub>uc</sub><sup>T</sup> S<sub>uu</sub><sup>−1</sup> s<sub>uc</sub>
+  <span class="note">第一行是最好的线性预测。第二行是这个预测还剩下的误差方差，由协方差直接算出来，不必等真值。Σ<sub>rec,V</sub> = 0.271 K²，Σ<sub>rec,H</sub> = 0.274 K²，开方约 0.52 K。</span>
+</div>
+<p>样本协方差是在含噪声的亮温上算的，辐射计噪声已经在里面。求逆时不要再加一次噪声矩阵，否则噪声会被算两遍，预测会过度保守。</p>
+<p>报告用两套数回答两个不同的问题。</p>
+<div class="cols">
+  <div>
+    <h3>干扰已经被正确指认时，预测本身有多准</h3>
+    <p>把扫描线分成 5 段做交叉验证，训练时去掉与测试段相邻的扫描线，避免相邻像元太像、把成绩抬高。预测公式不读取 6.925 GHz，所以这个 RMSE 与干扰有多强无关。V / H 为 0.536 / 0.541 K，和 √Σ<sub>rec</sub> ≈ 0.52 K 是同一量级：公式给出的方差和换一块地区实际预测的误差对得上。</p>
+  </div>
+  <div>
+    <h3>检测也会犯错时，整条链路有多准</h3>
+    <p>在测试像元的 6.925 GHz 上注入 5–25 K 的均匀偏移，先检测，检出的用重构值替换，没检出的保留带干扰的原值。V 极化总检出率 0.988；其中 5–10 K 这一档只有 0.954，10 K 以上全部检出。端到端 RMSE 因此升到 0.799 K（H 为 0.859 K）。多出来的误差来自漏检，不是来自线性公式突然变差。</p>
+  </div>
+</div>
+<p>重构之后，美国东部和五大湖以南那些点状的高亮温被抹平，亮温场和周围背景连在一起。被抹掉的是正的增量：观测减去重构，在告警像元上为正，与“干扰只会抬高亮温”一致。</p>
+
+<div class="lab" id="lab-lmmse">
+  <div class="lab-head"><h3>实验台：一个数的线性预测</h3></div>
+  <p>轨道上的 3×3 协方差报告没有列出，这里用一元情形把公式算透。设 7.3 GHz 与 6.925 GHz 的样本相关系数为 ρ，两者标准差都设成可调的 s。一元时增益就是 ρ，剩余方差是 s²(1 − ρ²)。</p>
+  <div class="controls">
+    <label class="ctrl">相关系数 ρ <output id="o-rho"></output>
+      <input id="lm-rho" type="range" min="0" max="0.995" step="0.005" value="0.98">
+    </label>
+    <label class="ctrl">通道标准差 s（K）<output id="o-s"></output>
+      <input id="lm-s" type="range" min="2" max="30" step="0.5" value="15">
+    </label>
+    <label class="ctrl">7.3 GHz 相对自身均值的偏差（K）<output id="o-du"></output>
+      <input id="lm-du" type="range" min="-20" max="20" step="0.5" value="4">
+    </label>
+  </div>
+  <p id="lm-sentence" class="call"></p>
+  <p>论文的 Σ<sub>rec</sub> = 0.271 K² 是三通道一起预测之后留下的方差。你在这里调高 ρ，剩余方差会缩小，和“邻频越像目标，补得越准”是同一件事。三通道比单通道更能缩小剩余方差，所以论文的 0.52 K 会小于陆表亮温本身十几 K 的变化。</p>
+</div>
+
+<h2 id="invert">查找表、楔形死区，以及这颗像元该不该信</h2>
+<div class="verdict">
+  <span class="tag">先看结论</span>
+  <p>反演在 (发射率, MPDI) 平面上找离观测最近的 (m<sub>v</sub>, τ)。ω 固定为 0.06 时，这个平面里的可反演区域收成一只楔子，尖端在 (0.94, 0) 附近。落在楔子下沿外面的观测会被推到 m<sub>v</sub> = 0.48 的湿边界。轨道上 55.6% 的解是这种边界解，其中 92.5% 贴在湿边界。</p>
+</div>
+<p>地表温度用 Ka 波段经验式估计：T<sub>s</sub> = 1.11 T<sub>B,36.42V</sub> − 15.2。然后只用 6.925 GHz 构造两个特征：V 极化发射率 e<sub>V</sub> = T<sub>BV</sub> / T<sub>s</sub>，以及 MPDI。在 m<sub>v</sub> ∈ [0.02, 0.48]、τ ∈ [0, 1.20] 的查找表里，按噪声加权的距离取最小：</p>
+<div class="eq">
+  (m̂<sub>v</sub>, τ̂) = arg min [ (e<sub>V</sub> − e<sub>V</sub><sup>LUT</sup>) / σ<sub>e</sub> ]² + [ (MPDI − MPDI<sup>LUT</sup>) / σ<sub>M</sub> ]²
+  <span class="note">σ<sub>e</sub> = σ<sub>n</sub> / 295 K。σ<sub>M</sub> 由误差传播得到，计算时 T<sub>BV</sub>、T<sub>BH</sub> 取代表值 270 K 和 250 K。两个特征的权重因此不同：更吵的那个特征在距离里占得更轻。</span>
+</div>
+<p>因为反演频率就是 f<sub>0</sub>，h = h<sub>0</sub> = 0.22，频散不进入这张查找表。</p>
+<p>后验信息矩阵仍是 I = J<sup>T</sup> Σ<sub>w</sub><sup>−1</sup> J，但噪声协方差按像元更换。干净像元用 diag(0.34², 0.34²)。掩膜里的像元用 diag(0.271, 0.274)。重构像元的 CRLB 会自动变大，大约按标准差之比 √0.271 / 0.34 ≈ 1.53 放宽。下游若把这个 CRLB 当成观测误差，就会少信那些补出来的像元。</p>
+<p>解落在 m<sub>v</sub> = 0.02、m<sub>v</sub> = 0.48 或 τ = 1.20 上时称为边界解。CRLB 的推导假设估计是内部的无偏估计，贴边之后这个假设不成立，所以边界解的 CRLB 不作统计下界使用。边界解，或者 CRLB &gt; 0.04，记为低置信度。</p>
+
+<h3>轨道上实际发生了什么</h3>
+<p>反演前去掉三类像元：T<sub>s</sub> &lt; 273.15 K 的冻土 2879 个，18.7 GHz 上 MPDI &gt; 0.06 的水体状像元，以及 T<sub>B,6.925V</sub> / T<sub>s</sub> &lt; 0.78 的水陆混合像元。异常掩膜合计 3285 个，其余 60707 个进入反演。</p>
+<div class="table-wrap">
+<table>
+  <caption style="caption-side:bottom;text-align:left;font-family:var(--sans);font-size:0.78rem;color:var(--muted);padding-top:0.4rem">非边界解 26974 个的分位数。CRLB 中位数 0.028，其中 70.4% 不超过 0.04。低置信度占全部参与反演像元的 68.7%，主要是因为边界解太多，其次才是内部解里 CRLB 偏大的那部分。</caption>
+  <thead><tr><th></th><th>均值</th><th>P10</th><th>P50</th><th>P90</th></tr></thead>
+  <tbody>
+    <tr><td>T<sub>s</sub> (K)</td><td>296.4</td><td>289.3</td><td>297.5</td><td>302.3</td></tr>
+    <tr><td>m<sub>v</sub></td><td>0.265</td><td>0.085</td><td>0.275</td><td>0.430</td></tr>
+    <tr><td>τ</td><td>0.734</td><td>0.540</td><td>0.730</td><td>0.950</td></tr>
+    <tr><td>CRLB</td><td>0.034</td><td>0.013</td><td>0.028</td><td>0.064</td></tr>
+  </tbody>
+</table>
+</div>
+<p>查找表在 (e<sub>V</sub>, MPDI) 上的像不是矩形。裸土高湿角点 (m<sub>v</sub> = 0.48, τ = 0) 的 e<sub>V</sub> 低至 0.780，MPDI 为 0.241，观测里没有比这更低的发射率。τ ≥ 0.5 以后，冠层自己的辐射占主导，e<sub>V</sub> 被压在 1 − ω = 0.94 附近的窄带里，MPDI 趋向 0。矩形参数域因此变成向 (0.94, 0) 收拢的楔形。</p>
+<p>MPDI 已经很低（小于 0.02）、e<sub>V</sub> 却只有 0.86–0.91 的观测，落在楔形下沿的外面。最近邻搜索只能把它们放到 m<sub>v</sub> = 0.48 这条边上。边界解占 55.6%；这些边界解里 92.5% 在 m<sub>v</sub> = 0.48，7.3% 在 m<sub>v</sub> = 0.02，0.5% 在 τ = 1.20，没有解落在 τ = 0。</p>
+<p>观测落到楔子外面，报告给出三条可同时存在的原因。北美东部森林的有效 ω 常常是 0.08–0.12，冠层的渐近发射率应在 0.88–0.92，而查找表把尖端放在了 0.94。一个约 35 km × 62 km 的足印里只要混进几个百分点的河流或湿地，e<sub>V</sub> 就会明显下降；异常掩膜除掉 2879 个冻土之后，只再除掉 406 个水体状像元。若 Ka 波段把 T<sub>s</sub> 高估 2–3 K，表观 e<sub>V</sub> = T<sub>BV</sub>/T<sub>s</sub> 会偏低约 0.01。</p>
+
+<div class="lab" id="lab-wedge">
+  <div class="lab-head">
+    <h3>实验台：观测点落在楔子的哪里</h3>
+    <button class="ghost" type="button" id="wedge-reset">放回楔子内部</button>
+  </div>
+  <div class="presets">
+    <button class="chip" type="button" id="wedge-in">农田内部点</button>
+    <button class="chip" type="button" id="wedge-out">楔形外的低 MPDI</button>
+    <button class="chip" type="button" id="wedge-bare">裸土湿角点附近</button>
+  </div>
+  <div class="controls">
+    <label class="ctrl">观测 e<sub>V</sub> <output id="o-ev"></output>
+      <input id="wedge-ev" type="range" min="0.76" max="1.00" step="0.002" value="0.90">
+    </label>
+    <label class="ctrl">观测 MPDI <output id="o-mpdi"></output>
+      <input id="wedge-mpdi" type="range" min="0" max="0.26" step="0.001" value="0.08">
+    </label>
+  </div>
+  <div class="readout" id="wedge-stats"></div>
+  <figure>
+    <svg id="chart-wedge" class="chart" viewBox="0 0 720 460" role="img"></svg>
+    <figcaption>海军蓝曲线是查找表边界和若干等 τ、等 m<sub>v</sub> 线，由本页正向模型在 6.925 GHz、σ = 0.45 cm、ω = 0.06、θ = 55° 下算出。红点是观测，可以在图上拖动。连线指向加权最近邻。查找表步长 Δm<sub>v</sub> = 0.005、Δτ = 0.01。</figcaption>
+  </figure>
+  <p id="wedge-sentence" class="call"></p>
+</div>
+
+<h3>重构前后水分差了 0.29，不能当成精度提高了</h3>
+<p>联合掩膜里参与反演的有 13946 个像元。若只看“重构后变成内部解”的 8346 个，平均水分修正是 +0.274。其中 7349 个的原始解贴在干边界 m<sub>v</sub> = 0.02 上，修正量被边界截断；另有 2105 个原始是内部解、重构后却跑到 m<sub>v</sub> = 0.48，被这种筛选丢掉。只按重构后筛选，会同时丢掉一端、截断另一端。</p>
+<p>重构前后都是内部解的有 996 个，不受这层截断影响。它们的平均修正仍是 +0.291，中位数从 0.060 升到 0.375。V / H 亮温的降幅中位数是 6.0 K 和 4.0 K。MPDI 只从 0.023 变到 0.019，e<sub>V</sub> 从 0.961 降到 0.940。联合掩膜确实避免了两个极化处理状态不一致；水分变化主要来自发射率下降。</p>
+<p>这些像元的 τ 大约是 0.7。此时 ‖j<sub>m<sub>v</sub></sub>‖ 只有约 24 K（对应 m<sub>v</sub> 变化 1）。6 K 的亮温修正除以 24 K，大约就是 0.25 的水分变化。同一套算术也说明：重构若有 1 K 的系统偏差，水分就会偏 0.04。所以 +0.291 反映的是密植被下“亮温修正被逆映射放大”，它是不是更接近地面真值，报告没有用地面站验证。</p>
+
+<div class="lab" id="lab-amp">
+  <div class="lab-head"><h3>实验台：亮温修正会被放大多少</h3></div>
+  <div class="controls">
+    <label class="ctrl">场景 τ <output id="o-atau"></output>
+      <input id="amp-tau" type="range" min="0.1" max="1.1" step="0.01" value="0.70">
+    </label>
+    <label class="ctrl">V 极化亮温修正 ΔT（K）<output id="o-adt"></output>
+      <input id="amp-dt" type="range" min="0" max="15" step="0.1" value="6">
+    </label>
+  </div>
+  <p id="amp-sentence" class="call"></p>
+</div>
+
+<h3>为什么仍用 36.42 GHz 估计温度</h3>
+<p>Ka 波段 H 极化在 τ = 0.10 的仿真里仍有 39 K 的水分动态范围，看起来不该拿来当温度计。两件事让它在研究区仍然可用。温度公式用的是 V 极化，55° 更靠近 V 极化的伪布儒斯特角，V 极化对水只有 17 K 的动态范围。另外，真实植被的光学厚度随频率升高，36.42 GHz 的 τ 大约是 6.925 GHz 的 3–5 倍，再叠加低层水汽吸收，有植被时 Ka 波段 V 极化主要看见冠层和浅表的等效温度。稀疏植被或湿润裸土上，这个关系会带来温度偏差，再经 e<sub>V</sub> 传进水分。</p>
+
+<h2 id="limits">局限、下游，以及四道自测</h2>
+<div class="cols">
+  <div>
+    <h3>报告自己指出的三处局限</h3>
+    <p>只被谱残差告警的那几百个像元，坏的往往是参考通道。LMMSE 仍用这些通道去预测，重构值不可靠。工程上应先判断哪个频率坏了，再挑干净的参考子集。</p>
+    <p>频散粗糙度没有进入 6.925 GHz 的业务反演。它的用处是退回 10.65 GHz 的时候。用重构把反演留在最敏感的基准频率上，付出的代价就是 Σ<sub>rec</sub> 进入 CRLB。</p>
+    <p>没有地面站网或其他卫星产品做独立验证。轨道结果只能从物理一致性和不确定度来评价。</p>
+  </div>
+  <div>
+    <h3>这些不确定度准备交给谁</h3>
+    <p>像元自己的 CRLB 可以当作集合卡尔曼滤波里的观测误差方差 R。R 大，同化时就少信这颗像元。低置信度掩膜用来决定它还进不进同化。</p>
+    <p>同一颗卫星上还有温室气体观测仪 TANSO-3。土壤水分和植被光学厚度会影响气孔导度、总初级生产力和湿地甲烷。AMSR3 的 (m<sub>v</sub>, τ) 连同置信掩膜，有可能成为碳通量反演的先验。</p>
+    <p>下一步是把 ω 也放进未知数，或按地类给 ω 不同的先验，从而拆开楔形死区；以及做多时相的地面验证。</p>
+  </div>
+</div>
+
+<div class="q">
+  <details>
+    <summary>自测 1　σ = 0.45 cm、退到 10.65 GHz、τ 被钉在 0.10。水分偏差大约多少？方向是什么？</summary>
+    <p>双极化干偏 −0.0243 m³/m³。真实地表更粗糙、亮温更高；模型少写了 h，只能把土壤估得更干来抬高发射率。联合反演时这笔误差改记在 τ 上，约 +0.019，接近 ½ × 0.059 × cos 55° = 0.0169。</p>
+  </details>
+  <details>
+    <summary>自测 2　τ 从 0.10 增到 1.10，|sin ψ| 和条件数怎样变？CRLB 为什么仍变差？</summary>
+    <p>|sin ψ| 从 0.48 增到 0.82，条件数从 19.3 降到 3.7，信息矩阵更良态。CRLB 变差是因为 ‖j<sub>m<sub>v</sub></sub>‖ 从 171 K 降到 7 K。密冠层把土壤信号衰减掉了。</p>
+  </details>
+  <details>
+    <summary>自测 3　V 极化谱残差大约从几 K 开始才告警？6 K 的 C 波段干扰靠谁抓住？</summary>
+    <p>经验门限折合 8.7 K。6 K 过不了 η = 263，但 ΔT<sub>B</sub> 通常已经大于 5 K，由差值分支告警。这就是 V 极化上那 4287 个“仅差值”像元的来源。只抬高 10.65 GHz、C 波段几乎不动时，差值条件不满足，掩膜不会为它重构；这种像元若强行用受扰的参考通道去预测，结果不可靠。</p>
+  </details>
+  <details>
+    <summary>自测 4　为什么一半以上的解贴在 m<sub>v</sub> = 0.48？+0.29 的水分修正说明精度提高了吗？</summary>
+    <p>ω 固定为 0.06 时，可反演域向 (e<sub>V</sub> ≈ 0.94, MPDI = 0) 收成楔形。楔形下沿之外的点被最近邻推到湿边界，边界解占 55.6%，其中 92.5% 在 m<sub>v</sub> = 0.48。+0.291 来自重构前后都是内部解的 996 个像元；τ ≈ 0.7 时灵敏度只剩约 24 K，6 K 亮温下降就会对应约 0.25 的水分变化。这是误差放大。精度是否提高，需要地面观测。</p>
+  </details>
+</div>
+
+<h2 id="glossary">术语表</h2>
+<p>点正文里的虚线词，会在侧栏打开同一条解释。也可以在这里搜索。</p>
+<input id="gsearch" type="search" placeholder="搜索术语，例如 CRLB、足印、白化" aria-label="搜索术语">
+<div id="glossary">
+
+<article class="entry" id="t-amsr">
+  <h3>GOSAT-GW 与 AMSR3 <i>conical-scan radiometer</i></h3>
+  <p>GOSAT-GW（昵称 IBUKI GW）是 2025 年 6 月发射的温室气体与水循环观测卫星。AMSR3 是它上面的先进微波扫描辐射计，继承 AMSR-E、AMSR2 这一路日本多频圆锥扫描仪器。窗口通道包括 6.925、7.3、10.65、18.7、23.8、36.5、89.0 GHz，并新增 10.25、165.5 和 183.31 GHz。7.3 GHz 从 AMSR2 起就用来避开日益严重的 6.9 GHz 人为干扰；10.25 GHz 是 AMSR3 新加的，使 C/X 波段的频谱采样更密，这篇报告的谱直线才有五个点。</p>
+  <p>圆锥扫描指天线绕竖轴旋转，波束与竖轴夹角固定，因此整个刈幅上的入射角几乎相同，论文里可以统一取 55°。同平台的 TANSO-3 测温室气体，土壤水分是它陆地碳通量的一个先验。</p>
+</article>
+
+<article class="entry" id="t-passive">
+  <h3>被动微波与辐射计 <i>passive microwave, radiometer</i></h3>
+  <p>雷达是主动的：自己发射脉冲再接收回波。辐射计是被动的：只接收目标自己发出的热辐射。微波能穿过云，也能在夜间工作，并对表层几厘米的土壤有一定穿透。可见光和热红外做不到全天候，也基本只看见最表面。</p>
+  <p>辐射计输出通常已经从接收功率换算成亮温，单位是开尔文。它不是那块地的物理温度。物理温度 295 K 的湿土，H 极化亮温可以只有 180 K，因为发射率远小于 1。</p>
+</article>
+
+<article class="entry" id="t-tb">
+  <h3>亮温与瑞利–金斯近似 <i>brightness temperature</i></h3>
+  <p>亮温是“若一个黑体发出同样的功率，它该有多热”。在微波段 hf ≪ k<sub>B</sub>T，普朗克定律近似成一条直线，功率与温度成正比，这叫瑞利–金斯近似。于是功率测量可以直接写成温度单位。</p>
+  <p>光滑裸土近似有 T<sub>B</sub> = e T<sub>s</sub>，e = 1 − R。植被、粗糙度和大气会再改写这个关系。报告的零阶模型就是这个改写。0.34 K 的通道噪声，指的是亮温的标准差，不是物理温度计的误差。</p>
+</article>
+
+<article class="entry" id="t-l1b">
+  <h3>L1B、降轨与足印 <i>level-1B, descending, footprint</i></h3>
+  <p>卫星产品按处理程度分级。L1B 是定标、地理定位之后的亮温，还没有变成土壤水分。土壤水分是 L2 或更后面的地球物理量。这篇报告的输入是文件名为 GGWAM3 开头的 L1B，扫描线索引 405 到 765，每条扫描 243 个视场。</p>
+  <p>降轨是卫星从北向南飞的那半圈，地方时和升轨不同，地表温度水平也不一样。足印是一个采样真正覆盖的地面，低频大约几十公里（报告讨论中用到约 35 km × 62 km），不是一个点。足印里同时有河、田、城时，亮温是它们的面积加权混合，反演只能给出一个等效含水量。</p>
+</article>
+
+<article class="entry" id="t-debye">
+  <h3>Debye 弛豫 <i>Debye relaxation</i></h3>
+  <p>水分子有永久电偶极。外加电场变化不太快时，偶极转得过来，介电常数很高；频率太高时转不过来，介电实部下降、虚部在弛豫频率附近出现损耗峰。松弛时间随温度变化，所以自由水的介电公式里既有频率也有温度。报告的数值实验把土壤温度取在 295 K，也就是 21.85 °C，Debye 参数按这个温度计算。</p>
+</article>
+
+<article class="entry" id="t-eps">
+  <h3>相对介电常数 <i>relative permittivity</i></h3>
+  <p>ε = ε′ − jε″。实部描述极化能力，决定界面反射有多强；虚部描述损耗，来自偶极弛豫和电导。干土 ε′ 大约 3–5，接近矿物；自由水在 C 波段 ε′ 可以到几十。土壤是空气、矿物、自由水和束缚水的混合物，所以 ε 随含水量剧烈变化。这是微波能感测水分的物理原因。</p>
+  <p>论文给出 6.925 GHz 的端点：m<sub>v</sub> = 0.05 时 ε′ = 4.187，m<sub>v</sub> = 0.40 时 ε′ = 22.607。实部随频率升高而下降，Ka 波段湿土只有 8.9 左右，这是高频对水不那么敏感的原因之一。</p>
+</article>
+
+<article class="entry" id="t-dobson">
+  <h3>Dobson 混合模型 <i>Dobson dielectric mixing model</i></h3>
+  <p>Dobson 等人 1985 年的四组分模型，用体积混合把土壤介电常数写成含水量的函数。报告固定：砂粒质量分数 0.40，黏粒 0.20，容重 1.35 g/cm³，固相密度 2.66 g/cm³，形状因子 α = 0.65。自由水用 Debye 模型，有效电导率用他们在 1.4–18 GHz 给出的经验式。质地不同会改变 β′、β″ 和电导，从而改变 ε。这些量在反演里当作已知，不和 m<sub>v</sub>、τ 一起估计。若真实土壤比假定的更黏，会形成另一类结构误差。</p>
+</article>
+
+<article class="entry" id="t-fresnel">
+  <h3>Fresnel 反射率 <i>Fresnel reflection coefficient</i></h3>
+  <p>平面电磁波遇到光滑界面时，反射功率与入射功率之比由入射角、极化和两边的介电常数决定。H 极化（电场垂直于入射面，也叫 TE）的反射率随入射角单调上升。V 极化（磁场垂直于入射面，也叫 TM）先下降，在布儒斯特角附近接近 0，然后再上升。土壤是有耗介质，ε 是复数，所以 V 极化的最小值不会精确为 0，论文称之为伪布儒斯特角。</p>
+  <p>含水量只通过 ε 进入 Fresnel 公式。后面的粗糙度和植被不再重新计算电磁波边界条件，而是在 R 上乘经验因子、再套辐射传输。这是业务算法能算得快的原因，也是它需要标定 h、q、ω 的原因。</p>
+</article>
+
+<article class="entry" id="t-emis">
+  <h3>发射率 <i>emissivity</i></h3>
+  <p>热平衡下，吸收率等于发射率。不透光的界面上，吸收率 = 1 − 反射率，所以 e<sub>p</sub> = 1 − R<sub>p</sub>。水越多，R 越大，e 越小，亮温越低。报告后面用的 e<sub>V</sub> = T<sub>BV</sub> / T<sub>s</sub> 是从卫星亮温反推的表观发射率，已经包含粗糙度、植被和温度估计误差，不等于光滑裸土的 1 − R<sub>V</sub>。</p>
+</article>
+
+<article class="entry" id="t-brewster">
+  <h3>伪布儒斯特角 <i>pseudo-Brewster angle</i></h3>
+  <p>无耗介质的布儒斯特角满足 tan θ<sub>B</sub> = √ε′，V 极化反射率为 0。土壤有损耗，反射率的最小值略大于 0，位置也略有偏移，所以叫“伪”。含水量从 0.08 增到 0.38，论文算得这个角从 66.5° 增到 78.0°。AMSR3 的 55° 始终在它的小角一侧：V 极化反射率已经较低，H 极化仍高，两者对水的斜率不同。这种差别是双极化能够分离 m<sub>v</sub> 和 τ 的信息来源。若两个极化的灵敏度向量平行，夹角的正弦为 0，CRLB 会变成无穷大。</p>
+</article>
+
+<article class="entry" id="t-qh">
+  <h3>Q-H 粗糙度模型 <i>Wang–Choudhury</i></h3>
+  <p>Wang 和 Choudhury 用两个经验参数描述粗糙地表。h 是粗糙度衰减：镜面反射率乘 exp(−h)，h 越大，相干反射越弱，发射率越接近 1。q 是极化混合：一部分 H 反射按 V 的光滑反射率计算，反之亦然，因为粗糙面会使偏振发生转换。q 被限制在 0 到 0.25。</p>
+  <p>许多业务算法把 h 当成与频率无关的常数。同一 σ 在短波长下电尺寸更大，高频应当更粗糙。报告用幂律把 h(f)、q(f) 和同一个 σ 绑在一起，避免每增加一个频率就多一个未知数。</p>
+</article>
+
+<article class="entry" id="t-tau">
+  <h3>植被光学厚度与透过率 <i>vegetation optical depth, τ</i></h3>
+  <p>光学厚度是无量纲的“雾有多浓”，不是树高。它沿路径积分消光系数。单程透过率 γ = exp(−τ / cos θ)，cos θ 是因为斜视时路径变成垂直路径的 1/cos θ。τ = 0 表示没有植被，γ = 1，卫星直接看见土壤。τ = 1 时，垂直透过率只剩 0.37；55° 时 cos 55° ≈ 0.574，单程透过率只剩大约 0.175，来回则是 γ²，土壤信号所剩更少。</p>
+  <p>τ 随频率升高。报告讨论 Ka 波段温度时用到：τ<sub>36.42</sub> 约为 τ<sub>6.925</sub> 的 3–5 倍。所以同一个森林，C 波段还能看见地面，Ka 波段主要看见冠层。</p>
+</article>
+
+<article class="entry" id="t-omega">
+  <h3>单次散射反照率 <i>single-scattering albedo, ω</i></h3>
+  <p>冠层消光里，散射所占的比例是 ω，吸收所占的是 1 − ω。零阶模型里，冠层自己发出的热辐射正比于 (1 − ω)。ω = 0 时冠层像纯吸收体；ω 变大，冠层辐射变弱。</p>
+  <p>植被很密时 γ → 0，亮温趋向 T<sub>c</sub>(1 − ω)，极化差趋向 0。ω 固定为 0.06 时，这个渐近发射率是 0.94。若真实森林的 ω 是 0.10，渐近值应是 0.90。查找表的尖端放错位置，观测就会落在可行域外面，被挤到参数边界。这是 55.6% 边界解的核心几何原因。</p>
+</article>
+
+<article class="entry" id="t-rtm">
+  <h3>零阶 τ–ω 模型 <i>zero-order radiative transfer</i></h3>
+  <p>辐射传输方程描述辐射沿路径的消光、发射和散射。零阶是指丢掉冠层内部的多次散射，也丢掉宇宙和大气向下的贡献（数值实验里天空亮温取 0）。剩下土壤的一次透射和冠层的一次发射、一次反射。Mo 等人 1982 年的形式是后来很多业务土壤水分算法的骨架，Owe 等人 2001 年把它和 MPDI 配在一起使用。</p>
+  <p>“零阶”不是“很粗糙所以不准”的口头语，而是散射级数的第 0 阶。在茂密、散射强的冠层里，被丢掉的高阶项会变大，ω 又被固定，模型就更容易把观测推到楔形外面。</p>
+</article>
+
+<article class="entry" id="t-mpdi">
+  <h3>微波极化差指数 <i>MPDI</i></h3>
+  <p>MPDI = (T<sub>BV</sub> − T<sub>BH</sub>) / (T<sub>BV</sub> + T<sub>BH</sub>)。物理温度若对两个极化是公共因子，它会在分子分母里大约消掉。裸土湿润时极化差大，MPDI 可以到 0.2 以上；密植被把两个极化都拉向冠层温度，MPDI 趋向 0。</p>
+  <p>反演用 (e<sub>V</sub>, MPDI) 而不是直接用两道亮温，是为了把温度的一阶影响收进 T<sub>s</sub> 估计和这个指数里。若 V、H 一个用了重构、一个仍用受干扰的原值，MPDI 会假造出一个极化差。所以掩膜要求两个极化同时替换。</p>
+</article>
+
+<article class="entry" id="t-inverse">
+  <h3>正向算子、逆问题与结构误差 <i>forward operator, inverse problem</i></h3>
+  <p>正向是“参数 → 观测”：给定 m<sub>v</sub> 和 τ，算出亮温。逆问题是“观测 → 参数”。逆问题可以有许多参数解释同一组亮温，也可以对噪声极其敏感。报告用 CRLB 量化后者，用楔形几何解释前者里的边界解。</p>
+  <p>结构误差是模型写错了，而且错的方式不随随机噪声平均掉。例如高频仍用低频的 h。它会产生系统性偏差。随机噪声产生的是方差。配置 A 的 −0.0243 是偏差；CRLB 限制的是无偏估计的方差，它不管这种模型写错。</p>
+</article>
+
+<article class="entry" id="t-jac">
+  <h3>雅可比矩阵 <i>Jacobian</i></h3>
+  <p>多元函数在一点的全部一阶偏导数。这里 F 输出二维亮温、输入二维参数，所以 J 是 2×2。第 1 列 j<sub>m<sub>v</sub></sub> 的单位是 K / (m³/m³)，第 2 列是 K / (单位 τ)。链式法则把 Dobson、Fresnel、Q-H、τ–ω 的导数乘起来。可微的意义是这条链的导数存在，信息矩阵才有解析表达式。</p>
+  <p>数值上，中心差分 [F(x+δ) − F(x−δ)] / (2δ) 在 δ = 10<sup>−5</sup> 时与解析导数最多差 1.8×10<sup>−7</sup> K。本页的实验台用的就是中心差分。</p>
+</article>
+
+<article class="entry" id="t-crlb">
+  <h3>Fisher 信息与 CRLB <i>Cramér–Rao lower bound</i></h3>
+  <p>Fisher 信息衡量“观测对参数有多敏感、噪声有多大”。高斯噪声下 I = J<sup>T</sup> Σ<sup>−1</sup> J。信息越大，参数越容易估准。克拉美–罗下界说：在一些正则条件下，任何无偏估计的协方差都不会比 I<sup>−1</sup> 更小。它是下界，不是某一次反演的实际误差。实际误差还可以更大，例如模型结构是错的，或者解被边界截断。</p>
+  <p>报告把 m<sub>v</sub> 的下界开方，得到标准差形式 CRLB<sub>std</sub>，单位和含水量相同。0.04 是他们用来画“还能不能用”的精度指标。m<sub>v</sub> = 0.25、τ = 0.10 时下界只有 0.0041，远小于指标；τ = 1.10 时下界 0.0593，超过指标。噪声加大或换成重构方差，下界按比例变大。</p>
+</article>
+
+<article class="entry" id="t-cond">
+  <h3>条件数、灵敏度与可分性 <i>condition number, identifiability</i></h3>
+  <p>条件数是信息矩阵最大特征值与最小特征值之比。它大，表示沿某个参数方向信息很少，数值上病态，两个参数的作用容易互换。论文在 m<sub>v</sub> = 0.25 时条件数从 τ = 0.10 的 19 降到 τ = 1.10 的 3.7，所以高植被不是病态问题。</p>
+  <p>灵敏度 ‖j<sub>m<sub>v</sub></sub>‖ 是水分箭头的长度。可分性 |sin ψ| 看这支箭头里有多少垂直于植被箭头。垂直分量才是“不能用调整 τ 来冒充”的那部分水分信息。CRLB = σ<sub>n</sub> / (灵敏度 × 可分性)。高植被时第二项变好、第一项崩溃。</p>
+</article>
+
+<article class="entry" id="t-rfi">
+  <h3>射频干扰 RFI <i>radio-frequency interference</i></h3>
+  <p>地面发射机落在辐射计带宽里的人为信号。热辐射的亮温有物理上限，窄带干扰可以在一个频率上把亮温抬高几 K 到几十 K，而相邻的 7.3 GHz 仍然正常。C 波段分配给被动观测的保护并不总是有效，所以 AMSR2 起增加 7.3 GHz 作为备份，本报告则尝试把被污染的 6.925 GHz 检测出来并补上，而不是整颗像元丢弃。</p>
+  <p>干扰的符号是正的。检测规则因此要求 ΔT<sub>B</sub> &gt; 0。负的频谱凹陷不会被这套掩膜当成 RFI。</p>
+</article>
+
+<article class="entry" id="t-manifold">
+  <h3>谱流形 <i>spectral manifold</i></h3>
+  <p>这里的流形就是一张二维平面：五维亮温空间里，由 H 的两个列向量张成的集合。干净像元大约落在这张平面上，位置由 β（截距和斜率）决定。干扰把它推离平面。检测不需要知道 β，只需要量到平面的距离。</p>
+  <p>对数频率 ln(f/f<sub>1</sub>) 是经验坐标。土壤介电、粗糙度和植被都随频率平滑变化，在这五个窗口通道上，用一条直线当局部近似。它不是从麦克斯韦方程解出来的精确谱。</p>
+</article>
+
+<article class="entry" id="t-white">
+  <h3>白化 <i>whitening</i></h3>
+  <p>白噪声指各分量独立、方差相同。辐射计各通道噪声并不相同，10 GHz 的 0.70 K 比 6.9 GHz 的 0.34 K 吵。若直接比较残差的开尔文数，吵的通道会主导判决。白化是左乘 Σ<sup>−1/2</sup>。Σ 是对角阵时，就是每个通道除以自己的 σ<sub>k</sub>。白化后，1 K 的异常在安静通道上算得更重。这是合理的：安静通道里 1 K 更不像噪声。</p>
+</article>
+
+<article class="entry" id="t-proj">
+  <h3>正交补投影 <i>orthogonal projector</i></h3>
+  <p>最小二乘把 y 分解成“平面上的最佳拟合”和“垂直于平面的残差”。投影矩阵 P = H̃(H̃<sup>T</sup>H̃)<sup>−1</sup>H̃<sup>T</sup> 取出平面上的那部分，P<sup>⊥</sup> = I − P 取出残差。因为平面就是 β 能解释的全部，P<sup>⊥</sup> y 与 β 无关。未知背景被消掉，这叫盲消除：不先估计土壤水分，也能检测干扰。</p>
+  <p>P<sup>⊥</sup> 是对称、幂等的，秩为 5 − 2 = 3。三个自由度就是后面 χ²<sub>3</sub> 的 3。</p>
+</article>
+
+<article class="entry" id="t-glrt">
+  <h3>GLRT 与 χ² <i>generalized likelihood ratio, chi-square</i></h3>
+  <p>似然比检验比较“有干扰”和“没有干扰”两个假设下观测出现的概率。背景参数 β 未知时，两个假设里都先把 β 换成使似然最大的估计，这就是广义似然比。高斯白噪声、干扰方向也不限定时，它化成残差能量 T = ‖P<sup>⊥</sup> ỹ‖²。</p>
+  <p>标准正态的平方和服从 χ²，自由度等于独立项的个数。这里是 3。χ²<sub>3</sub> 的中位数约 2.37，均值是 3。右尾概率 10<sup>−4</sup> 对应门限约 21.1。这些数只在“干净频谱严格是直线”时有效。真实中位数是 6.32，说明模型有系统偏差，理论门限不能直接用。</p>
+</article>
+
+<article class="entry" id="t-fa">
+  <h3>虚警、漏检与经验分位数 <i>false alarm, miss, empirical quantile</i></h3>
+  <p>虚警：干净像元被当成干扰。漏检：真有干扰却没报。门限提高，虚警减少、漏检增加。理论门限控制的是模型完全正确时的虚警率。模型不完全正确时，报告改用数据自己的分布：在尽量干净的参考子集里取 99.5% 分位数，意思是这批参考像元里只有 0.5% 会超过门限。</p>
+  <p>参考子集用 |ΔT<sub>B</sub>| &lt; 1 K 定义，它保证最低两个通道一致，不能保证 10 GHz 或 18 GHz 干净，也不能去掉足印尺度不一致的水陆边界。这些像元把分位数推到 263 和 612，换来较低的虚警，代价是 8.7 K 以下的 C 波段干扰被谱残差漏掉。差值检测以 5 K 为门槛把这部分补回来。5 K 仍远大于 0.34 K 的随机噪声，随机噪声几乎不会单独触发它；差值法在不均匀地表上的虚警，来自真实的频谱弯曲，不是来自热噪声。</p>
+</article>
+
+<article class="entry" id="t-lmmse">
+  <h3>LMMSE 与样本协方差 <i>linear minimum mean-square error</i></h3>
+  <p>在所有线性函数里，使均方误差最小的那个。若目标与参考是联合高斯，它也是整体最优的估计。公式只需要一阶矩（均值）和二阶矩（协方差）：增益是 s<sub>uc</sub><sup>T</sup> S<sub>uu</sub><sup>−1</sup>，也就是多元回归系数。剩余方差 Σ<sub>rec</sub> 是条件方差，表示“参考通道都知道了之后，目标还剩多少不确定”。</p>
+  <p>样本协方差用有限个像元去估计这个总体协方差。参考集越大、越有代表性，估计越稳。报告直接在含噪声样本上计算，所以 S 里已经含有辐射计噪声。再人为加上噪声协方差，等于把同一份噪声算两次。</p>
+  <p>√0.271 ≈ 0.52 K 是公式预言的均方根误差。空间交叉验证得到 0.536 K，两者接近，说明协方差估计在相邻地区仍然适用。端到端的 0.799 K 更大，因为有些干扰没被检测出来，原样留在了结果里。</p>
+</article>
+
+<article class="entry" id="t-cv">
+  <h3>空间分块交叉验证 <i>spatial blocked cross-validation</i></h3>
+  <p>交叉验证把数据分成训练和测试，避免“用同一批点又训练又考试”。卫星像元和邻居很像。若随机抽点，训练集里几乎总有测试点的邻居，成绩会过分乐观。报告把扫描线分成 5 段，训练时连相邻的一段也去掉，让测试段和训练段在沿轨方向隔开。这个 RMSE 回答的是：干扰位置已知时，邻频预测有多准。它故意不包含检测错误。</p>
+</article>
+
+<article class="entry" id="t-lut">
+  <h3>查找表与边界解 <i>look-up table, boundary solution</i></h3>
+  <p>查找表把参数网格上的正向结果预先算好。反演时不再迭代优化，只在表里找与观测距离最小的格子。报告的网格是 m<sub>v</sub> 从 0.02 到 0.48、τ 从 0 到 1.20。距离在 (e<sub>V</sub>, MPDI) 上计算，并用噪声传播来的 σ<sub>e</sub>、σ<sub>M</sub> 做加权，所以它是加权最小二乘，不是肉眼看哪个点更近。</p>
+  <p>边界解是最近点落在网格边缘。边缘以外没有更合适的参数，算法只能停在边上。这时“无偏、内部极值”的 CRLB 前提不成立。论文因此不把边界解的 CRLB 当成不确定度，并把边界解或 CRLB &gt; 0.04 标成低置信度。轨道上非边界解 26974 个，占参与反演像元的约 44%。</p>
+</article>
+
+<article class="entry" id="t-post">
+  <h3>后验与异质噪声 <i>posterior CRLB, heteroscedastic noise</i></h3>
+  <p>这里的“后验”指检测和重构已经做完、每个像元的噪声水平已经不同之后，再计算的 CRLB。它不是贝叶斯后验分布的全称。异质是说方差因像元而异：干净像元 0.34² ≈ 0.116 K²，重构像元约 0.27 K²。把不同方差写进 Σ<sub>w</sub>，信息矩阵就会给吵的观测更小的权重。</p>
+  <p>重构误差因此不是一个被忘掉的中间产物。谁使用这张土壤水分图，都可以按像元读取一份观测误差，而不是对全图使用同一个数。</p>
+</article>
+
+<article class="entry" id="t-holmes">
+  <h3>Holmes 地表温度关系</h3>
+  <p>T<sub>s</sub> = 1.11 T<sub>B,36.42V</sub> − 15.2，来自 Holmes 等人 2009 年用 Ka 波段（约 37 GHz）估计陆表温度的经验式。V 极化、大入射角、加上高频下植被光学厚度很大，使这个通道主要反映冠层与浅表温度，而不是深层土壤水分。它在有植被的研究区可用。裸土或很湿的稀疏地表上，Ka 波段仍残留水分敏感（论文仿真里 V 极化还有 17 K 的动态范围），温度会被带偏，e<sub>V</sub> 跟着偏，水分反演再跟着偏。</p>
+</article>
+
+<article class="entry" id="t-enkf">
+  <h3>数据同化与集合卡尔曼滤波 <i>EnKF</i></h3>
+  <p>同化把模式预报和卫星观测合成一份分析场。集合卡尔曼滤波用一大群预报成员表示预报的不确定度，再用观测去更新这群成员。更新时谁更准，谁的权重就更大。观测误差方差写在矩阵 R 里。R 越大，观测被信任得越少。</p>
+  <p>若全图共用一个 R，重构像元和干净像元会被同等地相信。报告建议用像元 CRLB 当动态的 R，并用低置信度掩膜把边界解筛掉。这样，楔形死区和补出来的亮温都不会伪装成高精度观测进入陆面模式。</p>
+</article>
+
+</div>
+
+<footer class="note">
+  <p id="selftest">正在核对浏览器里的正向模型与论文表格……</p>
+  <p>本页依据 <cite>results/Report.tex</cite> 与 <cite>results/Pre.tex</cite> 编写。表格中的轨道统计、门限和偏差均引自这两份文稿。滑块使用与文稿相同的参数化：砂 0.40、黏 0.20、容重 1.35 g/cm³、α = 0.65、T = 295 K、l = 6 cm。介电虚部在极干土壤上略低于论文表格，发射率与亮温仍与论文对齐到约 0.1 K 以内。页面不上传数据。</p>
+</footer>
+</main>
+</div>
+
+<aside id="drawer" aria-hidden="true">
+  <div class="drawer-bar">
+    <span>术语</span>
+    <button class="ghost" type="button" id="drawer-close">关闭</button>
+  </div>
+  <div id="drawer-body"></div>
+</aside>
+
+<script>
+(function () {
+  const NAVY = "#1f3a5f", ACCENT = "#9d2c22", TEAL = "#0f6e72", OCHRE = "#8a5a12", GRID = "#eadfce", INK = "#3a342c";
+  const NS = "http://www.w3.org/2000/svg";
+
+  function el(name, attrs, text) {
+    const n = document.createElementNS(NS, name);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function clear(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
+  const fmt = (x, n) => (Number.isFinite(x) ? x.toFixed(n) : "—");
+  function stat(label, value) {
+    return `<div class="stat"><b>${value}</b><span>${label}</span></div>`;
+  }
+
+  function csqrt(re, im) {
+    const r = Math.hypot(re, im);
+    return [Math.sqrt(Math.max(0, r + re) / 2), Math.sign(im || 1) * Math.sqrt(Math.max(0, r - re) / 2)];
+  }
+  function cdiv(a, b) {
+    const d = b[0] * b[0] + b[1] * b[1];
+    return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d];
+  }
+  function cmul(a, b) { return [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]]; }
+  function csub(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
+  function cabs2(a) { return a[0] * a[0] + a[1] * a[1]; }
+
+  function dobson(mv, fGHz) {
+    const Tc = 21.85;
+    const f = fGHz * 1e9;
+    const ew0 = 88.045 - 0.4147 * Tc + 6.295e-4 * Tc * Tc + 1.075e-5 * Tc * Tc * Tc;
+    const ewinf = 4.9;
+    const poly = 1.1109e-10 - 3.824e-12 * Tc + 6.938e-14 * Tc * Tc - 5.096e-16 * Tc * Tc * Tc;
+    const tauW = poly / (2 * Math.PI);
+    const e0 = 8.854187817e-12;
+    const sand = 0.4, clay = 0.2, rhob = 1.35, rhos = 2.66, alpha = 0.65;
+    const sigma = -1.645 + 1.939 * rhob - 2.25622 * sand + 1.594 * clay;
+    const epsS = Math.pow(1.01 + 0.44 * rhos, 2) - 0.062;
+    const betaP = 1.2748 - 0.519 * sand - 0.152 * clay;
+    const betaPP = 1.33797 - 0.603 * sand - 0.166 * clay;
+    const w = 2 * Math.PI * f;
+    const wt = w * tauW;
+    const wt2 = wt * wt;
+    const efwR = ewinf + (ew0 - ewinf) / (1 + wt2);
+    const efwI = wt * (ew0 - ewinf) / (1 + wt2) + sigma / (w * e0);
+    const mixR = 1 + (rhob / rhos) * (Math.pow(epsS, alpha) - 1) + Math.pow(mv, betaP) * Math.pow(efwR, alpha) - mv;
+    const mixI = Math.pow(mv, betaPP) * Math.pow(efwI, alpha);
+    return [Math.pow(mixR, 1 / alpha), Math.pow(mixI, 1 / alpha)];
+  }
+
+  function fresnel(er, ei, thetaDeg) {
+    const th = thetaDeg * Math.PI / 180;
+    const s = Math.sin(th), c = Math.cos(th);
+    const eps = [er, -ei];
+    const eta = csqrt(er - s * s, -ei);
+    const rh = cdiv(csub([c, 0], eta), [c + eta[0], eta[1]]);
+    const rv = cdiv(csub(cmul(eps, [c, 0]), eta), [eps[0] * c + eta[0], eps[1] * c + eta[1]]);
+    return [cabs2(rh), cabs2(rv)];
+  }
+
+  function forward(mv, fGHz, theta, tau, sigmaCm, opts) {
+    const dispersive = !opts || opts.dispersive !== false;
+    const omega = opts && opts.omega != null ? opts.omega : 0.06;
+    const Ts = opts && opts.Ts != null ? opts.Ts : 295;
+    const Tc = opts && opts.Tc != null ? opts.Tc : Ts;
+    const [er, ei] = dobson(mv, fGHz);
+    const [Rh, Rv] = fresnel(er, ei, theta);
+    const f0 = 6.925;
+    const h0 = 0.22 * Math.pow(sigmaCm / 0.45, 2);
+    const ratio = fGHz / f0;
+    const h = dispersive ? h0 * Math.pow(ratio, 0.55) : h0;
+    const qRaw = 0.08 * (sigmaCm / 6) * (dispersive ? Math.pow(ratio, 0.35) : 1);
+    const q = Math.min(0.25, Math.max(0, qRaw));
+    const Gh = ((1 - q) * Rh + q * Rv) * Math.exp(-h);
+    const Gv = ((1 - q) * Rv + q * Rh) * Math.exp(-h);
+    const gam = Math.exp(-tau / Math.cos(theta * Math.PI / 180));
+    const tb = (G) => Ts * (1 - G) * gam + Tc * (1 - omega) * (1 - gam) * (1 + G * gam);
+    const tbv = tb(Gv), tbh = tb(Gh);
+    return { tbv, tbh, er, ei, Rh, Rv, h, h0, q, gam, mpdi: (tbv - tbh) / (tbv + tbh), eV: tbv / Ts };
+  }
+
+  function jacobian(mv, tau, sigmaN) {
+    const d = 1e-5;
+    const base = { dispersive: true };
+    const Fp = forward(mv + d, 6.925, 55, tau, 0.45, base);
+    const Fm = forward(mv - d, 6.925, 55, tau, 0.45, base);
+    const Gp = forward(mv, 6.925, 55, tau + d, 0.45, base);
+    const Gm = forward(mv, 6.925, 55, tau - d, 0.45, base);
+    const jmv = [(Fp.tbv - Fm.tbv) / (2 * d), (Fp.tbh - Fm.tbh) / (2 * d)];
+    const jtau = [(Gp.tbv - Gm.tbv) / (2 * d), (Gp.tbh - Gm.tbh) / (2 * d)];
+    return crlbOf(jmv, jtau, sigmaN);
+  }
+  function crlbOf(jmv, jtau, sigma) {
+    const n1 = Math.hypot(jmv[0], jmv[1]);
+    const n2 = Math.hypot(jtau[0], jtau[1]);
+    const dot = jmv[0] * jtau[0] + jmv[1] * jtau[1];
+    const cos = dot / (n1 * n2);
+    const sin = Math.sqrt(Math.max(0, 1 - cos * cos));
+    const tr = n1 * n1 + n2 * n2;
+    const det = n1 * n1 * n2 * n2 - dot * dot;
+    const disc = Math.sqrt(Math.max(0, tr * tr / 4 - det));
+    const lmax = tr / 2 + disc, lmin = Math.max(1e-18, tr / 2 - disc);
+    let std;
+    if (sigma.length) {
+      const s0 = sigma[0], s1 = sigma[1];
+      const a = jmv[0] * jmv[0] / s0 + jmv[1] * jmv[1] / s1;
+      const b = jmv[0] * jtau[0] / s0 + jmv[1] * jtau[1] / s1;
+      const c = jtau[0] * jtau[0] / s0 + jtau[1] * jtau[1] / s1;
+      std = Math.sqrt(c / Math.max(1e-18, a * c - b * b));
+    } else {
+      std = sigma / (n1 * sin);
+    }
+    return { jmv, jtau, n1, n2, sin, cond: lmax / lmin, std, dot };
+  }
+
+  const FREQ = [6.925, 7.30, 10.25, 10.65, 18.70];
+  const SIGK = [0.34, 0.43, 0.70, 0.70, 0.60];
+  function matMul(A, B) {
+    const n = A.length, m = B[0].length, p = B.length;
+    const C = Array.from({ length: n }, () => Array(m).fill(0));
+    for (let i = 0; i < n; i++) for (let k = 0; k < p; k++) for (let j = 0; j < m; j++) C[i][j] += A[i][k] * B[k][j];
+    return C;
+  }
+  function matT(A) { return A[0].map((_, j) => A.map(row => row[j])); }
+  function inv2(M) {
+    const det = M[0][0] * M[1][1] - M[0][1] * M[1][0];
+    return [[M[1][1] / det, -M[0][1] / det], [-M[1][0] / det, M[0][0] / det]];
+  }
+  const Hspec = FREQ.map(f => [1, Math.log(f / FREQ[0])]);
+  const Ht = Hspec.map((row, i) => row.map(v => v / SIGK[i]));
+  const HtH = matMul(matT(Ht), Ht);
+  const Pperp = matMul(matMul(Ht, inv2(HtH)), matT(Ht)).map((row, i) => row.map((v, j) => (i === j ? 1 : 0) - v));
+  function glrt(y) {
+    const yw = y.map((v, i) => v / SIGK[i]);
+    const r = Pperp.map(row => row.reduce((s, v, j) => s + v * yw[j], 0));
+    return r.reduce((s, v) => s + v * v, 0);
+  }
+  function channelGain(i) {
+    const e = [0, 0, 0, 0, 0]; e[i] = 1 / SIGK[i];
+    const r = Pperp.map(row => row.reduce((s, v, j) => s + v * e[j], 0));
+    return Math.hypot(...r);
+  }
+  const GAIN_C = channelGain(0);
+
+  function linspace(a, b, n) {
+    const o = [];
+    for (let i = 0; i < n; i++) o.push(a + (b - a) * i / (n - 1));
+    return o;
+  }
+
+  function drawFrame(svg, m, x0, x1, y0, y1, xt, yt) {
+    const W = 520, H = 340;
+    const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+    const Y = v => m.t + (y1 - v) / (y1 - y0) * (H - m.t - m.b);
+    svg.appendChild(el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "white" }));
+    for (let i = 0; i <= 4; i++) {
+      const xv = x0 + (x1 - x0) * i / 4;
+      const yv = y0 + (y1 - y0) * i / 4;
+      svg.appendChild(el("line", { x1: X(xv), y1: m.t, x2: X(xv), y2: H - m.b, stroke: GRID }));
+      svg.appendChild(el("line", { x1: m.l, y1: Y(yv), x2: W - m.r, y2: Y(yv), stroke: GRID }));
+      svg.appendChild(el("text", { x: X(xv), y: H - m.b + 16, "text-anchor": "middle", "font-size": "11", fill: INK }, xt(xv)));
+      svg.appendChild(el("text", { x: m.l - 8, y: Y(yv) + 4, "text-anchor": "end", "font-size": "11", fill: INK }, yt(yv)));
+    }
+    return { X, Y, W, H };
+  }
+
+  function poly(svg, pts, attrs) {
+    svg.appendChild(el("polyline", Object.assign({ fill: "none", "stroke-width": "1.8" }, attrs, {
+      points: pts.map(p => p[0].toFixed(2) + "," + p[1].toFixed(2)).join(" ")
+    })));
+  }
+
+  function physics() {
+    const mv = +document.getElementById("phy-mv").value;
+    const tau = +document.getElementById("phy-tau").value;
+    const th = +document.getElementById("phy-th").value;
+    const sigma = +document.getElementById("phy-sig").value;
+    const om = +document.getElementById("phy-om").value;
+    const f = +document.getElementById("phy-f").value;
+    document.getElementById("o-mv").textContent = fmt(mv, 3);
+    document.getElementById("o-tau").textContent = fmt(tau, 2);
+    document.getElementById("o-th").textContent = fmt(th, 1);
+    document.getElementById("o-sig").textContent = fmt(sigma, 2);
+    document.getElementById("o-om").textContent = fmt(om, 3);
+    document.getElementById("o-f").textContent = fmt(f, 3);
+    const cur = forward(mv, f, th, tau, sigma, { omega: om });
+    let best = null;
+    for (let a = 40; a <= 84.001; a += 0.5) {
+      const [Rh, Rv] = fresnel(...dobson(mv, f), a);
+      const eV = 1 - Rv;
+      if (!best || eV > best.e) best = { e: eV, a, eH: 1 - Rh };
+    }
+    document.getElementById("phy-stats").innerHTML = [
+      stat("介电实部 ε′ / 虚部 ε″", fmt(cur.er, 2) + " / " + fmt(cur.ei, 2)),
+      stat("亮温 V / H（K）", fmt(cur.tbv, 2) + " / " + fmt(cur.tbh, 2)),
+      stat("MPDI 与 eᵥ", fmt(cur.mpdi, 3) + " / " + fmt(cur.eV, 3)),
+      stat("光滑裸土伪布儒斯特角", fmt(best.a, 1) + "°")
+    ].join("");
+    document.getElementById("phy-sentence").textContent =
+      `当前 h = ${fmt(cur.h, 3)}，q = ${fmt(cur.q, 4)}，单程透过率 γ = ${fmt(cur.gam, 3)}。` +
+      `光滑界面在 ${fmt(best.a, 1)}° 处 V 极化发射率达到 ${fmt(best.e, 4)}。` +
+      (th < best.a ? ` 现在的 ${fmt(th, 1)}° 还在这个角的低角一侧，H 极化发射率 ${fmt(1 - cur.Rh, 3)} 仍明显低于 V 的 ${fmt(1 - cur.Rv, 3)}（此二值为光滑界面）。` : ` 入射角已经过了伪布儒斯特角，V 极化反射率重新变大。`);
+
+    const svgA = document.getElementById("chart-ang");
+    clear(svgA);
+    const m = { l: 48, r: 14, t: 16, b: 36 };
+    const ang = linspace(0, 85, 86);
+    const eVs = [], eHs = [];
+    ang.forEach(a => {
+      const [Rh, Rv] = fresnel(...dobson(mv, f), a);
+      eVs.push(1 - Rv); eHs.push(1 - Rh);
+    });
+    const g = drawFrame(svgA, m, 0, 85, 0.45, 1.02, v => v.toFixed(0), v => v.toFixed(2));
+    poly(svgA, ang.map((a, i) => [g.X(a), g.Y(eVs[i])]), { stroke: NAVY });
+    poly(svgA, ang.map((a, i) => [g.X(a), g.Y(eHs[i])]), { stroke: OCHRE, "stroke-dasharray": "5 3" });
+    svgA.appendChild(el("line", { x1: g.X(th), y1: m.t, x2: g.X(th), y2: 340 - m.b, stroke: ACCENT, "stroke-dasharray": "3 3" }));
+    svgA.appendChild(el("circle", { cx: g.X(best.a), cy: g.Y(best.e), r: 3.5, fill: ACCENT }));
+    svgA.appendChild(el("text", { x: 260, y: 332, "text-anchor": "middle", "font-size": "12", fill: INK }, "入射角（度）"));
+    svgA.appendChild(el("text", { x: 16, y: 120, "font-size": "12", fill: INK, transform: "rotate(-90 16 120)" }, "发射率"));
+    svgA.appendChild(el("text", { x: 360, y: 36, "font-size": "12", fill: NAVY }, "V"));
+    svgA.appendChild(el("text", { x: 380, y: 36, "font-size": "12", fill: OCHRE }, "H"));
+
+    const svgB = document.getElementById("chart-tb");
+    clear(svgB);
+    const mvs = linspace(0.02, 0.48, 47);
+    const bands = [[6.925, NAVY, "C"], [10.65, TEAL, "X"], [36.42, OCHRE, "Ka"]];
+    const curves = bands.map(([ff]) => mvs.map(mvi => forward(mvi, ff, th, tau, sigma, { omega: om }).tbv));
+    const flat = curves.flat();
+    const y0 = Math.min(...flat) - 4, y1 = Math.max(...flat) + 4;
+    const gb = drawFrame(svgB, m, 0.02, 0.48, y0, y1, v => v.toFixed(2), v => v.toFixed(0));
+    curves.forEach((c, i) => poly(svgB, mvs.map((mvi, k) => [gb.X(mvi), gb.Y(c[k])]), { stroke: bands[i][1] }));
+    svgB.appendChild(el("line", { x1: gb.X(mv), y1: m.t, x2: gb.X(mv), y2: 340 - m.b, stroke: ACCENT, "stroke-dasharray": "3 3" }));
+    bands.forEach((b, i) => svgB.appendChild(el("text", { x: 70 + i * 40, y: 32, "font-size": "12", fill: b[1] }, b[2])));
+    svgB.appendChild(el("text", { x: 260, y: 332, "text-anchor": "middle", "font-size": "12", fill: INK }, "体积含水量 mᵥ"));
+    svgB.appendChild(el("text", { x: 16, y: 150, "font-size": "12", fill: INK, transform: "rotate(-90 16 150)" }, "V 极化亮温（K）"));
+  }
+
+  const phyPresets = {
+    dry: [0.08, 0, 55, 0, 0, 6.925],
+    mid: [0.25, 0.10, 55, 0.40, 0.06, 6.925],
+    wet: [0.40, 0.10, 55, 0.40, 0.06, 6.925],
+    forest: [0.25, 0.90, 55, 0.45, 0.06, 6.925]
+  };
+  function setPhy(arr) {
+    ["phy-mv", "phy-tau", "phy-th", "phy-sig", "phy-om", "phy-f"].forEach((id, i) => { document.getElementById(id).value = arr[i]; });
+    physics();
+  }
+  ["phy-mv", "phy-tau", "phy-th", "phy-sig", "phy-om", "phy-f"].forEach(id => document.getElementById(id).addEventListener("input", physics));
+  document.getElementById("phy-reset").addEventListener("click", () => setPhy(phyPresets.mid));
+  document.querySelectorAll("[data-phy]").forEach(b => b.addEventListener("click", () => setPhy(phyPresets[b.dataset.phy])));
+
+  let misLut = null, misSigma = null;
+  function buildMisLut(sigma) {
+    if (misLut && Math.abs(misSigma - sigma) < 1e-9) return misLut;
+    const mvs = [], taus = [];
+    for (let m = 0.01; m <= 0.45001; m += 0.005) mvs.push(+m.toFixed(5));
+    for (let t = 0; t <= 1.00001; t += 0.01) taus.push(+t.toFixed(4));
+    const tbv = new Float64Array(mvs.length * taus.length);
+    const tbh = new Float64Array(mvs.length * taus.length);
+    taus.forEach((t, it) => mvs.forEach((m, im) => {
+      const y = forward(m, 10.65, 55, t, sigma, { dispersive: false });
+      const k = it * mvs.length + im;
+      tbv[k] = y.tbv; tbh[k] = y.tbh;
+    }));
+    misLut = { mvs, taus, tbv, tbh };
+    misSigma = sigma;
+    return misLut;
+  }
+  function searchJoint(tbv0, tbh0, lut) {
+    let best = Infinity, bm = 0, bt = 0;
+    const n = lut.mvs.length;
+    for (let it = 0; it < lut.taus.length; it++) {
+      for (let im = 0; im < n; im++) {
+        const k = it * n + im;
+        const c = (lut.tbv[k] - tbv0) ** 2 + (lut.tbh[k] - tbh0) ** 2;
+        if (c < best) { best = c; bm = lut.mvs[im]; bt = lut.taus[it]; }
+      }
+    }
+    return { mv: bm, tau: bt };
+  }
+  function searchFixed(tbv0, tbh0, sigma, tauLock) {
+    let best = Infinity, bm = tauLock;
+    for (let m = 0.01; m <= 0.45001; m += 0.001) {
+      const y = forward(+m.toFixed(5), 10.65, 55, tauLock, sigma, { dispersive: false });
+      const c = (y.tbv - tbv0) ** 2 + (y.tbh - tbh0) ** 2;
+      if (c < best) { best = c; bm = +m.toFixed(5); }
+    }
+    return bm;
+  }
+  function ensemble(sigma) {
+    const lut = buildMisLut(sigma);
+    const mvs = linspace(0.08, 0.36, 12);
+    const taus = [0.05, 0.15, 0.30];
+    let sm = 0, st = 0, n = 0;
+    taus.forEach(t => mvs.forEach(m => {
+      const y = forward(m, 10.65, 55, t, sigma, { dispersive: true });
+      const hat = searchJoint(y.tbv, y.tbh, lut);
+      const bound = hat.mv <= 0.0101 || hat.mv >= 0.449 || hat.tau <= 1e-9 || hat.tau >= 0.999;
+      if (!bound) { sm += hat.mv - m; st += hat.tau - t; n++; }
+    }));
+    let sf = 0;
+    mvs.forEach(m => {
+      const y = forward(m, 10.65, 55, 0.10, sigma, { dispersive: true });
+      sf += searchFixed(y.tbv, y.tbh, sigma, 0.10) - m;
+    });
+    return { biasM: sm / n, biasT: st / n, biasF: sf / mvs.length, n };
+  }
+
+  function mismatch() {
+    const sigma = +document.getElementById("mis-sig").value;
+    const mv = +document.getElementById("mis-mv").value;
+    const tau = +document.getElementById("mis-tau").value;
+    document.getElementById("o-msig").textContent = fmt(sigma, 2);
+    document.getElementById("o-mmv").textContent = fmt(mv, 2);
+    document.getElementById("o-mtau").textContent = fmt(tau, 2);
+    const truth = forward(mv, 10.65, 55, tau, sigma, { dispersive: true });
+    const frozen = forward(mv, 10.65, 55, tau, sigma, { dispersive: false });
+    const lut = buildMisLut(sigma);
+    const joint = searchJoint(truth.tbv, truth.tbh, lut);
+    const fixedMv = searchFixed(truth.tbv, truth.tbh, sigma, tau);
+    const dh = truth.h - truth.h0;
+    const pred = 0.5 * dh * Math.cos(55 * Math.PI / 180);
+    const cos = Math.cos(55 * Math.PI / 180);
+    const expT = truth.h + 2 * tau / cos;
+    const expJ = truth.h0 + 2 * joint.tau / cos;
+    const expF = truth.h0 + 2 * tau / cos;
+    const ens = ensemble(sigma);
+    document.getElementById("mis-stats").innerHTML = [
+      stat("Δh 与解析 Δτ", fmt(dh, 3) + " / " + fmt(pred, 4)),
+      stat("这一组：τ 固定的水分偏差", (fixedMv - mv >= 0 ? "+" : "") + fmt(fixedMv - mv, 4)),
+      stat("这一组：联合反演 Δmᵥ / Δτ", fmt(joint.mv - mv, 4) + " / " + fmt(joint.tau - tau, 4)),
+      stat("36 组：τ=0.10 干偏 / 联合 Δτ", fmt(ens.biasF, 4) + " / " + fmt(ens.biasT, 4))
+    ].join("");
+    document.getElementById("mis-sentence").textContent =
+      `真值亮温比“沿用 h₀”的模型高 ${fmt(truth.tbv - frozen.tbv, 2)} K（V）和 ${fmt(truth.tbh - frozen.tbh, 2)} K（H）。` +
+      `指数 h + 2τ/cosθ：真值 ${fmt(expT, 3)}，配置 A ${fmt(expF, 3)}（差 ${fmt(expT - expF, 3)}，正好是 Δh），配置 B ${fmt(expJ, 3)}。` +
+      `36 组平均的联合水分偏差是 ${fmt(ens.biasM, 4)}，光学厚度偏差 ${fmt(ens.biasT, 4)}，对照解析值 ${fmt(pred, 4)}。`;
+
+    const svg = document.getElementById("chart-mis");
+    clear(svg);
+    const bars = [
+      { x: 70, w: 36, v: fixedMv - mv, c: ACCENT, lab: "这组\nτ固定" },
+      { x: 130, w: 36, v: joint.mv - mv, c: TEAL, lab: "这组\n联合" },
+      { x: 230, w: 36, v: ens.biasF, c: ACCENT, lab: "36组\nτ=0.10" },
+      { x: 290, w: 36, v: ens.biasM, c: TEAL, lab: "36组\n联合水分" },
+      { x: 430, w: 36, v: pred, c: "#8d867c", lab: "解析\n½Δh cosθ" },
+      { x: 490, w: 36, v: joint.tau - tau, c: TEAL, lab: "这组\nΔτ" },
+      { x: 550, w: 36, v: ens.biasT, c: NAVY, lab: "36组\nΔτ" }
+    ];
+    const vals = bars.map(b => b.v);
+    const lo = Math.min(-0.05, ...vals) - 0.005;
+    const hi = Math.max(0.04, ...vals) + 0.008;
+    const Y = v => 40 + (hi - v) / (hi - lo) * 180;
+    svg.appendChild(el("line", { x1: 40, y1: Y(0), x2: 690, y2: Y(0), stroke: INK }));
+    svg.appendChild(el("text", { x: 24, y: 36, "font-size": "12", fill: INK }, "偏差"));
+    svg.appendChild(el("text", { x: 150, y: 24, "font-size": "13", fill: NAVY }, "水分偏差"));
+    svg.appendChild(el("text", { x: 500, y: 24, "font-size": "13", fill: NAVY }, "光学厚度偏差"));
+    bars.forEach(b => {
+      const y1 = Y(Math.max(0, b.v)), y2 = Y(Math.min(0, b.v));
+      svg.appendChild(el("rect", { x: b.x, y: y1, width: b.w, height: Math.max(1, y2 - y1), fill: b.c }));
+      svg.appendChild(el("text", { x: b.x + b.w / 2, y: b.v >= 0 ? y1 - 6 : y2 + 12, "text-anchor": "middle", "font-size": "11", fill: INK }, (b.v >= 0 ? "+" : "") + b.v.toFixed(3)));
+      b.lab.split("\n").forEach((line, i) => svg.appendChild(el("text", { x: b.x + b.w / 2, y: 250 + i * 13, "text-anchor": "middle", "font-size": "11", fill: INK }, line)));
+    });
+  }
+  ["mis-sig", "mis-mv", "mis-tau"].forEach(id => document.getElementById(id).addEventListener("input", mismatch));
+  document.getElementById("mis-reset").addEventListener("click", () => {
+    document.getElementById("mis-sig").value = 0.45;
+    document.getElementById("mis-mv").value = 0.25;
+    document.getElementById("mis-tau").value = 0.15;
+    mismatch();
+  });
+
+  function crlbLab() {
+    const mv = +document.getElementById("crlb-mv").value;
+    const tau = +document.getElementById("crlb-tau").value;
+    const sn = +document.getElementById("crlb-n").value;
+    const rec = document.getElementById("crlb-rec").checked;
+    document.getElementById("o-cmv").textContent = fmt(mv, 2);
+    document.getElementById("o-ctau").textContent = fmt(tau, 2);
+    document.getElementById("o-cn").textContent = fmt(sn, 2);
+    const sigma = rec ? [0.271, 0.274] : sn;
+    const info = jacobian(mv, tau, sigma);
+    const per001 = info.n1 * 0.01;
+    document.getElementById("crlb-stats").innerHTML = [
+      stat("‖jₘᵥ‖ 与 ‖jτ‖（K）", fmt(info.n1, 1) + " / " + fmt(info.n2, 1)),
+      stat("|sin ψ| 与条件数", fmt(info.sin, 3) + " / " + fmt(info.cond, 2)),
+      stat("CRLB 标准差", fmt(info.std, 4)),
+      stat("含水量 +0.01 的矢量幅度", fmt(per001, 3) + " K")
+    ].join("");
+    let crit = null;
+    const ts = linspace(0.05, 1.18, 40);
+    const pack = ts.map(t => jacobian(mv, t, sigma));
+    const cs = pack.map(p => p.std);
+    const ss = pack.map(p => p.sin);
+    for (let i = 1; i < ts.length; i++) {
+      if (cs[i] >= 0.04 && cs[i - 1] < 0.04) {
+        const u = (0.04 - cs[i - 1]) / (cs[i] - cs[i - 1]);
+        crit = ts[i - 1] + u * (ts[i] - ts[i - 1]);
+        break;
+      }
+    }
+    const box = document.getElementById("crlb-sentence");
+    box.className = "call" + (info.std > 0.04 ? " warn" : " ok");
+    box.textContent = rec
+      ? `重构噪声下 CRLB = ${fmt(info.std, 4)}。方差从 0.34² 换成约 0.27 K²，标准差约放大 ${fmt(Math.sqrt(0.271) / 0.34, 2)} 倍，下界同比变宽。`
+      : `含水量每增加 0.01，两个极化合成的亮温变化是 ${fmt(per001, 3)} K，辐射计噪声是 ${fmt(sn, 2)} K。` +
+        (per001 < sn ? " 一个百分点的水分信号已经弱于噪声。" : " 一个百分点的水分信号仍强于单次噪声。") +
+        (crit ? ` 按 0.04 指标，当前含水量大约在 τ = ${fmt(crit, 2)} 越过门槛。` : " 在 τ ≤ 1.18 内，CRLB 仍低于 0.04。") +
+        ` 条件数 ${fmt(info.cond, 1)}，矩阵保持良态。`;
+
+    const svg = document.getElementById("chart-vec");
+    clear(svg);
+    const ax = info.jmv, bx = info.jtau;
+    const maxL = Math.max(Math.hypot(ax[0], ax[1]), Math.hypot(bx[0], bx[1]), 1);
+    const cx = 250, cy = 190, sc = 130 / maxL;
+    const px = (v) => cx + v[1] * sc;
+    const py = (v) => cy - v[0] * sc;
+    svg.appendChild(el("line", { x1: 70, y1: cy, x2: 470, y2: cy, stroke: GRID }));
+    svg.appendChild(el("line", { x1: cx, y1: 40, x2: cx, y2: 310, stroke: GRID }));
+    svg.appendChild(el("text", { x: 450, y: cy - 6, "font-size": "11", fill: INK }, "ΔT_BH"));
+    svg.appendChild(el("text", { x: cx + 6, y: 52, "font-size": "11", fill: INK }, "ΔT_BV"));
+    const projScale = info.dot / (info.n2 * info.n2);
+    const proj = [bx[0] * projScale, bx[1] * projScale];
+    const perp = [ax[0] - proj[0], ax[1] - proj[1]];
+    function arrow(v, color, dash) {
+      svg.appendChild(el("line", { x1: cx, y1: cy, x2: px(v), y2: py(v), stroke: color, "stroke-width": "2", "stroke-dasharray": dash || "none" }));
+      svg.appendChild(el("circle", { cx: px(v), cy: py(v), r: 3, fill: color }));
+    }
+    arrow(bx, TEAL);
+    arrow(ax, ACCENT);
+    svg.appendChild(el("line", { x1: px(proj), y1: py(proj), x2: px(ax), y2: py(ax), stroke: NAVY, "stroke-dasharray": "4 3", "stroke-width": "1.6" }));
+    svg.appendChild(el("text", { x: 24, y: 28, "font-size": "12", fill: ACCENT }, "水分"));
+    svg.appendChild(el("text", { x: 70, y: 28, "font-size": "12", fill: TEAL }, "植被"));
+    svg.appendChild(el("text", { x: 116, y: 28, "font-size": "12", fill: NAVY }, "垂直分量"));
+    svg.appendChild(el("text", { x: 24, y: 340, "font-size": "11", fill: INK }, "箭头按单位参数缩放，含水量变化 1 远超真实土壤，所以水分箭头看起来很长。"));
+
+    const svg2 = document.getElementById("chart-crlb");
+    clear(svg2);
+    const mgn = { l: 48, r: 42, t: 16, b: 36 };
+    const yMax = Math.max(0.08, ...cs) * 1.05;
+    const g2 = drawFrame(svg2, mgn, ts[0], ts[ts.length - 1], 0, yMax, v => v.toFixed(2), v => v.toFixed(3));
+    poly(svg2, ts.map((t, i) => [g2.X(t), g2.Y(cs[i])]), { stroke: NAVY });
+    const Ys = v => mgn.t + (1 - v) / 1 * (340 - mgn.t - mgn.b);
+    poly(svg2, ts.map((t, i) => [g2.X(t), Ys(ss[i])]), { stroke: TEAL, "stroke-dasharray": "5 3" });
+    const y04 = g2.Y(0.04);
+    if (y04 > mgn.t && y04 < 340 - mgn.b) {
+      svg2.appendChild(el("line", { x1: mgn.l, y1: y04, x2: 520 - mgn.r, y2: y04, stroke: ACCENT, "stroke-dasharray": "3 3" }));
+    }
+    svg2.appendChild(el("circle", { cx: g2.X(tau), cy: g2.Y(info.std), r: 4, fill: ACCENT }));
+    svg2.appendChild(el("text", { x: 260, y: 332, "text-anchor": "middle", "font-size": "12", fill: INK }, "植被光学厚度 τ"));
+    svg2.appendChild(el("text", { x: 16, y: 130, "font-size": "12", fill: NAVY, transform: "rotate(-90 16 130)" }, "CRLB"));
+    svg2.appendChild(el("text", { x: 508, y: 150, "font-size": "12", fill: TEAL, transform: "rotate(90 508 150)" }, "|sin ψ|"));
+  }
+  ["crlb-mv", "crlb-tau", "crlb-n", "crlb-rec"].forEach(id => document.getElementById(id).addEventListener("input", crlbLab));
+  document.getElementById("crlb-reset").addEventListener("click", () => {
+    document.getElementById("crlb-mv").value = 0.25;
+    document.getElementById("crlb-tau").value = 0.10;
+    document.getElementById("crlb-n").value = 0.34;
+    document.getElementById("crlb-rec").checked = false;
+    crlbLab();
+  });
+
+  function rfiLab() {
+    const mv = +document.getElementById("rfi-mv").value;
+    const tau = +document.getElementById("rfi-tau").value;
+    const ac = +document.getElementById("rfi-ac").value;
+    const ax = +document.getElementById("rfi-ax").value;
+    document.getElementById("o-rmv").textContent = fmt(mv, 2);
+    document.getElementById("o-rtau").textContent = fmt(tau, 2);
+    document.getElementById("o-ac").textContent = fmt(ac, 1);
+    document.getElementById("o-ax").textContent = fmt(ax, 1);
+    const y0 = FREQ.map(f => forward(mv, f, 55, tau, 0.45, { dispersive: true }).tbv);
+    const y = y0.slice();
+    y[0] += ac; y[3] += ax;
+    const dt = y[0] - y[1];
+    const T = glrt(y);
+    const eta = 263.11;
+    const diff = dt > 5, spec = T >= eta, pos = dt > 0;
+    const alarm = pos && (diff || spec);
+    let branch;
+    if (alarm && diff && spec) branch = "差值与谱残差同时告警。V 和 H 都会被邻频替换。";
+    else if (alarm && diff) branch = "只有差值告警。谱残差还在 8.7 K 的盲区里，并集规则把这颗像元补上。";
+    else if (alarm && spec) branch = "只有谱残差告警。C 波段抬升不大，异常主要在别的通道。若那个通道属于参考通道，后面的 LMMSE 不该盲信。";
+    else if (!pos && spec) branch = "残差能量已经越过门限，但 ΔT_B ≤ 0。规则要求干扰把 6.925 GHz 抬高到 7.3 GHz 之上，所以这颗像元不进掩膜。";
+    else branch = "两道门都没过，像元保持原始亮温。";
+    document.getElementById("rfi-stats").innerHTML = [
+      stat("ΔT_B = T6.925 − T7.30", fmt(dt, 2) + " K"),
+      stat("T_GLRT（门限 263）", fmt(T, 1)),
+      stat("χ²₃ 理论门限 21.1", T >= 21.1 ? "已超过" : "未超过"),
+      stat("并集掩膜", alarm ? "告警" : "不告警")
+    ].join("");
+    const box = document.getElementById("rfi-sentence");
+    box.className = "call" + (alarm ? " warn" : " ok");
+    box.textContent = branch + ` 干净背景自身的 ΔT_B 约为 ${fmt(y0[0] - y0[1], 2)} K，T_GLRT 约为 ${fmt(glrt(y0), 2)}。真实轨道的参考集中位数是 6.32，所以这里的理想背景比真实地表更贴直线。`;
+
+    const svg = document.getElementById("chart-rfi");
+    clear(svg);
+    const xs = FREQ.map(f => Math.log(f / FREQ[0]));
+    const ys = y;
+    const x1 = Math.max(...xs);
+    const yLo = Math.min(...ys) - 6, yHi = Math.max(...ys) + 8;
+    const m = { l: 52, r: 16, t: 18, b: 40 };
+    const X = v => m.l + v / x1 * (720 - m.l - m.r);
+    const Y = v => m.t + (yHi - v) / (yHi - yLo) * (360 - m.t - m.b);
+    svg.appendChild(el("rect", { x: m.l, y: m.t, width: 720 - m.l - m.r, height: 360 - m.t - m.b, fill: "white" }));
+    let sxx = 0, sx = 0, sy = 0, sxy = 0;
+    xs.forEach((x, i) => { sx += x; sy += ys[i]; sxx += x * x; sxy += x * ys[i]; });
+    const n = 5;
+    const b1 = (n * sxy - sx * sy) / (n * sxx - sx * sx);
+    const b0 = (sy - b1 * sx) / n;
+    svg.appendChild(el("line", { x1: X(0), y1: Y(b0), x2: X(x1), y2: Y(b0 + b1 * x1), stroke: NAVY, "stroke-width": "1.5" }));
+    xs.forEach((x, i) => {
+      const hot = (i === 0 && ac > 0.2) || (i === 3 && ax > 0.2);
+      svg.appendChild(el("line", { x1: X(x), y1: Y(b0 + b1 * x), x2: X(x), y2: Y(ys[i]), stroke: hot ? ACCENT : TEAL, "stroke-dasharray": "2 2" }));
+      svg.appendChild(el("circle", { cx: X(x), cy: Y(ys[i]), r: hot ? 5 : 4, fill: hot ? ACCENT : NAVY }));
+      svg.appendChild(el("text", { x: X(x), y: 348, "text-anchor": "middle", "font-size": "11", fill: INK }, FREQ[i].toFixed(2)));
+    });
+    svg.appendChild(el("text", { x: 360, y: 16, "text-anchor": "middle", "font-size": "12", fill: INK }, "对数频率坐标上的五通道亮温"));
+    for (let i = 0; i <= 4; i++) {
+      const yv = yLo + (yHi - yLo) * i / 4;
+      svg.appendChild(el("text", { x: m.l - 6, y: Y(yv) + 4, "text-anchor": "end", "font-size": "11", fill: INK }, yv.toFixed(0)));
+    }
+  }
+  ["rfi-mv", "rfi-tau", "rfi-ac", "rfi-ax"].forEach(id => document.getElementById(id).addEventListener("input", rfiLab));
+  document.getElementById("rfi-reset").addEventListener("click", () => {
+    document.getElementById("rfi-ac").value = 0;
+    document.getElementById("rfi-ax").value = 0;
+    rfiLab();
+  });
+  document.querySelectorAll("#rfi-presets button").forEach(b => b.addEventListener("click", () => {
+    document.getElementById("rfi-ac").value = b.dataset.ac;
+    document.getElementById("rfi-ax").value = b.dataset.ax;
+    rfiLab();
+  }));
+
+  function lmmseLab() {
+    const rho = +document.getElementById("lm-rho").value;
+    const s = +document.getElementById("lm-s").value;
+    const du = +document.getElementById("lm-du").value;
+    document.getElementById("o-rho").textContent = fmt(rho, 3);
+    document.getElementById("o-s").textContent = fmt(s, 1);
+    document.getElementById("o-du").textContent = fmt(du, 1);
+    const gain = rho;
+    const pred = gain * du;
+    const varLeft = s * s * (1 - rho * rho);
+    document.getElementById("lm-sentence").textContent =
+      `预测的 6.925 GHz 相对自身均值偏移 ${fmt(pred, 2)} K，增益是 ρ = ${fmt(gain, 3)}。剩余方差 ${fmt(varLeft, 2)} K²，开方 ${fmt(Math.sqrt(varLeft), 2)} K。` +
+      `论文三通道结果是 0.271 K²（约 0.52 K）。一元公式里剩余方差比例是 1 − ρ²；三通道时，把 s_ucᵀ S_uu⁻¹ s_uc 从 s_cc 里减去，是同一句减法。`;
+  }
+  ["lm-rho", "lm-s", "lm-du"].forEach(id => document.getElementById(id).addEventListener("input", lmmseLab));
+
+  let wedge = null;
+  function buildWedge() {
+    if (wedge) return wedge;
+    const mvs = [], taus = [];
+    for (let m = 0.02; m <= 0.48001; m += 0.005) mvs.push(+m.toFixed(5));
+    for (let t = 0; t <= 1.20001; t += 0.01) taus.push(+t.toFixed(4));
+    const eV = new Float64Array(mvs.length * taus.length);
+    const mp = new Float64Array(mvs.length * taus.length);
+    taus.forEach((t, it) => mvs.forEach((m, im) => {
+      const y = forward(m, 6.925, 55, t, 0.45, { dispersive: true });
+      const k = it * mvs.length + im;
+      eV[k] = y.eV; mp[k] = y.mpdi;
+    }));
+    wedge = { mvs, taus, eV, mp };
+    return wedge;
+  }
+  function nearest(ev, mpdi) {
+    const w = buildWedge();
+    const sigE = 0.34 / 295;
+    const sigM = 2 * 0.34 * Math.sqrt(270 * 270 + 250 * 250) / (520 * 520);
+    let best = Infinity, bm = 0, bt = 0, be = 0, bp = 0;
+    const n = w.mvs.length;
+    for (let it = 0; it < w.taus.length; it++) {
+      for (let im = 0; im < n; im++) {
+        const k = it * n + im;
+        const c = ((w.eV[k] - ev) / sigE) ** 2 + ((w.mp[k] - mpdi) / sigM) ** 2;
+        if (c < best) { best = c; bm = w.mvs[im]; bt = w.taus[it]; be = w.eV[k]; bp = w.mp[k]; }
+      }
+    }
+    const boundary = bm <= 0.0201 || bm >= 0.4799 || bt >= 1.199;
+    return { mv: bm, tau: bt, eV: be, mpdi: bp, boundary };
+  }
+  function wedgeLab() {
+    const ev = +document.getElementById("wedge-ev").value;
+    const mpdi = +document.getElementById("wedge-mpdi").value;
+    document.getElementById("o-ev").textContent = fmt(ev, 3);
+    document.getElementById("o-mpdi").textContent = fmt(mpdi, 3);
+    const hit = nearest(ev, mpdi);
+    let cr = null;
+    if (!hit.boundary) cr = jacobian(hit.mv, Math.max(0.02, hit.tau), 0.34);
+    document.getElementById("wedge-stats").innerHTML = [
+      stat("最近的 mᵥ / τ", fmt(hit.mv, 3) + " / " + fmt(hit.tau, 2)),
+      stat("表中的 eᵥ / MPDI", fmt(hit.eV, 3) + " / " + fmt(hit.mpdi, 3)),
+      stat("是否边界解", hit.boundary ? "是" : "否"),
+      stat("CRLB", cr ? fmt(cr.std, 4) : "边界上不使用")
+    ].join("");
+    const box = document.getElementById("wedge-sentence");
+    const low = hit.boundary || (cr && cr.std > 0.04);
+    box.className = "call" + (low ? " warn" : " ok");
+    box.textContent = hit.boundary
+      ? `观测被推到网格边缘（mᵥ = ${fmt(hit.mv, 2)}，τ = ${fmt(hit.tau, 2)}）。CRLB 的无偏前提在这里不成立，报告把这种像元标为低置信度。轨道上这类解占 55.6%，其中九成以上在湿边界。`
+      : `这是内部解。CRLB = ${fmt(cr.std, 4)}，` + (cr.std > 0.04 ? "已经大于 0.04，仍标为低置信度。" : "不超过 0.04，按报告的规则可以给较高置信。");
+
+    const svg = document.getElementById("chart-wedge");
+    clear(svg);
+    const w = buildWedge();
+    const x0 = 0.75, x1 = 1.005, y0 = -0.005, y1 = 0.27;
+    const m = { l: 56, r: 16, t: 16, b: 40 };
+    const X = v => m.l + (v - x0) / (x1 - x0) * (720 - m.l - m.r);
+    const Y = v => m.t + (y1 - v) / (y1 - y0) * (460 - m.t - m.b);
+    svg.appendChild(el("rect", { x: m.l, y: m.t, width: 720 - m.l - m.r, height: 460 - m.t - m.b, fill: "white" }));
+    function curve(pred) {
+      const pts = [];
+      w.taus.forEach((t, it) => w.mvs.forEach((mv, im) => {
+        if (!pred(mv, t)) return;
+        const k = it * w.mvs.length + im;
+        pts.push([w.eV[k], w.mp[k], mv, t]);
+      }));
+      return pts;
+    }
+    const guides = [
+      curve((mv, t) => Math.abs(t) < 1e-9),
+      curve((mv, t) => Math.abs(t - 0.5) < 1e-9),
+      curve((mv, t) => Math.abs(t - 1.2) < 1e-9),
+      curve((mv, t) => Math.abs(mv - 0.02) < 1e-9),
+      curve((mv, t) => Math.abs(mv - 0.48) < 1e-9),
+      curve((mv, t) => Math.abs(mv - 0.25) < 1e-9)
+    ];
+    guides.forEach((pts, i) => {
+      poly(svg, pts.map(p => [X(p[0]), Y(p[1])]), { stroke: i >= 3 ? OCHRE : NAVY, "stroke-width": i === 4 ? "2.2" : "1.2", opacity: "0.85" });
+    });
+    svg.appendChild(el("line", { x1: X(ev), y1: Y(mpdi), x2: X(hit.eV), y2: Y(hit.mpdi), stroke: ACCENT }));
+    svg.appendChild(el("circle", { cx: X(ev), cy: Y(mpdi), r: 5, fill: ACCENT }));
+    svg.appendChild(el("circle", { cx: X(hit.eV), cy: Y(hit.mpdi), r: 4, fill: NAVY }));
+    svg.appendChild(el("text", { x: 360, y: 450, "text-anchor": "middle", "font-size": "12", fill: INK }, "V 极化发射率 eᵥ"));
+    svg.appendChild(el("text", { x: 16, y: 230, "font-size": "12", fill: INK, transform: "rotate(-90 16 230)" }, "MPDI"));
+    for (let i = 0; i <= 5; i++) {
+      const xv = x0 + (x1 - x0) * i / 5;
+      svg.appendChild(el("text", { x: X(xv), y: 430, "text-anchor": "middle", "font-size": "11", fill: INK }, xv.toFixed(2)));
+    }
+    for (let i = 0; i <= 4; i++) {
+      const yv = y1 * i / 4;
+      svg.appendChild(el("text", { x: m.l - 6, y: Y(yv) + 3, "text-anchor": "end", "font-size": "11", fill: INK }, yv.toFixed(2)));
+    }
+    svg.appendChild(el("text", { x: X(0.80), y: Y(0.23), "font-size": "11", fill: NAVY }, "裸土湿角附近"));
+    svg.appendChild(el("text", { x: X(0.90), y: Y(0.055), "font-size": "11", fill: OCHRE }, "mᵥ = 0.48 边界"));
+  }
+  ["wedge-ev", "wedge-mpdi"].forEach(id => document.getElementById(id).addEventListener("input", wedgeLab));
+  document.getElementById("wedge-reset").addEventListener("click", () => {
+    const y = forward(0.22, 6.925, 55, 0.35, 0.45, {});
+    document.getElementById("wedge-ev").value = y.eV.toFixed(3);
+    document.getElementById("wedge-mpdi").value = y.mpdi.toFixed(3);
+    wedgeLab();
+  });
+  document.getElementById("wedge-in").addEventListener("click", () => document.getElementById("wedge-reset").click());
+  document.getElementById("wedge-out").addEventListener("click", () => {
+    document.getElementById("wedge-ev").value = 0.880;
+    document.getElementById("wedge-mpdi").value = 0.012;
+    wedgeLab();
+  });
+  document.getElementById("wedge-bare").addEventListener("click", () => {
+    const y = forward(0.42, 6.925, 55, 0.02, 0.45, {});
+    document.getElementById("wedge-ev").value = y.eV.toFixed(3);
+    document.getElementById("wedge-mpdi").value = y.mpdi.toFixed(3);
+    wedgeLab();
+  });
+  const wedgeSvg = document.getElementById("chart-wedge");
+  function wedgePointer(evn) {
+    const rect = wedgeSvg.getBoundingClientRect();
+    const px = (evn.clientX - rect.left) / rect.width * 720;
+    const py = (evn.clientY - rect.top) / rect.height * 460;
+    const m = { l: 56, r: 16, t: 16, b: 40 };
+    const x0 = 0.75, x1 = 1.005, y0 = -0.005, y1 = 0.27;
+    let evv = x0 + (px - m.l) / (720 - m.l - m.r) * (x1 - x0);
+    let mp = y1 - (py - m.t) / (460 - m.t - m.b) * (y1 - y0);
+    evv = Math.min(1, Math.max(0.76, evv));
+    mp = Math.min(0.26, Math.max(0, mp));
+    document.getElementById("wedge-ev").value = evv.toFixed(3);
+    document.getElementById("wedge-mpdi").value = mp.toFixed(3);
+    wedgeLab();
+  }
+  wedgeSvg.addEventListener("pointerdown", (e) => { wedgeSvg.setPointerCapture(e.pointerId); wedgePointer(e); });
+  wedgeSvg.addEventListener("pointermove", (e) => { if (e.buttons) wedgePointer(e); });
+
+  function ampLab() {
+    const tau = +document.getElementById("amp-tau").value;
+    const dt = +document.getElementById("amp-dt").value;
+    document.getElementById("o-atau").textContent = fmt(tau, 2);
+    document.getElementById("o-adt").textContent = fmt(dt, 1);
+    const info = jacobian(0.25, tau, 0.34);
+    const dmv = dt / info.n1;
+    document.getElementById("amp-sentence").textContent =
+      `mᵥ = 0.25、τ = ${fmt(tau, 2)} 时，‖jₘᵥ‖ = ${fmt(info.n1, 1)} K。` +
+      `${fmt(dt, 1)} K 的亮温变化若完全算到水分上，大约对应 Δmᵥ ≈ ${fmt(dmv, 3)}。` +
+      `τ = 0.70 时论文用约 24 K 估计 6 K 修正对应 0.25 的水分变化；这里的差分结果是 ${fmt(jacobian(0.25, 0.7, 0.34).n1, 1)} K。` +
+      `这是放大系数，不是精度。`;
+  }
+  ["amp-tau", "amp-dt"].forEach(id => document.getElementById(id).addEventListener("input", ampLab));
+
+  const stages = [
+    "",
+    "正向算子把含水量和光学厚度变成五个通道可用的亮温，并提供雅可比。查找表和 CRLB 都从它来。它不单独占用一颗像元的处理时间，而是整条链的物理内核。",
+    "对每个极化的五通道亮温做白化正交投影，得到 T_GLRT，再与 ΔT_B > 5 K 取并集。输出是掩膜 D：哪些像元的 6.925 GHz 不可信。任一极化告警，两个极化一起标记。",
+    "掩膜内的像元不把坏通道删掉了事。用 7.30、10.65、18.70 GHz 做 LMMSE，输出补上的亮温，以及误差方差 Σ_rec。没告警的像元旁路这一步。",
+    "用 Ka 波段估计温度，在 (e_V, MPDI) 查找表上做加权最近邻，得到 m̂_v 和 τ̂。干净像元的噪声是 0.34 K；掩膜内把 Σ_rec 放进 Σ_w。同时输出 CRLB 和低置信标记，供同化使用。"
+  ];
+  const stageBox = document.getElementById("stage-copy");
+  function showStage(i) {
+    document.querySelectorAll(".flow button").forEach(b => b.setAttribute("aria-pressed", b.dataset.stage === String(i)));
+    stageBox.textContent = stages[i];
+  }
+  document.querySelectorAll(".flow button").forEach(b => b.addEventListener("click", () => showStage(+b.dataset.stage)));
+
+  const drawer = document.getElementById("drawer");
+  function openTerm(id) {
+    const src = document.getElementById(id);
+    if (!src) return;
+    document.getElementById("drawer-body").innerHTML = src.innerHTML;
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+  }
+  document.body.addEventListener("click", (e) => {
+    const b = e.target.closest(".term");
+    if (!b) return;
+    openTerm(b.dataset.term);
+  });
+  document.getElementById("drawer-close").addEventListener("click", () => {
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") document.getElementById("drawer-close").click();
+  });
+  document.getElementById("gsearch").addEventListener("input", (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll("#glossary .entry").forEach(node => {
+      node.hidden = !!(q && !node.textContent.toLowerCase().includes(q));
+    });
+  });
+
+  const links = [...document.querySelectorAll("nav a")];
+  function updateNav() {
+    let current = links[0];
+    links.forEach(a => {
+      const s = document.querySelector(a.getAttribute("href"));
+      if (s && s.getBoundingClientRect().top <= 160) current = a;
+    });
+    links.forEach(a => {
+      if (a === current) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  document.addEventListener("scroll", updateNav, { passive: true });
+  updateNav();
+
+  function selftest() {
+    const lines = [];
+    const y = forward(0.05, 6.925, 55, 0.10, 0.40, {});
+    lines.push(["C 波段干土亮温", y.tbv, 289.19, 0.25]);
+    const wet = forward(0.40, 6.925, 55, 0.10, 0.40, {});
+    lines.push(["C 波段湿土亮温", wet.tbv, 251.21, 0.25]);
+    let best = null;
+    for (let a = 50; a <= 85; a += 0.5) {
+      const [, Rv] = fresnel(...dobson(0.22, 6.925), a);
+      const e = 1 - Rv;
+      if (!best || e > best.e) best = { e, a };
+    }
+    lines.push(["mᵥ=0.22 的伪布儒斯特角", best.a, 74.0, 0.6]);
+    const info = jacobian(0.25, 0.10, 0.34);
+    lines.push(["CRLB(0.25, 0.10)", info.std, 0.0041, 0.0004]);
+    lines.push(["‖j‖", info.n1, 171.0, 2]);
+    const info2 = jacobian(0.25, 1.10, 0.34);
+    lines.push(["CRLB(0.25, 1.10)", info2.std, 0.0593, 0.002]);
+    lines.push(["6.925 GHz 检测增益对应的 8.7 K", Math.sqrt(263.11) / GAIN_C, 8.7, 0.15]);
+    const ens = ensemble(0.45);
+    lines.push(["36 组水分干偏", ens.biasF, -0.0243, 0.002]);
+    lines.push(["36 组 Δτ", ens.biasT, 0.0192, 0.003]);
+    const corner = forward(0.48, 6.925, 55, 0, 0.45, {});
+    lines.push(["裸土湿角 eᵥ", corner.eV, 0.780, 0.008]);
+    const bad = lines.filter(L => Math.abs(L[1] - L[2]) > L[3]);
+    const node = document.getElementById("selftest");
+    if (bad.length) {
+      node.className = "bad";
+      node.textContent = "模型核对未通过：" + bad.map(L => L[0] + " 得到 " + L[1].toFixed(4) + "，论文 " + L[2]).join("；");
+    } else {
+      node.textContent = "模型核对通过：浏览器里的正向算子与论文的亮温、伪布儒斯特角、CRLB、粗糙度偏差和 8.7 K 检测幅度一致（容差内）。拖动滑块时用的就是这个算子。";
+    }
+  }
+
+  showStage(1);
+  physics();
+  mismatch();
+  crlbLab();
+  rfiLab();
+  lmmseLab();
+  wedgeLab();
+  ampLab();
+  selftest();
+})();
+</script>
+</body>
+</html>
