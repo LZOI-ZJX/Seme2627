@@ -40,7 +40,7 @@ if not errorlevel 1 (
 )
 
 git diff --cached --name-only > "%TEMP%\seme2627-staged.txt"
-findstr /i /r "\.env \.key \.pem cookie privatekey \.html$" "%TEMP%\seme2627-staged.txt" | findstr /i /v /c:"results/explainer.html" /c:"results\\explainer.html" >nul
+findstr /i /r "\.env \.key \.pem cookie privatekey \.html$" "%TEMP%\seme2627-staged.txt" | findstr /i /v /c:"results/explainer.html" /c:"results\\explainer.html" /c:"finmath-self-study.html" >nul
 if not errorlevel 1 (
   echo Staged files include a secret or rendered HTML. Stopped. Nothing was uploaded.
   git reset >nul

@@ -3,8 +3,11 @@ title: "金融数学"
 format:
   html:
     code-fold: true
+resources:
+  - finmath-self-study.html
 ---
 
+[金融数学自学教案](finmath-self-study.html)
 
 # 1
 ## 1.12

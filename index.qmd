@@ -14,7 +14,7 @@ title: "2026–2027 学期笔记"
 
 ### [金融数学](finmath/Untitled-2.qmd)
 
-概率、费用与离散模型练习。
+概率、费用与离散模型练习。[自学教案](finmath/finmath-self-study.html)。
 
 ### [微波遥感](miwavremos/Untitled-2.qmd)
 
