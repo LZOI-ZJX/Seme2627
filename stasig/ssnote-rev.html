@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>统计信号处理：随机信号与参数估计 – Seme2627</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-f803fa4e565d46961d2a1845e6c2e3f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="网站">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Seme2627</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="展开或折叠导航栏" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">首页</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">微分几何</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../difgeo/Notes.html">
+ <span class="dropdown-text">笔记</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../difgeo/homework.html">
+ <span class="dropdown-text">作业</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../finmath/Untitled-2.html"> 
+<span class="menu-text">金融数学</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../miwavremos/Untitled-2.html"> 
+<span class="menu-text">微波遥感</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../Quantinfo/Untitled-2.html"> 
+<span class="menu-text">量子信息学</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">随机信号分析</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--1">    
+        <li>
+    <a class="dropdown-item" href="../stasig/ssnote.html">
+ <span class="dropdown-text">笔记</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../stasig/ssnote-rev.html">
+ <span class="dropdown-text">统计信号处理笔记-rev</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../stasig/ex.html">
+ <span class="dropdown-text">练习题集</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="搜索"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">目录</h2>
+   
+  <ul>
+  <li><a href="#阅读说明" id="toc-阅读说明" class="nav-link active" data-scroll-target="#阅读说明">阅读说明</a>
+  <ul class="collapse">
+  <li><a href="#全文符号约定" id="toc-全文符号约定" class="nav-link" data-scroll-target="#全文符号约定">全文符号约定</a></li>
+  </ul></li>
+  <li><a href="#sec-process" id="toc-sec-process" class="nav-link" data-scroll-target="#sec-process"><span class="header-section-number">1</span> 随机过程与随机信号分析</a>
+  <ul class="collapse">
+  <li><a href="#随机过程随机变量与波形的两种视角" id="toc-随机过程随机变量与波形的两种视角" class="nav-link" data-scroll-target="#随机过程随机变量与波形的两种视角"><span class="header-section-number">1.1</span> 随机过程：随机变量与波形的两种视角</a></li>
+  <li><a href="#均值相关函数与协方差函数" id="toc-均值相关函数与协方差函数" class="nav-link" data-scroll-target="#均值相关函数与协方差函数"><span class="header-section-number">1.2</span> 均值、相关函数与协方差函数</a></li>
+  <li><a href="#宽平稳-wss" id="toc-宽平稳-wss" class="nav-link" data-scroll-target="#宽平稳-wss"><span class="header-section-number">1.3</span> 宽平稳 WSS</a>
+  <ul class="collapse">
+  <li><a href="#数学定义" id="toc-数学定义" class="nav-link" data-scroll-target="#数学定义"><span class="header-section-number">1.3.1</span> 数学定义</a></li>
+  <li><a href="#重要性质及证明" id="toc-重要性质及证明" class="nav-link" data-scroll-target="#重要性质及证明"><span class="header-section-number">1.3.2</span> 重要性质及证明</a></li>
+  <li><a href="#严平稳-sss-与-wss-的关系" id="toc-严平稳-sss-与-wss-的关系" class="nav-link" data-scroll-target="#严平稳-sss-与-wss-的关系"><span class="header-section-number">1.3.3</span> 严平稳 SSS 与 WSS 的关系</a></li>
+  </ul></li>
+  <li><a href="#联合宽平稳-jwss" id="toc-联合宽平稳-jwss" class="nav-link" data-scroll-target="#联合宽平稳-jwss"><span class="header-section-number">1.4</span> 联合宽平稳 JWSS</a></li>
+  <li><a href="#遍历性什么时候能用一条长记录估计统计量" id="toc-遍历性什么时候能用一条长记录估计统计量" class="nav-link" data-scroll-target="#遍历性什么时候能用一条长记录估计统计量"><span class="header-section-number">1.5</span> 遍历性：什么时候能用一条长记录估计统计量</a>
+  <ul class="collapse">
+  <li><a href="#均值遍历与收敛方式" id="toc-均值遍历与收敛方式" class="nav-link" data-scroll-target="#均值遍历与收敛方式"><span class="header-section-number">1.5.1</span> 均值遍历与收敛方式</a></li>
+  <li><a href="#均方均值遍历的判据" id="toc-均方均值遍历的判据" class="nav-link" data-scroll-target="#均方均值遍历的判据"><span class="header-section-number">1.5.2</span> 均方均值遍历的判据</a></li>
+  <li><a href="#两个例子与常见误解" id="toc-两个例子与常见误解" class="nav-link" data-scroll-target="#两个例子与常见误解"><span class="header-section-number">1.5.3</span> 两个例子与常见误解</a></li>
+  </ul></li>
+  <li><a href="#高斯过程与退化高斯分布" id="toc-高斯过程与退化高斯分布" class="nav-link" data-scroll-target="#高斯过程与退化高斯分布"><span class="header-section-number">1.6</span> 高斯过程与退化高斯分布</a>
+  <ul class="collapse">
+  <li><a href="#定义及核心性质" id="toc-定义及核心性质" class="nav-link" data-scroll-target="#定义及核心性质"><span class="header-section-number">1.6.1</span> 定义及核心性质</a></li>
+  <li><a href="#退化高斯及条件分布" id="toc-退化高斯及条件分布" class="nav-link" data-scroll-target="#退化高斯及条件分布"><span class="header-section-number">1.6.2</span> 退化高斯及条件分布</a></li>
+  </ul></li>
+  <li><a href="#功率谱密度-psd-与-wienerkhinchin-定理" id="toc-功率谱密度-psd-与-wienerkhinchin-定理" class="nav-link" data-scroll-target="#功率谱密度-psd-与-wienerkhinchin-定理"><span class="header-section-number">1.7</span> 功率谱密度 PSD 与 Wiener–Khinchin 定理</a>
+  <ul class="collapse">
+  <li><a href="#连续时间" id="toc-连续时间" class="nav-link" data-scroll-target="#连续时间"><span class="header-section-number">1.7.1</span> 连续时间</a></li>
+  <li><a href="#离散时间" id="toc-离散时间" class="nav-link" data-scroll-target="#离散时间"><span class="header-section-number">1.7.2</span> 离散时间</a></li>
+  <li><a href="#重要性质与非零均值" id="toc-重要性质与非零均值" class="nav-link" data-scroll-target="#重要性质与非零均值"><span class="header-section-number">1.7.3</span> 重要性质与非零均值</a></li>
+  </ul></li>
+  <li><a href="#白噪声带限白噪声与采样" id="toc-白噪声带限白噪声与采样" class="nav-link" data-scroll-target="#白噪声带限白噪声与采样"><span class="header-section-number">1.8</span> 白噪声、带限白噪声与采样</a>
+  <ul class="collapse">
+  <li><a href="#离散白噪声" id="toc-离散白噪声" class="nav-link" data-scroll-target="#离散白噪声"><span class="header-section-number">1.8.1</span> 离散白噪声</a></li>
+  <li><a href="#理想连续白噪声" id="toc-理想连续白噪声" class="nav-link" data-scroll-target="#理想连续白噪声"><span class="header-section-number">1.8.2</span> 理想连续白噪声</a></li>
+  <li><a href="#带限白噪声" id="toc-带限白噪声" class="nav-link" data-scroll-target="#带限白噪声"><span class="header-section-number">1.8.3</span> 带限白噪声</a></li>
+  </ul></li>
+  <li><a href="#wss-信号通过-lti-系统补充衔接" id="toc-wss-信号通过-lti-系统补充衔接" class="nav-link" data-scroll-target="#wss-信号通过-lti-系统补充衔接"><span class="header-section-number">1.9</span> WSS 信号通过 LTI 系统（补充衔接）</a></li>
+  </ul></li>
+  <li><a href="#sec-crlb" id="toc-sec-crlb" class="nav-link" data-scroll-target="#sec-crlb"><span class="header-section-number">2</span> 经典估计准则、Fisher 信息与 Cramér–Rao 下界</a>
+  <ul class="collapse">
+  <li><a href="#从观测到估计量" id="toc-从观测到估计量" class="nav-link" data-scroll-target="#从观测到估计量"><span class="header-section-number">2.1</span> 从观测到估计量</a></li>
+  <li><a href="#得分函数与-fisher-信息" id="toc-得分函数与-fisher-信息" class="nav-link" data-scroll-target="#得分函数与-fisher-信息"><span class="header-section-number">2.2</span> 得分函数与 Fisher 信息</a>
+  <ul class="collapse">
+  <li><a href="#正则条件" id="toc-正则条件" class="nav-link" data-scroll-target="#正则条件"><span class="header-section-number">2.2.1</span> 正则条件</a></li>
+  <li><a href="#crlb-的推导与取等条件" id="toc-crlb-的推导与取等条件" class="nav-link" data-scroll-target="#crlb-的推导与取等条件"><span class="header-section-number">2.2.2</span> CRLB 的推导与取等条件</a></li>
+  <li><a href="#参数函数有偏估计与向量推广" id="toc-参数函数有偏估计与向量推广" class="nav-link" data-scroll-target="#参数函数有偏估计与向量推广"><span class="header-section-number">2.2.3</span> 参数函数、有偏估计与向量推广</a></li>
+  </ul></li>
+  <li><a href="#例题高斯白噪声中估计直流幅度" id="toc-例题高斯白噪声中估计直流幅度" class="nav-link" data-scroll-target="#例题高斯白噪声中估计直流幅度"><span class="header-section-number">2.3</span> 例题：高斯白噪声中估计直流幅度</a></li>
+  <li><a href="#例题估计幅度的平方精确结果与-delta-方法" id="toc-例题估计幅度的平方精确结果与-delta-方法" class="nav-link" data-scroll-target="#例题估计幅度的平方精确结果与-delta-方法"><span class="header-section-number">2.4</span> 例题：估计幅度的平方——精确结果与 Delta 方法</a></li>
+  <li><a href="#例题同时估计截距和斜率" id="toc-例题同时估计截距和斜率" class="nav-link" data-scroll-target="#例题同时估计截距和斜率"><span class="header-section-number">2.5</span> 例题：同时估计截距和斜率</a>
+  <ul class="collapse">
+  <li><a href="#得分hessian-与信息矩阵" id="toc-得分hessian-与信息矩阵" class="nav-link" data-scroll-target="#得分hessian-与信息矩阵"><span class="header-section-number">2.5.1</span> 得分、Hessian 与信息矩阵</a></li>
+  <li><a href="#估计量及其解释" id="toc-估计量及其解释" class="nav-link" data-scroll-target="#估计量及其解释"><span class="header-section-number">2.5.2</span> 估计量及其解释</a></li>
+  <li><a href="#未知干扰参数与-schur-补补充" id="toc-未知干扰参数与-schur-补补充" class="nav-link" data-scroll-target="#未知干扰参数与-schur-补补充"><span class="header-section-number">2.5.3</span> 未知干扰参数与 Schur 补（补充）</a></li>
+  </ul></li>
+  <li><a href="#何时不能直接使用普通-crlb" id="toc-何时不能直接使用普通-crlb" class="nav-link" data-scroll-target="#何时不能直接使用普通-crlb"><span class="header-section-number">2.6</span> 何时不能直接使用普通 CRLB</a></li>
+  </ul></li>
+  <li><a href="#sec-linear" id="toc-sec-linear" class="nav-link" data-scroll-target="#sec-linear"><span class="header-section-number">3</span> 线性观测模型与高斯模型的最优无偏估计</a>
+  <ul class="collapse">
+  <li><a href="#模型与可辨识性" id="toc-模型与可辨识性" class="nav-link" data-scroll-target="#模型与可辨识性"><span class="header-section-number">3.1</span> 模型与可辨识性</a></li>
+  <li><a href="#一般有色高斯噪声推导-gls-mvue" id="toc-一般有色高斯噪声推导-gls-mvue" class="nav-link" data-scroll-target="#一般有色高斯噪声推导-gls-mvue"><span class="header-section-number">3.2</span> 一般有色高斯噪声：推导 GLS / MVUE</a>
+  <ul class="collapse">
+  <li><a href="#白噪声特例" id="toc-白噪声特例" class="nav-link" data-scroll-target="#白噪声特例"><span class="header-section-number">3.2.1</span> 白噪声特例</a></li>
+  <li><a href="#白化解释" id="toc-白化解释" class="nav-link" data-scroll-target="#白化解释"><span class="header-section-number">3.2.2</span> 白化解释</a></li>
+  </ul></li>
+  <li><a href="#例题有色噪声中的常数与已知确定性偏置" id="toc-例题有色噪声中的常数与已知确定性偏置" class="nav-link" data-scroll-target="#例题有色噪声中的常数与已知确定性偏置"><span class="header-section-number">3.3</span> 例题：有色噪声中的常数与已知确定性偏置</a></li>
+  <li><a href="#fourier-系数估计与-dft-的关系" id="toc-fourier-系数估计与-dft-的关系" class="nav-link" data-scroll-target="#fourier-系数估计与-dft-的关系"><span class="header-section-number">3.4</span> Fourier 系数估计与 DFT 的关系</a>
+  <ul class="collapse">
+  <li><a href="#模型与正交条件" id="toc-模型与正交条件" class="nav-link" data-scroll-target="#模型与正交条件"><span class="header-section-number">3.4.1</span> 模型与正交条件</a></li>
+  <li><a href="#估计量与误差方差" id="toc-估计量与误差方差" class="nav-link" data-scroll-target="#估计量与误差方差"><span class="header-section-number">3.4.2</span> 估计量与误差方差</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#sec-rbls" id="toc-sec-rbls" class="nav-link" data-scroll-target="#sec-rbls"><span class="header-section-number">4</span> 充分统计量、Rao–Blackwell 与 Lehmann–Scheffé</a>
+  <ul class="collapse">
+  <li><a href="#充分统计量压缩数据而不丢失参数信息" id="toc-充分统计量压缩数据而不丢失参数信息" class="nav-link" data-scroll-target="#充分统计量压缩数据而不丢失参数信息"><span class="header-section-number">4.1</span> 充分统计量：压缩数据而不丢失参数信息</a>
+  <ul class="collapse">
+  <li><a href="#neymanfisher-因子分解定理" id="toc-neymanfisher-因子分解定理" class="nav-link" data-scroll-target="#neymanfisher-因子分解定理"><span class="header-section-number">4.1.1</span> Neyman–Fisher 因子分解定理</a></li>
+  <li><a href="#例题已知方差的高斯均值" id="toc-例题已知方差的高斯均值" class="nav-link" data-scroll-target="#例题已知方差的高斯均值"><span class="header-section-number">4.1.2</span> 例题：已知方差的高斯均值</a></li>
+  </ul></li>
+  <li><a href="#原稿中三组数据的比较" id="toc-原稿中三组数据的比较" class="nav-link" data-scroll-target="#原稿中三组数据的比较"><span class="header-section-number">4.2</span> 原稿中三组数据的比较</a></li>
+  <li><a href="#raoblackwell-定理用条件期望改善估计" id="toc-raoblackwell-定理用条件期望改善估计" class="nav-link" data-scroll-target="#raoblackwell-定理用条件期望改善估计"><span class="header-section-number">4.3</span> Rao–Blackwell 定理：用条件期望改善估计</a></li>
+  <li><a href="#完全性与-lehmannscheffé-定理" id="toc-完全性与-lehmannscheffé-定理" class="nav-link" data-scroll-target="#完全性与-lehmannscheffé-定理"><span class="header-section-number">4.4</span> 完全性与 Lehmann–Scheffé 定理</a>
+  <ul class="collapse">
+  <li><a href="#完全统计量" id="toc-完全统计量" class="nav-link" data-scroll-target="#完全统计量"><span class="header-section-number">4.4.1</span> 完全统计量</a></li>
+  <li><a href="#定理及证明思路" id="toc-定理及证明思路" class="nav-link" data-scroll-target="#定理及证明思路"><span class="header-section-number">4.4.2</span> 定理及证明思路</a></li>
+  <li><a href="#高斯均值与平方参数的-umvu" id="toc-高斯均值与平方参数的-umvu" class="nav-link" data-scroll-target="#高斯均值与平方参数的-umvu"><span class="header-section-number">4.4.3</span> 高斯均值与平方参数的 UMVU</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#sec-blue" id="toc-sec-blue" class="nav-link" data-scroll-target="#sec-blue"><span class="header-section-number">5</span> BLUE：最佳线性无偏估计</a>
+  <ul class="collapse">
+  <li><a href="#假设及目标" id="toc-假设及目标" class="nav-link" data-scroll-target="#假设及目标"><span class="header-section-number">5.1</span> 假设及目标</a></li>
+  <li><a href="#标量幅度模型与唯一性证明" id="toc-标量幅度模型与唯一性证明" class="nav-link" data-scroll-target="#标量幅度模型与唯一性证明"><span class="header-section-number">5.2</span> 标量幅度模型与唯一性证明</a></li>
+  <li><a href="#向量-gaussmarkov-定理" id="toc-向量-gaussmarkov-定理" class="nav-link" data-scroll-target="#向量-gaussmarkov-定理"><span class="header-section-number">5.3</span> 向量 Gauss–Markov 定理</a></li>
+  <li><a href="#bluemvue-与-ls-的关系" id="toc-bluemvue-与-ls-的关系" class="nav-link" data-scroll-target="#bluemvue-与-ls-的关系"><span class="header-section-number">5.4</span> BLUE、MVUE 与 LS 的关系</a></li>
+  </ul></li>
+  <li><a href="#sec-mle" id="toc-sec-mle" class="nav-link" data-scroll-target="#sec-mle"><span class="header-section-number">6</span> 最大似然估计 MLE</a>
+  <ul class="collapse">
+  <li><a href="#定义与求解步骤" id="toc-定义与求解步骤" class="nav-link" data-scroll-target="#定义与求解步骤"><span class="header-section-number">6.1</span> 定义与求解步骤</a></li>
+  <li><a href="#高斯噪声与最小二乘的等价性" id="toc-高斯噪声与最小二乘的等价性" class="nav-link" data-scroll-target="#高斯噪声与最小二乘的等价性"><span class="header-section-number">6.2</span> 高斯噪声与最小二乘的等价性</a></li>
+  <li><a href="#例题均值和噪声方差均未知" id="toc-例题均值和噪声方差均未知" class="nav-link" data-scroll-target="#例题均值和噪声方差均未知"><span class="header-section-number">6.3</span> 例题：均值和噪声方差均未知</a></li>
+  <li><a href="#不变性与渐近性质" id="toc-不变性与渐近性质" class="nav-link" data-scroll-target="#不变性与渐近性质"><span class="header-section-number">6.4</span> 不变性与渐近性质</a></li>
+  <li><a href="#非线性高斯模型的信息矩阵补充" id="toc-非线性高斯模型的信息矩阵补充" class="nav-link" data-scroll-target="#非线性高斯模型的信息矩阵补充"><span class="header-section-number">6.5</span> 非线性高斯模型的信息矩阵（补充）</a></li>
+  </ul></li>
+  <li><a href="#sec-ls" id="toc-sec-ls" class="nav-link" data-scroll-target="#sec-ls"><span class="header-section-number">7</span> 最小二乘：线性、约束与非线性模型</a>
+  <ul class="collapse">
+  <li><a href="#普通线性最小二乘-ols" id="toc-普通线性最小二乘-ols" class="nav-link" data-scroll-target="#普通线性最小二乘-ols"><span class="header-section-number">7.1</span> 普通线性最小二乘 OLS</a>
+  <ul class="collapse">
+  <li><a href="#几何解释" id="toc-几何解释" class="nav-link" data-scroll-target="#几何解释"><span class="header-section-number">7.1.1</span> 几何解释</a></li>
+  <li><a href="#秩不足时" id="toc-秩不足时" class="nav-link" data-scroll-target="#秩不足时"><span class="header-section-number">7.1.2</span> 秩不足时</a></li>
+  </ul></li>
+  <li><a href="#加权最小二乘-wls" id="toc-加权最小二乘-wls" class="nav-link" data-scroll-target="#加权最小二乘-wls"><span class="header-section-number">7.2</span> 加权最小二乘 WLS</a></li>
+  <li><a href="#等式约束最小二乘" id="toc-等式约束最小二乘" class="nav-link" data-scroll-target="#等式约束最小二乘"><span class="header-section-number">7.3</span> 等式约束最小二乘</a>
+  <ul class="collapse">
+  <li><a href="#模型维数与条件" id="toc-模型维数与条件" class="nav-link" data-scroll-target="#模型维数与条件"><span class="header-section-number">7.3.1</span> 模型、维数与条件</a></li>
+  <li><a href="#lagrange-推导" id="toc-lagrange-推导" class="nav-link" data-scroll-target="#lagrange-推导"><span class="header-section-number">7.3.2</span> Lagrange 推导</a></li>
+  <li><a href="#几何解释与误差协方差" id="toc-几何解释与误差协方差" class="nav-link" data-scroll-target="#几何解释与误差协方差"><span class="header-section-number">7.3.3</span> 几何解释与误差协方差</a></li>
+  <li><a href="#例题两个系数的和已知" id="toc-例题两个系数的和已知" class="nav-link" data-scroll-target="#例题两个系数的和已知"><span class="header-section-number">7.3.4</span> 例题：两个系数的和已知</a></li>
+  <li><a href="#推广与条件放宽补充" id="toc-推广与条件放宽补充" class="nav-link" data-scroll-target="#推广与条件放宽补充"><span class="header-section-number">7.3.5</span> 推广与条件放宽（补充）</a></li>
+  </ul></li>
+  <li><a href="#非线性最小二乘-nls" id="toc-非线性最小二乘-nls" class="nav-link" data-scroll-target="#非线性最小二乘-nls"><span class="header-section-number">7.4</span> 非线性最小二乘 NLS</a>
+  <ul class="collapse">
+  <li><a href="#目标函数与一阶条件" id="toc-目标函数与一阶条件" class="nav-link" data-scroll-target="#目标函数与一阶条件"><span class="header-section-number">7.4.1</span> 目标函数与一阶条件</a></li>
+  <li><a href="#gaussnewton-与阻尼" id="toc-gaussnewton-与阻尼" class="nav-link" data-scroll-target="#gaussnewton-与阻尼"><span class="header-section-number">7.4.2</span> Gauss–Newton 与阻尼</a></li>
+  </ul></li>
+  <li><a href="#正弦信号利用重新参数化化为线性问题" id="toc-正弦信号利用重新参数化化为线性问题" class="nav-link" data-scroll-target="#正弦信号利用重新参数化化为线性问题"><span class="header-section-number">7.5</span> 正弦信号：利用重新参数化化为线性问题</a></li>
+  </ul></li>
+  <li><a href="#sec-bayes" id="toc-sec-bayes" class="nav-link" data-scroll-target="#sec-bayes"><span class="header-section-number">8</span> 贝叶斯估计：先验、后验、MMSE、MAP 与 LMMSE</a>
+  <ul class="collapse">
+  <li><a href="#与经典估计的区别" id="toc-与经典估计的区别" class="nav-link" data-scroll-target="#与经典估计的区别"><span class="header-section-number">8.1</span> 与经典估计的区别</a></li>
+  <li><a href="#损失函数决定最佳估计" id="toc-损失函数决定最佳估计" class="nav-link" data-scroll-target="#损失函数决定最佳估计"><span class="header-section-number">8.2</span> 损失函数决定“最佳”估计</a></li>
+  <li><a href="#mmse后验均值及正交性" id="toc-mmse后验均值及正交性" class="nav-link" data-scroll-target="#mmse后验均值及正交性"><span class="header-section-number">8.3</span> MMSE：后验均值及正交性</a>
+  <ul class="collapse">
+  <li><a href="#标量推导" id="toc-标量推导" class="nav-link" data-scroll-target="#标量推导"><span class="header-section-number">8.3.1</span> 标量推导</a></li>
+  <li><a href="#条件期望的正交性" id="toc-条件期望的正交性" class="nav-link" data-scroll-target="#条件期望的正交性"><span class="header-section-number">8.3.2</span> 条件期望的正交性</a></li>
+  </ul></li>
+  <li><a href="#map-与-mle" id="toc-map-与-mle" class="nav-link" data-scroll-target="#map-与-mle"><span class="header-section-number">8.4</span> MAP 与 MLE</a></li>
+  <li><a href="#例题高斯先验下估计直流幅度" id="toc-例题高斯先验下估计直流幅度" class="nav-link" data-scroll-target="#例题高斯先验下估计直流幅度"><span class="header-section-number">8.5</span> 例题：高斯先验下估计直流幅度</a>
+  <ul class="collapse">
+  <li><a href="#有偏但-mse-可以更小" id="toc-有偏但-mse-可以更小" class="nav-link" data-scroll-target="#有偏但-mse-可以更小"><span class="header-section-number">8.5.1</span> 有偏但 MSE 可以更小</a></li>
+  </ul></li>
+  <li><a href="#线性高斯模型的后验" id="toc-线性高斯模型的后验" class="nav-link" data-scroll-target="#线性高斯模型的后验"><span class="header-section-number">8.6</span> 线性高斯模型的后验</a>
+  <ul class="collapse">
+  <li><a href="#高斯先验与岭回归的联系" id="toc-高斯先验与岭回归的联系" class="nav-link" data-scroll-target="#高斯先验与岭回归的联系"><span class="header-section-number">8.6.1</span> 高斯先验与岭回归的联系</a></li>
+  </ul></li>
+  <li><a href="#lmmse只在仿射估计量中最优" id="toc-lmmse只在仿射估计量中最优" class="nav-link" data-scroll-target="#lmmse只在仿射估计量中最优"><span class="header-section-number">8.7</span> LMMSE：只在仿射估计量中最优</a>
+  <ul class="collapse">
+  <li><a href="#定义及推导" id="toc-定义及推导" class="nav-link" data-scroll-target="#定义及推导"><span class="header-section-number">8.7.1</span> 定义及推导</a></li>
+  <li><a href="#与-bluemmse-的区别" id="toc-与-bluemmse-的区别" class="nav-link" data-scroll-target="#与-bluemmse-的区别"><span class="header-section-number">8.7.2</span> 与 BLUE、MMSE 的区别</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#sec-tools" id="toc-sec-tools" class="nav-link" data-scroll-target="#sec-tools"><span class="header-section-number">9</span> 数学工具与易错点校订</a>
+  <ul class="collapse">
+  <li><a href="#实向量求导梯度统一采用列向量" id="toc-实向量求导梯度统一采用列向量" class="nav-link" data-scroll-target="#实向量求导梯度统一采用列向量"><span class="header-section-number">9.1</span> 实向量求导：梯度统一采用列向量</a></li>
+  <li><a href="#正定半正定与-gram-矩阵" id="toc-正定半正定与-gram-矩阵" class="nav-link" data-scroll-target="#正定半正定与-gram-矩阵"><span class="header-section-number">9.2</span> 正定、半正定与 Gram 矩阵</a></li>
+  <li><a href="#常用概率恒等式" id="toc-常用概率恒等式" class="nav-link" data-scroll-target="#常用概率恒等式"><span class="header-section-number">9.3</span> 常用概率恒等式</a></li>
+  <li><a href="#原稿主要修订对照" id="toc-原稿主要修订对照" class="nav-link" data-scroll-target="#原稿主要修订对照"><span class="header-section-number">9.4</span> 原稿主要修订对照</a></li>
+  </ul></li>
+  <li><a href="#sec-review" id="toc-sec-review" class="nav-link" data-scroll-target="#sec-review"><span class="header-section-number">10</span> 考前公式速查与解题路线</a>
+  <ul class="collapse">
+  <li><a href="#常用公式速查" id="toc-常用公式速查" class="nav-link" data-scroll-target="#常用公式速查"><span class="header-section-number">10.1</span> 常用公式速查</a></li>
+  <li><a href="#按题目选择方法" id="toc-按题目选择方法" class="nav-link" data-scroll-target="#按题目选择方法"><span class="header-section-number">10.2</span> 按题目选择方法</a></li>
+  <li><a href="#自测题" id="toc-自测题" class="nav-link" data-scroll-target="#自测题"><span class="header-section-number">10.3</span> 自测题</a></li>
+  </ul></li>
+  <li><a href="#sec-references" id="toc-sec-references" class="nav-link" data-scroll-target="#sec-references">参考资料与使用边界</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">统计信号处理：随机信号与参数估计</h1>
+<p class="subtitle lead">课程笔记补充修订 · 备考版</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="阅读说明" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="阅读说明">阅读说明</h2>
+<p>本稿根据原始 <code>ssnote.qmd</code> 的知识范围整理：随机过程、功率谱、经典参数估计、充分统计量、RBLS、BLUE、MLE、最小二乘与贝叶斯估计。沿用原笔记中“数学定义—性质解释—公式推导—实例分析”的方式，补全原先的空白标题与未完成推导。</p>
+<p><strong>范围说明</strong>：新增内容是围绕原稿章节及其必要前提进行的教学性补充；未提供课程大纲、课件和往年题，因此章节顺序不代表教师的讲授顺序，也不将拓展内容断言为考试范围。标有“补充”的内容可在掌握主线后阅读。</p>
+<p><strong>建议复习方式</strong>：先读各章的模型和适用条件，再独立复现推导，最后使用文末“公式速查”和“自测题”检查掌握情况。公式前的假设也是答案的一部分。</p>
+<section id="全文符号约定" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="全文符号约定">全文符号约定</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>符号</th>
+<th>含义与约定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(X(t,\omega)\)</span></td>
+<td>随机过程；<span class="math inline">\(t\)</span> 是时间，<span class="math inline">\(\omega\in\Omega\)</span> 是样本点</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(X[n]\)</span>、<span class="math inline">\(x[n]\)</span></td>
+<td>离散随机变量及其观测值；工程公式有时用小写表示整段观测随机向量</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf x\in\mathbb R^N\)</span></td>
+<td><span class="math inline">\(N\)</span> 个观测组成的列向量；样本下标统一为 <span class="math inline">\(n=0,\ldots,N-1\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\boldsymbol\theta\in\mathbb R^p\)</span></td>
+<td>待估参数；经典估计中是未知常量，贝叶斯估计中是随机向量</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf H\in\mathbb R^{N\times p}\)</span></td>
+<td>已知观测矩阵，列对应不同待估系数</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf C\)</span>、<span class="math inline">\(\mathbf I_N\)</span></td>
+<td>协方差矩阵、<span class="math inline">\(N\)</span> 阶单位矩阵</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathcal I(\theta)\)</span>、<span class="math inline">\(\mathbf{\mathcal I}(\boldsymbol\theta)\)</span></td>
+<td>Fisher 信息量、Fisher 信息矩阵；与单位矩阵区分</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(^T\)</span>、<span class="math inline">\(^H\)</span>、<span class="math inline">\(^*\)</span></td>
+<td>转置、共轭转置、复共轭</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf A\succeq\mathbf B\)</span></td>
+<td><span class="math inline">\(\mathbf A-\mathbf B\)</span> 半正定；并非逐元素比较大小</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\delta(\tau)\)</span>、<span class="math inline">\(\delta[k]\)</span></td>
+<td>Dirac 冲激、Kronecker 序列</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\omega\)</span>、<span class="math inline">\(\Omega\)</span>、<span class="math inline">\(f\)</span></td>
+<td>连续时间角频率（rad/s）、离散角频率（rad/sample）、普通频率（Hz）；<span class="math inline">\(\omega=2\pi f\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\operatorname{sinc}(u)\)</span></td>
+<td>归一化定义 <span class="math inline">\(\sin(\pi u)/(\pi u)\)</span>，在 <span class="math inline">\(u=0\)</span> 处连续延拓为 <span class="math inline">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>除随机过程部分明确讨论复信号外，参数估计各章默认采用<strong>实值模型</strong>。复数线性最小二乘可把相关转置改为共轭转置；复参数的 Fisher 信息与概率密度不能不加说明地照搬实数公式。</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">重要</span>相关函数统一约定
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>全文采用 <span class="math display">\[
+R_{XY}(\tau)=\mathbb E[X(t+\tau)Y^*(t)],\qquad
+R_X(\tau)=\mathbb E[X(t+\tau)X^*(t)].
+\]</span> 这样与正变换核 <span class="math inline">\(e^{-j\omega\tau}\)</span> 配套。原稿使用 <span class="math inline">\(\mathbb E[X(t)Y^*(t+\tau)]\)</span>，它等于这里的 <span class="math inline">\(R_{XY}(-\tau)\)</span>；该约定也能使用，但必须同时调整谱变换的符号。对实信号的自相关，这个区别容易被偶对称性掩盖。</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-process" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> 随机过程与随机信号分析</h1>
+<section id="随机过程随机变量与波形的两种视角" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="随机过程随机变量与波形的两种视角"><span class="header-section-number">1.1</span> 随机过程：随机变量与波形的两种视角</h2>
+<p><strong>定义</strong>：随机过程是定义在同一概率空间 <span class="math inline">\((\Omega,\mathcal F,P)\)</span> 上的一族随机变量 <span class="math display">\[
+\{X(t):t\in T\},\qquad X:T\times\Omega\longrightarrow\mathbb C.
+\]</span></p>
+<ul>
+<li>固定 <span class="math inline">\(t=t_0\)</span>：<span class="math inline">\(X(t_0,\omega)\)</span> 是一个随机变量，描述同一时刻重复实验的结果。</li>
+<li>固定 <span class="math inline">\(\omega=\omega_0\)</span>：<span class="math inline">\(x(t)=X(t,\omega_0)\)</span> 是一条样本函数，描述一次实验得到的波形。</li>
+<li>同时固定两者：得到一个数值。</li>
+</ul>
+<p>在时刻 <span class="math inline">\(t_1,\ldots,t_m\)</span> 取样，得到随机向量 <span class="math inline">\([X(t_1),\ldots,X(t_m)]^T\)</span>。过程的概率规律由<strong>所有有限维联合分布</strong>刻画，而不是由几个时刻的边缘分布刻画。</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">警告</span>离散采样不自动等于完整的连续时间过程
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>即使样本数趋于无穷，一组固定网格上的采样也未必能决定任意连续时间过程。要从采样恢复连续波形，还需要带限、连续性或相应重建条件；对随机过程的完整描述则需要一致的有限维分布族。</p>
+</div>
+</div>
+</section>
+<section id="均值相关函数与协方差函数" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="均值相关函数与协方差函数"><span class="header-section-number">1.2</span> 均值、相关函数与协方差函数</h2>
+<p>当对应矩存在时，定义 <span class="math display">\[
+\begin{aligned}
+\mu_X(t)&amp;=\mathbb E[X(t)],\\
+R_X(t_1,t_2)&amp;=\mathbb E[X(t_1)X^*(t_2)],\\
+C_X(t_1,t_2)&amp;=\mathbb E[(X(t_1)-\mu_X(t_1))(X(t_2)-\mu_X(t_2))^*].
+\end{aligned}
+\]</span></p>
+<p>因此 <span class="math display">\[
+\boxed{C_X(t_1,t_2)=R_X(t_1,t_2)-\mu_X(t_1)\mu_X^*(t_2)}.
+\]</span></p>
+<p>特别地，<span class="math inline">\(R_X(t,t)\)</span> 是平均总功率，<span class="math inline">\(C_X(t,t)\)</span> 是方差。二者只有在零均值时才相等。</p>
+<p>对实随机变量且期望存在，有 <span class="math display">\[
+\mathbb E[g(X(t))]=\int_{-\infty}^{\infty}g(x)f_{X(t)}(x)\,dx.
+\]</span> <strong>注意</strong>：积分中没有额外的 <span class="math inline">\(x\)</span>；只有计算 <span class="math inline">\(\mathbb E[X(t)g(X(t))]\)</span> 时才出现 <span class="math inline">\(xg(x)\)</span>。</p>
+</section>
+<section id="宽平稳-wss" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="宽平稳-wss"><span class="header-section-number">1.3</span> 宽平稳 WSS</h2>
+<section id="数学定义" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="数学定义"><span class="header-section-number">1.3.1</span> 数学定义</h3>
+<p>过程 <span class="math inline">\(X(t)\)</span> 为宽平稳（Wide-Sense Stationary），当且仅当：</p>
+<ol type="1">
+<li>二阶矩有限：<span class="math inline">\(\mathbb E[|X(t)|^2]&lt;\infty\)</span>。</li>
+<li>均值与时间无关：<span class="math inline">\(\mu_X(t)=\mu_X\)</span>。</li>
+<li>自相关只依赖时间差： <span class="math display">\[R_X(t_1,t_2)=R_X(t_1-t_2).\]</span></li>
+</ol>
+<p>在均值恒定的前提下，第 3 条可等价地改成协方差只依赖时间差。</p>
+</section>
+<section id="重要性质及证明" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="重要性质及证明"><span class="header-section-number">1.3.2</span> 重要性质及证明</h3>
+<p><strong>共轭对称性</strong>： <span class="math display">\[R_X(-\tau)=R_X^*(\tau).\]</span> 证明：对 <span class="math inline">\(\mathbb E[X(t+\tau)X^*(t)]\)</span> 取共轭，再平移时间起点即可。实过程的自相关因此是偶函数。</p>
+<p><strong>原点的模最大</strong>：由 Cauchy–Schwarz 不等式， <span class="math display">\[
+|R_X(\tau)|^2
+\le\mathbb E|X(t+\tau)|^2\,\mathbb E|X(t)|^2
+=R_X^2(0),
+\]</span> 所以 <span class="math inline">\(|R_X(\tau)|\le R_X(0)\)</span>。</p>
+<p><strong>非负定性</strong>：任取复数 <span class="math inline">\(c_1,\ldots,c_m\)</span> 和时刻 <span class="math inline">\(t_1,\ldots,t_m\)</span>， <span class="math display">\[
+\sum_{i,k}c_i^*c_kR_X(t_i-t_k)
+=\mathbb E\left|\sum_i c_i^*X(t_i)\right|^2\ge0.
+\]</span> 因此任何有限采样的相关矩阵都是 Hermitian 半正定矩阵。不能只看一个候选函数“对称且在原点最大”便认定它是合法自相关。</p>
+</section>
+<section id="严平稳-sss-与-wss-的关系" class="level3" data-number="1.3.3">
+<h3 data-number="1.3.3" class="anchored" data-anchor-id="严平稳-sss-与-wss-的关系"><span class="header-section-number">1.3.3</span> 严平稳 SSS 与 WSS 的关系</h3>
+<p><strong>严平稳</strong>要求对任意正整数 <span class="math inline">\(m\)</span>、任意时刻及平移 <span class="math inline">\(a\)</span>， <span class="math display">\[
+(X(t_1),\ldots,X(t_m))
+\overset d=(X(t_1+a),\ldots,X(t_m+a)).
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>条件</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SSS 且二阶矩有限</td>
+<td>一定是 WSS</td>
+</tr>
+<tr class="even">
+<td>SSS 但二阶矩不存在</td>
+<td>不能推出 WSS，如 i.i.d. Cauchy 序列</td>
+</tr>
+<tr class="odd">
+<td>一般 WSS 过程</td>
+<td>不一定 SSS</td>
+</tr>
+<tr class="even">
+<td>实值联合高斯过程</td>
+<td>WSS 与 SSS 等价</td>
+</tr>
+</tbody>
+</table>
+<p><strong>反例</strong>：令离散序列的各项独立，偶数时刻取 <span class="math inline">\(\mathcal N(0,1)\)</span>，奇数时刻取等概率 <span class="math inline">\(\pm1\)</span>。它均值为零、相关为 <span class="math inline">\(\delta[k]\)</span>，所以 WSS；但单点分布随时间奇偶改变，不是 SSS。</p>
+</section>
+</section>
+<section id="联合宽平稳-jwss" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="联合宽平稳-jwss"><span class="header-section-number">1.4</span> 联合宽平稳 JWSS</h2>
+<p>两个过程分别 WSS，且 <span class="math display">\[
+R_{XY}(\tau)=\mathbb E[X(t+\tau)Y^*(t)]
+\]</span> 与 <span class="math inline">\(t\)</span> 无关，则称它们联合宽平稳。互协方差为 <span class="math display">\[
+C_{XY}(\tau)=R_{XY}(\tau)-\mu_X\mu_Y^*.
+\]</span></p>
+<p>基本性质： <span class="math display">\[
+R_{XY}(\tau)=R_{YX}^*(-\tau),\qquad
+|R_{XY}(\tau)|^2\le R_X(0)R_Y(0).
+\]</span></p>
+<p><strong>解释</strong>：<span class="math inline">\(R_{XY}\)</span> 一般既不为实数，也不是偶函数；两个过程各自 WSS 也不能自动推出 JWSS。</p>
+<p>例如 <span class="math inline">\(X[n]=U\)</span>、<span class="math inline">\(Y[n]=(-1)^nU\)</span>，其中 <span class="math inline">\(U\)</span> 零均值、方差为 <span class="math inline">\(1\)</span>。二者各自 WSS，但 <span class="math inline">\(\mathbb E[X[n]Y[n]]=(-1)^n\)</span>，故并非 JWSS。</p>
+</section>
+<section id="遍历性什么时候能用一条长记录估计统计量" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="遍历性什么时候能用一条长记录估计统计量"><span class="header-section-number">1.5</span> 遍历性：什么时候能用一条长记录估计统计量</h2>
+<section id="均值遍历与收敛方式" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="均值遍历与收敛方式"><span class="header-section-number">1.5.1</span> 均值遍历与收敛方式</h3>
+<p>对离散 WSS 过程，令 <span class="math display">\[
+\overline X_N=\frac1N\sum_{n=0}^{N-1}X[n].
+\]</span> 若 <span class="math inline">\(\mathbb E|\overline X_N-\mu_X|^2\to0\)</span>，称均值在<strong>均方意义</strong>下遍历；它蕴含依概率收敛： <span class="math display">\[
+\forall\varepsilon&gt;0,\qquad
+\lim_{N\to\infty}P(|\overline X_N-\mu_X|&gt;\varepsilon)=0.
+\]</span> 等价地，使用 <span class="math inline">\(&lt;\varepsilon\)</span> 的概率应趋于 <span class="math inline">\(1\)</span>。几乎处处收敛则是另一种更强的要求，不应把各种极限不加区分地混用。</p>
+</section>
+<section id="均方均值遍历的判据" class="level3" data-number="1.5.2">
+<h3 data-number="1.5.2" class="anchored" data-anchor-id="均方均值遍历的判据"><span class="header-section-number">1.5.2</span> 均方均值遍历的判据</h3>
+<p>由于均值恒定，<span class="math inline">\(\mathbb E\overline X_N=\mu_X\)</span>。其均方误差为 <span class="math display">\[
+\begin{aligned}
+\mathbb E|\overline X_N-\mu_X|^2
+&amp;=\frac1{N^2}\sum_{n,m=0}^{N-1}C_X[n-m]\\
+&amp;=\frac1N\sum_{k=-(N-1)}^{N-1}
+\left(1-\frac{|k|}{N}\right)C_X[k].
+\end{aligned}
+\]</span> 因此上式趋于零，正是 WSS 过程均方均值遍历的充要条件。容易检验的<strong>充分条件</strong>是 <span class="math display">\[\sum_{k=-\infty}^{\infty}|C_X[k]|&lt;\infty.\]</span></p>
+<p>连续时间对应地有 <span class="math display">\[
+\overline X_T=\frac1{2T}\int_{-T}^T X(t)\,dt,
+\qquad
+\operatorname{Var}(\overline X_T)
+=\frac1{2T}\int_{-2T}^{2T}\left(1-\frac{|\tau|}{2T}\right)C_X(\tau)\,d\tau.
+\]</span></p>
+</section>
+<section id="两个例子与常见误解" class="level3" data-number="1.5.3">
+<h3 data-number="1.5.3" class="anchored" data-anchor-id="两个例子与常见误解"><span class="header-section-number">1.5.3</span> 两个例子与常见误解</h3>
+<ul>
+<li>i.i.d.、有限方差序列满足 <span class="math inline">\(\operatorname{Var}(\overline X_N)=\sigma^2/N\)</span>，因此均方均值遍历。</li>
+<li>令 <span class="math inline">\(X[n]=U\)</span>，其中 <span class="math inline">\(U\)</span> 在每次实验随机产生，此后保持不变。它 SSS 且 WSS，但 <span class="math inline">\(\overline X_N=U\)</span>，方差不随 <span class="math inline">\(N\)</span> 减小，所以均值不遍历。</li>
+</ul>
+<p><strong>相关遍历</strong>还要求固定时延 <span class="math inline">\(k\)</span> 的时间相关估计趋于 <span class="math inline">\(R_X[k]\)</span>，例如 <span class="math display">\[
+\widehat R_N[k]=\frac1{N-k}\sum_{n=0}^{N-k-1}X[n+k]X^*[n],\quad k\ge0.
+\]</span> 它涉及乘积过程，通常需要额外条件，不能由均值遍历直接推出。</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">重要</span>应记住的区别
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>平稳性描述统计规律在时间平移下是否改变；遍历性描述单条长轨道能否代表总体。WSS 本身不保证时间平均等于统计平均，大数定律也不能无条件套用于任意相关序列。</p>
+</div>
+</div>
+</section>
+</section>
+<section id="高斯过程与退化高斯分布" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="高斯过程与退化高斯分布"><span class="header-section-number">1.6</span> 高斯过程与退化高斯分布</h2>
+<section id="定义及核心性质" class="level3" data-number="1.6.1">
+<h3 data-number="1.6.1" class="anchored" data-anchor-id="定义及核心性质"><span class="header-section-number">1.6.1</span> 定义及核心性质</h3>
+<p>实过程 <span class="math inline">\(X(t)\)</span> 是高斯过程，当任意有限维向量 <span class="math display">\[[X(t_1),\ldots,X(t_m)]^T\]</span> 都服从多元高斯分布，允许协方差矩阵奇异。记为 <span class="math display">\[X\sim\mathcal{GP}(m(t),K(t,s)).\]</span></p>
+<p>它完全由均值 <span class="math inline">\(m(t)\)</span> 和协方差核 <span class="math inline">\(K(t,s)\)</span> 决定。常用性质：</p>
+<ol type="1">
+<li>高斯向量的确定性仿射变换仍为高斯。</li>
+<li><strong>联合高斯</strong>向量中，不相关等价于独立。</li>
+<li>只有每个时刻的边缘分布为高斯，不能据此断言整个过程为高斯。</li>
+<li>实高斯过程 WSS 即 SSS，因为均值和协方差已经决定全部有限维分布。</li>
+</ol>
+<p><strong>复数情形的补充</strong>：一般复高斯向量除均值和协方差 <span class="math inline">\(\mathbb E[(\mathbf z-\boldsymbol\mu)(\mathbf z-\boldsymbol\mu)^H]\)</span> 外，还需要伪协方差 <span class="math inline">\(\mathbb E[(\mathbf z-\boldsymbol\mu)(\mathbf z-\boldsymbol\mu)^T]\)</span>。只有 proper 情形（伪协方差为零）等适当条件下，才能只保留通常的协方差描述。</p>
+</section>
+<section id="退化高斯及条件分布" class="level3" data-number="1.6.2">
+<h3 data-number="1.6.2" class="anchored" data-anchor-id="退化高斯及条件分布"><span class="header-section-number">1.6.2</span> 退化高斯及条件分布</h3>
+<p>若 <span class="math inline">\(Y=X\)</span>，向量 <span class="math inline">\((X,Y)^T\)</span> 的协方差奇异，其概率集中在直线 <span class="math inline">\(y=x\)</span> 上，<strong>不存在通常的二维 Lebesgue 密度</strong>。但条件分布仍可存在：给定 <span class="math inline">\(X=x\)</span> 后，<span class="math inline">\(Y\)</span> 以概率 <span class="math inline">\(1\)</span> 等于 <span class="math inline">\(x\)</span>，即点质量 <span class="math inline">\(\delta_x\)</span>。</p>
+<p>因此 <span class="math inline">\(P(Y\le y\mid X=x)=\mathbf1_{\{x\le y\}}\)</span> 是合法的条件分布表述。不要把 Dirac 冲激当成普通函数，相乘、相除后直接套用一般密度公式。充分性的判断可直接使用后文的因子分解定理。</p>
+</section>
+</section>
+<section id="功率谱密度-psd-与-wienerkhinchin-定理" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="功率谱密度-psd-与-wienerkhinchin-定理"><span class="header-section-number">1.7</span> 功率谱密度 PSD 与 Wiener–Khinchin 定理</h2>
+<section id="连续时间" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="连续时间"><span class="header-section-number">1.7.1</span> 连续时间</h3>
+<p>定义截断变换 <span class="math display">\[X_T(\omega)=\int_{-T}^T X(t)e^{-j\omega t}\,dt.\]</span> 对适当的 WSS 过程，功率谱密度为 <span class="math display">\[
+S_X(\omega)=\lim_{T\to\infty}\frac1{2T}\mathbb E|X_T(\omega)|^2.
+\]</span> 在通常可积条件下，Wiener–Khinchin 定理给出 <span class="math display">\[
+\boxed{S_X(\omega)=\int_{-\infty}^{\infty}R_X(\tau)e^{-j\omega\tau}\,d\tau},
+\qquad
+R_X(\tau)=\frac1{2\pi}\int_{-\infty}^{\infty}S_X(\omega)e^{j\omega\tau}\,d\omega.
+\]</span></p>
+<p><strong>推导主线</strong>：先展开平方，再令 <span class="math inline">\(\tau=t-s\)</span>，得到 <span class="math display">\[
+\frac1{2T}\mathbb E|X_T(\omega)|^2
+=\int_{-2T}^{2T}\left(1-\frac{|\tau|}{2T}\right)R_X(\tau)e^{-j\omega\tau}\,d\tau.
+\]</span> 若 <span class="math inline">\(R_X\)</span> 绝对可积，可由支配收敛取极限。对含谱线的过程，应以谱测度或广义函数理解，不能强行要求普通密度处处存在。</p>
+</section>
+<section id="离散时间" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="离散时间"><span class="header-section-number">1.7.2</span> 离散时间</h3>
+<p><span class="math display">\[
+\boxed{S_X(e^{j\Omega})=\sum_{k=-\infty}^{\infty}R_X[k]e^{-j\Omega k}},
+\qquad
+R_X[k]=\frac1{2\pi}\int_{-\pi}^{\pi}S_X(e^{j\Omega})e^{j\Omega k}\,d\Omega.
+\]</span> 离散时间谱以 <span class="math inline">\(2\pi\)</span> 为周期。两个版本都满足“总功率等于谱面积”： <span class="math display">\[
+R_X(0)=\frac1{2\pi}\int_{\mathbb R}S_X(\omega)\,d\omega,
+\qquad
+R_X[0]=\frac1{2\pi}\int_{-\pi}^{\pi}S_X(e^{j\Omega})\,d\Omega.
+\]</span></p>
+</section>
+<section id="重要性质与非零均值" class="level3" data-number="1.7.3">
+<h3 data-number="1.7.3" class="anchored" data-anchor-id="重要性质与非零均值"><span class="header-section-number">1.7.3</span> 重要性质与非零均值</h3>
+<ul>
+<li>自功率谱是非负实谱；实过程的谱还是偶函数，复过程则不必为偶函数。</li>
+<li>定义 <span class="math inline">\(\widetilde X=X-\mu_X\)</span> 后，连续时间有 <span class="math display">\[S_X(\omega)=S_{\widetilde X}(\omega)+2\pi|\mu_X|^2\delta(\omega).\]</span> 离散时间对应在 <span class="math inline">\(2\pi\)</span> 的整数倍处出现周期冲激。相关谱包含直流均值的功率，协方差谱只描述随机波动。</li>
+<li>互谱定义 <span class="math inline">\(S_{XY}=\mathcal F\{R_{XY}\}\)</span>，满足 <span class="math inline">\(S_{YX}(\omega)=S_{XY}^*(\omega)\)</span>；一般是复数。</li>
+</ul>
+<p><strong>符号自检例</strong>：令 <span class="math inline">\(X(t)=Ze^{j\omega_0t}\)</span>，其中 <span class="math inline">\(\mathbb EZ=0\)</span>、<span class="math inline">\(\mathbb E|Z|^2=P\)</span>。则 <span class="math display">\[R_X(\tau)=Pe^{j\omega_0\tau},\qquad S_X(\omega)=2\pi P\delta(\omega-\omega_0).\]</span> 正频率信号的谱线应出现在 <span class="math inline">\(+\omega_0\)</span>；这个例子能检查相关定义与变换核是否匹配。</p>
+</section>
+</section>
+<section id="白噪声带限白噪声与采样" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="白噪声带限白噪声与采样"><span class="header-section-number">1.8</span> 白噪声、带限白噪声与采样</h2>
+<section id="离散白噪声" class="level3" data-number="1.8.1">
+<h3 data-number="1.8.1" class="anchored" data-anchor-id="离散白噪声"><span class="header-section-number">1.8.1</span> 离散白噪声</h3>
+<p>本文采用零均值白噪声约定： <span class="math display">\[
+\mathbb EW[n]=0,\qquad R_W[k]=\sigma_w^2\delta[k].
+\]</span> 于是 <span class="math display">\[S_W(e^{j\Omega})=\sigma_w^2,\qquad P_W=\sigma_w^2.\]</span> “白”说明不同时间不相关；对<strong>实值联合高斯白噪声</strong>，还可进一步推出不同时间独立。proper 复高斯白噪声也有这一结论；一般复高斯情形须同时检查伪协方差。若某教材允许非零均值的白噪声，应把白性定义在中心化协方差上。</p>
+</section>
+<section id="理想连续白噪声" class="level3" data-number="1.8.2">
+<h3 data-number="1.8.2" class="anchored" data-anchor-id="理想连续白噪声"><span class="header-section-number">1.8.2</span> 理想连续白噪声</h3>
+<p>若双边角频率谱取常数 <span class="math inline">\(S_W(\omega)=N_0/2\)</span>，则在广义函数意义下 <span class="math display">\[R_W(\tau)=\frac{N_0}{2}\delta(\tau).\]</span> 全频带谱面积发散，故理想连续白噪声不能作为每个时刻都有有限方差的普通 WSS 过程理解。它是工程中非常有用的广义随机过程模型；通过有限带宽滤波后可得到有限功率输出。</p>
+</section>
+<section id="带限白噪声" class="level3" data-number="1.8.3">
+<h3 data-number="1.8.3" class="anchored" data-anchor-id="带限白噪声"><span class="header-section-number">1.8.3</span> 带限白噪声</h3>
+<p>令 <span class="math inline">\(B\)</span> 为 Hz 带宽、<span class="math inline">\(\omega_B=2\pi B\)</span>， <span class="math display">\[
+S_W(\omega)=\begin{cases}N_0/2,&amp;|\omega|\le2\pi B,\\0,&amp;\text{其他}.
+\end{cases}
+\]</span> 逆变换给出 <span class="math display">\[
+\boxed{R_W(\tau)=\frac{N_0\sin(2\pi B\tau)}{2\pi\tau}
+=N_0B\operatorname{sinc}(2B\tau)},\qquad R_W(0)=N_0B.
+\]</span></p>
+<p>按间隔 <span class="math inline">\(T_s\)</span> 采样有 <span class="math display">\[R_{W_s}[k]=N_0B\operatorname{sinc}(2BT_sk).\]</span> 当 <span class="math inline">\(T_s=1/(2B)\)</span> 时，非零整数时延落在 sinc 零点，得到离散白序列；若原过程为实高斯或 proper 复高斯过程，则样本还独立。任意均匀采样并不保证白性，例如过采样一般会保留样本间相关。</p>
+</section>
+</section>
+<section id="wss-信号通过-lti-系统补充衔接" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="wss-信号通过-lti-系统补充衔接"><span class="header-section-number">1.9</span> WSS 信号通过 LTI 系统（补充衔接）</h2>
+<p>设系统冲激响应为 <span class="math inline">\(h\)</span>，频率响应为 <span class="math inline">\(H\)</span>，且卷积与期望可交换、输出二阶矩存在。连续时间 <span class="math display">\[Y(t)=\int h(u)X(t-u)\,du.\]</span> 对于 WSS 输入， <span class="math display">\[
+\mu_Y=\mu_XH(0),\qquad
+S_Y(\omega)=|H(\omega)|^2S_X(\omega),\qquad
+S_{YX}(\omega)=H(\omega)S_X(\omega).
+\]</span> 离散时间将积分改为求和、频率响应改为 <span class="math inline">\(H(e^{j\Omega})\)</span>。输出总功率由输出谱积分求得。</p>
+<p><strong>例题</strong>：<span class="math inline">\(Y[n]=W[n]+aW[n-1]\)</span>，其中 <span class="math inline">\(a\)</span> 为实数，<span class="math inline">\(W\)</span> 为方差 <span class="math inline">\(\sigma_w^2\)</span> 的零均值白噪声。则 <span class="math display">\[
+S_Y(e^{j\Omega})=\sigma_w^2(1+a^2+2a\cos\Omega),
+\]</span> <span class="math display">\[
+R_Y[k]=\sigma_w^2\big((1+a^2)\delta[k]+a\delta[k-1]+a\delta[k+1]\big).
+\]</span> 由此看到：白噪声经过具有记忆的滤波器，输出一般成为有色噪声。</p>
+</section>
+</section>
+<section id="sec-crlb" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> 经典估计准则、Fisher 信息与 Cramér–Rao 下界</h1>
+<section id="从观测到估计量" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="从观测到估计量"><span class="header-section-number">2.1</span> 从观测到估计量</h2>
+<p>经典估计把参数 <span class="math inline">\(\theta\)</span> 看作未知常量，观测 <span class="math inline">\(\mathbf x\)</span> 的分布由 <span class="math inline">\(p(\mathbf x;\theta)\)</span> 给出。估计量 <span class="math inline">\(\widehat\theta=g(\mathbf x)\)</span> 是数据的函数，不能含有仍未知的参数。</p>
+<p>定义 <span class="math display">\[
+b(\theta)=\mathbb E_\theta\widehat\theta-\theta,
+\qquad
+\operatorname{MSE}_\theta(\widehat\theta)
+=\mathbb E_\theta(\widehat\theta-\theta)^2
+=\operatorname{Var}_\theta(\widehat\theta)+b^2(\theta).
+\]</span></p>
+<ul>
+<li><strong>无偏</strong>：对所有允许的 <span class="math inline">\(\theta\)</span> 有 <span class="math inline">\(b(\theta)=0\)</span>。</li>
+<li><strong>一致</strong>：样本数增大时 <span class="math inline">\(\widehat\theta_N\overset P\to\theta\)</span>。</li>
+<li><strong>MVUE / UMVU</strong>：在所有无偏估计量中，对每个参数值都达到最小方差；“UMVU”强调这种一致最优性。</li>
+<li><strong>有效估计量</strong>：这里指有限样本下达到相应 CRLB 的无偏估计量。</li>
+</ul>
+<p>达到 CRLB 的无偏估计量一定是 UMVU；UMVU 不一定达到 CRLB。无偏也不意味着 MSE 一定小于有偏估计量。</p>
+</section>
+<section id="得分函数与-fisher-信息" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="得分函数与-fisher-信息"><span class="header-section-number">2.2</span> 得分函数与 Fisher 信息</h2>
+<section id="正则条件" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="正则条件"><span class="header-section-number">2.2.1</span> 正则条件</h3>
+<p>常用的充分条件包括：参数在开集内；支撑集不依赖参数；对参数可微；允许对归一化积分和所需期望进行积分求导交换；Fisher 信息有限且为正。支撑集不依赖参数本身不足以保证所有交换操作合法。</p>
+<p>定义对数似然与得分 <span class="math display">\[\ell(\theta)=\log p(\mathbf x;\theta),\qquad U(\mathbf x;\theta)=\frac{\partial\ell}{\partial\theta}.\]</span> 正则条件下， <span class="math display">\[
+\mathbb E_\theta U
+=\int\frac{\partial p(\mathbf x;\theta)}{\partial\theta}\,d\mathbf x
+=\frac\partial{\partial\theta}1=0.
+\]</span></p>
+<p>Fisher 信息量为 <span class="math display">\[
+\boxed{\mathcal I(\theta)=\mathbb E_\theta[U^2]
+=-\mathbb E_\theta\left[\frac{\partial^2\ell}{\partial\theta^2}\right]}.
+\]</span> 右侧 Hessian 形式需要相应的二阶正则条件。对独立观测，信息相加；i.i.d. 时 <span class="math inline">\(\mathcal I_N=N\mathcal I_1\)</span>。相关观测不能直接乘以 <span class="math inline">\(N\)</span>。</p>
+</section>
+<section id="crlb-的推导与取等条件" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="crlb-的推导与取等条件"><span class="header-section-number">2.2.2</span> CRLB 的推导与取等条件</h3>
+<p>设 <span class="math inline">\(\widehat\theta\)</span> 无偏，且方差有限。对无偏等式求导，得到 <span class="math display">\[
+1=\frac\partial{\partial\theta}\mathbb E_\theta\widehat\theta
+=\mathbb E_\theta[\widehat\theta U]
+=\mathbb E_\theta[(\widehat\theta-\theta)U].
+\]</span> 由 Cauchy–Schwarz， <span class="math display">\[
+1\le\operatorname{Var}(\widehat\theta)\mathcal I(\theta),
+\qquad
+\boxed{\operatorname{Var}(\widehat\theta)\ge\frac1{\mathcal I(\theta)}}.
+\]</span></p>
+<p>取等要求两随机变量成线性关系。结合上面的协方差等式，系数必须满足 <span class="math display">\[
+\boxed{U(\mathbf x;\theta)=\mathcal I(\theta)(\widehat\theta(\mathbf x)-\theta)}
+\]</span> 几乎处处成立。若要得到对整个参数空间有效的估计量，必须能找出一个<strong>不含未知参数</strong>的 <span class="math inline">\(\widehat\theta(\mathbf x)\)</span> 满足该式。</p>
+</section>
+<section id="参数函数有偏估计与向量推广" class="level3" data-number="2.2.3">
+<h3 data-number="2.2.3" class="anchored" data-anchor-id="参数函数有偏估计与向量推广"><span class="header-section-number">2.2.3</span> 参数函数、有偏估计与向量推广</h3>
+<p>若估计 <span class="math inline">\(g(\theta)\)</span>，且 <span class="math inline">\(\mathbb E_\theta\widehat g=g(\theta)\)</span>，则 <span class="math display">\[
+\boxed{\operatorname{Var}(\widehat g)\ge\frac{[g'(\theta)]^2}{\mathcal I(\theta)}}.
+\]</span> 若 <span class="math inline">\(g'(\theta)\ne0\)</span>，取等条件可写成 <span class="math inline">\(U=\mathcal I(\theta)(\widehat g-g(\theta))/g'(\theta)\)</span>。当 <span class="math inline">\(g'(\theta)=0\)</span> 时，这个除法表达无意义，CRLB 也可能退化为零而不提供紧的下界。</p>
+<p>若 <span class="math inline">\(\widehat\theta\)</span> 的偏差为 <span class="math inline">\(b(\theta)\)</span>，则 <span class="math display">\[
+\operatorname{Var}(\widehat\theta)\ge\frac{[1+b'(\theta)]^2}{\mathcal I(\theta)},
+\qquad
+\operatorname{MSE}(\widehat\theta)\ge b^2(\theta)+\frac{[1+b'(\theta)]^2}{\mathcal I(\theta)}.
+\]</span></p>
+<p>对实参数向量，定义 <span class="math display">\[
+\mathbf U=\nabla_{\boldsymbol\theta}\ell,\qquad
+\mathbf{\mathcal I}=\mathbb E[\mathbf U\mathbf U^T]
+=-\mathbb E[\nabla_{\boldsymbol\theta}^2\ell].
+\]</span> 若 <span class="math inline">\(\mathbf{\mathcal I}\succ0\)</span> 且估计无偏， <span class="math display">\[
+\boxed{\operatorname{Cov}(\widehat{\boldsymbol\theta})\succeq\mathbf{\mathcal I}^{-1}},
+\qquad
+\operatorname{Var}(\widehat\theta_i)\ge[\mathbf{\mathcal I}^{-1}]_{ii}.
+\]</span> 信息矩阵是半正定的，但<strong>非对角元素可以为负</strong>。应先对整个矩阵求逆，再取对角项；<span class="math inline">\(1/\mathcal I_{ii}\)</span> 一般不是存在其他未知参数时的正确下界。</p>
+</section>
+</section>
+<section id="例题高斯白噪声中估计直流幅度" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="例题高斯白噪声中估计直流幅度"><span class="header-section-number">2.3</span> 例题：高斯白噪声中估计直流幅度</h2>
+<p>设 <span class="math display">\[x[n]=A+w[n],\qquad w[n]\overset{\mathrm{i.i.d.}}\sim\mathcal N(0,\sigma^2),\]</span> 其中 <span class="math inline">\(\sigma^2\)</span> 已知。对数似然为 <span class="math display">\[
+\ell(A)=-\frac N2\log(2\pi\sigma^2)-\frac1{2\sigma^2}\sum_n(x[n]-A)^2.
+\]</span> 于是 <span class="math display">\[
+U(A)=\frac1{\sigma^2}\sum_n(x[n]-A)
+=\frac N{\sigma^2}(\overline x-A),\qquad \mathcal I(A)=\frac N{\sigma^2}.
+\]</span> 取等条件直接给出 <span class="math display">\[
+\widehat A=\overline x,\qquad
+\widehat A\sim\mathcal N(A,\sigma^2/N),\qquad
+\operatorname{Var}(\widehat A)=\sigma^2/N.
+\]</span> 因此样本均值既是有效估计量，也是 UMVU；后文还会说明它是 BLUE、MLE 和 LS 解。</p>
+</section>
+<section id="例题估计幅度的平方精确结果与-delta-方法" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="例题估计幅度的平方精确结果与-delta-方法"><span class="header-section-number">2.4</span> 例题：估计幅度的平方——精确结果与 Delta 方法</h2>
+<p>仍设 <span class="math inline">\(v=\sigma^2/N\)</span>，<span class="math inline">\(\widehat A\sim\mathcal N(A,v)\)</span>。直接平方会引入偏差： <span class="math display">\[
+\mathbb E[\widehat A^2]=A^2+v,\qquad
+\operatorname{Var}(\widehat A^2)=4A^2v+2v^2.
+\]</span> 利用高斯二阶、四阶矩可直接证明。已知 <span class="math inline">\(v\)</span> 时，无偏修正为 <span class="math display">\[
+\boxed{\widehat{A^2}_{\mathrm{u}}=\widehat A^2-v},\qquad
+\operatorname{Var}(\widehat{A^2}_{\mathrm{u}})=4A^2v+2v^2.
+\]</span> 这个估计量可能为负；截断为零会改变无偏性。</p>
+<p>对 <span class="math inline">\(g(A)=A^2\)</span>，函数参数的 CRLB 为 <span class="math inline">\(4A^2v\)</span>，比精确方差少 <span class="math inline">\(2v^2\)</span>。后文由完全充分统计量可证明上述无偏修正是 UMVU，因而这是“<strong>UMVU 存在，但不达到 CRLB</strong>”的具体例子。</p>
+<p>Delta 方法在 <span class="math inline">\(A\)</span> 附近作一阶展开： <span class="math display">\[
+\widehat A^2\approx A^2+2A(\widehat A-A),\qquad
+\operatorname{Var}(\widehat A^2)\approx4A^2v.
+\]</span> 它忽略了 <span class="math inline">\(2v^2\)</span>；当 <span class="math inline">\(A=0\)</span> 或很接近零时，一阶导数为零或很小，这项不能忽略。Delta 近似不是精确方差，也不能把有偏的 <span class="math inline">\(\widehat A^2\)</span> 直接称为达到无偏 CRLB 的估计量。</p>
+</section>
+<section id="例题同时估计截距和斜率" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="例题同时估计截距和斜率"><span class="header-section-number">2.5</span> 例题：同时估计截距和斜率</h2>
+<p>设 <span class="math display">\[x[n]=A+Bn+w[n],\quad n=0,\ldots,N-1,\quad N\ge2,\]</span> 噪声为已知方差 <span class="math inline">\(\sigma^2\)</span> 的独立零均值高斯噪声。令 <span class="math inline">\(\boldsymbol\theta=(A,B)^T\)</span>。</p>
+<section id="得分hessian-与信息矩阵" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="得分hessian-与信息矩阵"><span class="header-section-number">2.5.1</span> 得分、Hessian 与信息矩阵</h3>
+<p><span class="math display">\[
+\ell(A,B)=-\frac N2\log(2\pi\sigma^2)-\frac1{2\sigma^2}\sum_n(x[n]-A-Bn)^2.
+\]</span> <span class="math display">\[
+\frac{\partial\ell}{\partial A}=\frac1{\sigma^2}\sum_n(x[n]-A-Bn),\qquad
+\frac{\partial\ell}{\partial B}=\frac1{\sigma^2}\sum_n n(x[n]-A-Bn).
+\]</span> 记 <span class="math display">\[s_1=\sum_n n=\frac{N(N-1)}2,\qquad s_2=\sum_n n^2=\frac{N(N-1)(2N-1)}6.\]</span> 则 <span class="math display">\[
+\nabla^2\ell=-\frac1{\sigma^2}\begin{bmatrix}N&amp;s_1\\s_1&amp;s_2\end{bmatrix},\qquad
+\mathbf{\mathcal I}=\frac1{\sigma^2}\begin{bmatrix}N&amp;s_1\\s_1&amp;s_2\end{bmatrix}.
+\]</span> 行列式为 <span class="math display">\[\det\mathbf{\mathcal I}=\frac{N^2(N^2-1)}{12\sigma^4}.\]</span> 正确逆矩阵为 <span class="math display">\[
+\boxed{
+\mathbf{\mathcal I}^{-1}=
+\begin{bmatrix}
+\dfrac{2(2N-1)\sigma^2}{N(N+1)}&amp;-\dfrac{6\sigma^2}{N(N+1)}\\[4pt]
+-\dfrac{6\sigma^2}{N(N+1)}&amp;\dfrac{12\sigma^2}{N(N^2-1)}
+\end{bmatrix}}.
+\]</span> 因此两个对角元分别给出 <span class="math inline">\(A\)</span>、<span class="math inline">\(B\)</span> 的无偏估计方差下界。</p>
+</section>
+<section id="估计量及其解释" class="level3" data-number="2.5.2">
+<h3 data-number="2.5.2" class="anchored" data-anchor-id="估计量及其解释"><span class="header-section-number">2.5.2</span> 估计量及其解释</h3>
+<p>令 <span class="math inline">\(\overline n=(N-1)/2\)</span>、<span class="math inline">\(\overline x=N^{-1}\sum_nx[n]\)</span>，则 <span class="math display">\[
+\widehat B=\frac{\sum_n(n-\overline n)(x[n]-\overline x)}{\sum_n(n-\overline n)^2},
+\qquad
+\widehat A=\overline x-\widehat B\,\overline n.
+\]</span> 它们无偏，协方差恰为上述逆信息矩阵。</p>
+<p>在<strong>采样间隔固定、观测时长随 <span class="math inline">\(N\)</span> 增加</strong>的模型中，截距下界为 <span class="math inline">\(O(N^{-1})\)</span>，斜率下界为 <span class="math inline">\(O(N^{-3})\)</span>。若保持总观测时长不变而加密采样，时间变量的尺度也会改变，不能直接宣称物理斜率的下界一定按 <span class="math inline">\(N^{-3}\)</span> 衰减。</p>
+<p>令 <span class="math inline">\(\rho\)</span> 为两个估计误差的相关系数，则 <span class="math display">\[
+\rho=\frac{[\mathbf{\mathcal I}^{-1}]_{12}}
+{\sqrt{[\mathbf{\mathcal I}^{-1}]_{11}[\mathbf{\mathcal I}^{-1}]_{22}}}
+=-\sqrt{\frac{3(N-1)}{2(2N-1)}}\longrightarrow-\frac{\sqrt3}{2}.
+\]</span> 所以不能说“<span class="math inline">\(N\)</span> 越大，原截距与斜率的相关耦合就趋于消失”。若改用中心化时间 <span class="math inline">\(u_n=n-\overline n\)</span>，估计 <span class="math inline">\(A_c=A+B\overline n\)</span> 与 <span class="math inline">\(B\)</span>，信息矩阵变为对角阵，两者在此高斯模型下独立。这是参数化改变带来的解耦。</p>
+</section>
+<section id="未知干扰参数与-schur-补补充" class="level3" data-number="2.5.3">
+<h3 data-number="2.5.3" class="anchored" data-anchor-id="未知干扰参数与-schur-补补充"><span class="header-section-number">2.5.3</span> 未知干扰参数与 Schur 补（补充）</h3>
+<p>若信息矩阵分块为 <span class="math display">\[
+\mathbf{\mathcal I}=\begin{bmatrix}\mathcal I_{AA}&amp;\mathcal I_{A\eta}\\\mathcal I_{\eta A}&amp;\mathcal I_{\eta\eta}\end{bmatrix},
+\]</span> 则 <span class="math inline">\(A\)</span> 在未知干扰参数 <span class="math inline">\(\eta\)</span> 存在时的有效信息为 <span class="math display">\[
+\mathcal I_{A\mid\eta}=\mathcal I_{AA}-\mathcal I_{A\eta}\mathcal I_{\eta\eta}^{-1}\mathcal I_{\eta A}.
+\]</span> 因此 <span class="math inline">\(\operatorname{Var}(\widehat A)\ge\mathcal I_{A\mid\eta}^{-1}\)</span>。不知道其他参数通常会损失信息；当交叉信息为零时，该项损失才消失。</p>
+</section>
+</section>
+<section id="何时不能直接使用普通-crlb" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="何时不能直接使用普通-crlb"><span class="header-section-number">2.6</span> 何时不能直接使用普通 CRLB</h2>
+<p>以 <span class="math inline">\(X_1,\ldots,X_N\overset{\mathrm{i.i.d.}}\sim U(0,\theta)\)</span> 为例，支撑集随 <span class="math inline">\(\theta\)</span> 改变。若忽略边界对 <span class="math inline">\(\theta^{-N}\)</span> 求导，会得到得分均值 <span class="math inline">\(-N/\theta\ne0\)</span>，已经违反所用正则恒等式。</p>
+<p>这时不能继续使用普通 CRLB 公式。可以转向充分统计量和无偏估计方法，例如 <span class="math inline">\(\frac{N+1}{N}\max_iX_i\)</span> 是无偏估计；本例仅用于说明普通正则 CRLB 的适用边界。</p>
+</section>
+</section>
+<section id="sec-linear" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> 线性观测模型与高斯模型的最优无偏估计</h1>
+<section id="模型与可辨识性" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="模型与可辨识性"><span class="header-section-number">3.1</span> 模型与可辨识性</h2>
+<p>设 <span class="math display">\[
+\boxed{\mathbf x=\mathbf H\boldsymbol\theta+\mathbf s+\mathbf w},
+\qquad \mathbf w\sim\mathcal N(\mathbf0,\mathbf C).
+\]</span></p>
+<p>其中 <span class="math inline">\(\mathbf s\)</span> 是<strong>已知确定性偏置</strong>，<span class="math inline">\(\mathbf C\succ0\)</span> 是已知且不依赖 <span class="math inline">\(\boldsymbol\theta\)</span> 的噪声协方差。令 <span class="math inline">\(\mathbf y=\mathbf x-\mathbf s\)</span>，便得到标准模型 <span class="math inline">\(\mathbf y=\mathbf H\boldsymbol\theta+\mathbf w\)</span>。</p>
+<p>要唯一估计整个 <span class="math inline">\(p\)</span> 维参数，需要 <span class="math inline">\(\operatorname{rank}\mathbf H=p\)</span>，从而 <span class="math inline">\(N\ge p\)</span>。否则存在非零 <span class="math inline">\(\mathbf v\)</span> 满足 <span class="math inline">\(\mathbf H\mathbf v=0\)</span>，参数 <span class="math inline">\(\boldsymbol\theta\)</span> 与 <span class="math inline">\(\boldsymbol\theta+\mathbf v\)</span> 给出同一分布，整个参数不能辨识。</p>
+<p><strong>线性模型中的“线性”是指对未知参数线性</strong>。例如 <span class="math inline">\(a+bn+cn^2\)</span> 对 <span class="math inline">\((a,b,c)\)</span> 是线性的；<span class="math inline">\(A\cos(2\pi fn+\phi)\)</span> 对未知频率 <span class="math inline">\(f\)</span> 不是线性的。</p>
+</section>
+<section id="一般有色高斯噪声推导-gls-mvue" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="一般有色高斯噪声推导-gls-mvue"><span class="header-section-number">3.2</span> 一般有色高斯噪声：推导 GLS / MVUE</h2>
+<p>对数似然为 <span class="math display">\[
+\ell(\boldsymbol\theta)=-\frac N2\log(2\pi)-\frac12\log\det\mathbf C
+-\frac12(\mathbf y-\mathbf H\boldsymbol\theta)^T\mathbf C^{-1}(\mathbf y-\mathbf H\boldsymbol\theta).
+\]</span> 求梯度与负 Hessian： <span class="math display">\[
+\nabla_{\boldsymbol\theta}\ell
+=\mathbf H^T\mathbf C^{-1}(\mathbf y-\mathbf H\boldsymbol\theta),\qquad
+\mathbf{\mathcal I}=\mathbf H^T\mathbf C^{-1}\mathbf H.
+\]</span> 满列秩条件下 <span class="math inline">\(\mathbf{\mathcal I}\succ0\)</span>，整理得 <span class="math display">\[
+\nabla_{\boldsymbol\theta}\ell
+=\mathbf{\mathcal I}\left[(\mathbf H^T\mathbf C^{-1}\mathbf H)^{-1}\mathbf H^T\mathbf C^{-1}\mathbf y-\boldsymbol\theta\right].
+\]</span> 因此 <span class="math display">\[
+\boxed{\widehat{\boldsymbol\theta}
+=(\mathbf H^T\mathbf C^{-1}\mathbf H)^{-1}\mathbf H^T\mathbf C^{-1}(\mathbf x-\mathbf s)},
+\]</span> <span class="math display">\[
+\boxed{\operatorname{Cov}(\widehat{\boldsymbol\theta})=(\mathbf H^T\mathbf C^{-1}\mathbf H)^{-1}}.
+\]</span> 直接代入模型也能验证其无偏及协方差： <span class="math display">\[
+\widehat{\boldsymbol\theta}-\boldsymbol\theta
+=(\mathbf H^T\mathbf C^{-1}\mathbf H)^{-1}\mathbf H^T\mathbf C^{-1}\mathbf w.
+\]</span> 于是 <span class="math display">\[
+\widehat{\boldsymbol\theta}\sim\mathcal N\left(\boldsymbol\theta,(\mathbf H^T\mathbf C^{-1}\mathbf H)^{-1}\right).
+\]</span> 它达到矩阵 CRLB，是有效无偏估计、MLE，也是广义最小二乘 GLS 解。每个分量以及每个确定的线性组合 <span class="math inline">\(\mathbf a^T\boldsymbol\theta\)</span> 都达到相应无偏方差下界。</p>
+<section id="白噪声特例" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="白噪声特例"><span class="header-section-number">3.2.1</span> 白噪声特例</h3>
+<p>当 <span class="math inline">\(\mathbf C=\sigma^2\mathbf I_N\)</span>、<span class="math inline">\(\mathbf s=0\)</span> 时， <span class="math display">\[
+\boxed{\widehat{\boldsymbol\theta}=(\mathbf H^T\mathbf H)^{-1}\mathbf H^T\mathbf x},\qquad
+\operatorname{Cov}(\widehat{\boldsymbol\theta})=\sigma^2(\mathbf H^T\mathbf H)^{-1}.
+\]</span> 这适用于直线、多项式、已知频率的正弦余弦展开等模型，前提仍是设计矩阵满列秩。</p>
+</section>
+<section id="白化解释" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="白化解释"><span class="header-section-number">3.2.2</span> 白化解释</h3>
+<p>若 <span class="math inline">\(\mathbf C=\mathbf L\mathbf L^T\)</span> 是 Cholesky 分解，令 <span class="math display">\[
+\widetilde{\mathbf y}=\mathbf L^{-1}\mathbf y,\qquad
+\widetilde{\mathbf H}=\mathbf L^{-1}\mathbf H,\qquad
+\widetilde{\mathbf w}=\mathbf L^{-1}\mathbf w.
+\]</span> 则 <span class="math inline">\(\operatorname{Cov}(\widetilde{\mathbf w})=\mathbf I_N\)</span>。对变换后的数据做普通最小二乘，就得到 GLS。白化的作用是按噪声不确定性重新衡量残差；强噪声方向的残差权重较低。</p>
+</section>
+</section>
+<section id="例题有色噪声中的常数与已知确定性偏置" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="例题有色噪声中的常数与已知确定性偏置"><span class="header-section-number">3.3</span> 例题：有色噪声中的常数与已知确定性偏置</h2>
+<p>设 <span class="math inline">\(\mathbf1=(1,\ldots,1)^T\)</span>，模型为 <span class="math display">\[\mathbf x=A\mathbf1+\mathbf s+\mathbf w.\]</span> 则 <span class="math display">\[
+\boxed{\widehat A=\frac{\mathbf1^T\mathbf C^{-1}(\mathbf x-\mathbf s)}{\mathbf1^T\mathbf C^{-1}\mathbf1}},
+\qquad
+\operatorname{Var}(\widehat A)=\frac1{\mathbf1^T\mathbf C^{-1}\mathbf1}.
+\]</span></p>
+<p>若 <span class="math inline">\(\mathbf C=\operatorname{diag}(\sigma_0^2,\ldots,\sigma_{N-1}^2)\)</span>，则 <span class="math display">\[
+\widehat A=\frac{\sum_n(x[n]-s[n])/\sigma_n^2}{\sum_n1/\sigma_n^2}.
+\]</span> 这就是逆方差加权平均。只有等方差且互不相关等相应条件下，才化为普通平均。</p>
+<p><strong>原稿中 <span class="math inline">\(r^n\)</span> 的完整解释</strong>：若已知偏置 <span class="math inline">\(s[n]=r^n\)</span>，<span class="math inline">\(r\)</span> 已知且噪声为白噪声，则 <span class="math display">\[\widehat A=\frac1N\sum_{n=0}^{N-1}(x[n]-r^n).\]</span> 如果 <span class="math inline">\(r\)</span> 本身未知，它就不是可直接减去的已知偏置，必须另设待估参数并重新建模。</p>
+</section>
+<section id="fourier-系数估计与-dft-的关系" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="fourier-系数估计与-dft-的关系"><span class="header-section-number">3.4</span> Fourier 系数估计与 DFT 的关系</h2>
+<section id="模型与正交条件" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="模型与正交条件"><span class="header-section-number">3.4.1</span> 模型与正交条件</h3>
+<p>设完整记录包含 <span class="math inline">\(N\)</span> 个样本： <span class="math display">\[
+x[n]=\sum_{k=1}^{M}\left(a_k\cos\frac{2\pi kn}{N}+b_k\sin\frac{2\pi kn}{N}\right)+w[n],
+\qquad n=0,\ldots,N-1.
+\]</span> 其中 <span class="math inline">\(M\le\lfloor(N-1)/2\rfloor\)</span>，避免直流、Nyquist 点和正负频率重复。令 <span class="math display">\[
+\mathbf c_k[n]=\cos(2\pi kn/N),\qquad
+\mathbf s_k[n]=\sin(2\pi kn/N),
+\]</span> 并将这些列组成 <span class="math inline">\(\mathbf H=[\mathbf c_1,\ldots,\mathbf c_M,\mathbf s_1,\ldots,\mathbf s_M]\)</span>。</p>
+<p>用单位根求和恒等式 <span class="math display">\[
+\sum_{n=0}^{N-1}e^{j2\pi qn/N}
+=\begin{cases}N,&amp;q\equiv0\pmod N,\\0,&amp;q\not\equiv0\pmod N,
+\end{cases}
+\]</span> 以及积化和差 <span class="math display">\[
+\cos\alpha\cos\beta=\tfrac12[\cos(\alpha-\beta)+\cos(\alpha+\beta)],
+\]</span> 得到 <span class="math display">\[
+\mathbf c_i^T\mathbf c_k=\frac N2\delta_{ik},\qquad
+\mathbf s_i^T\mathbf s_k=\frac N2\delta_{ik},\qquad
+\mathbf c_i^T\mathbf s_k=0.
+\]</span> 所以 <span class="math inline">\(\mathbf H^T\mathbf H=(N/2)\mathbf I_{2M}\)</span>。</p>
+</section>
+<section id="估计量与误差方差" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="估计量与误差方差"><span class="header-section-number">3.4.2</span> 估计量与误差方差</h3>
+<p>在独立高斯白噪声下， <span class="math display">\[
+\boxed{\widehat a_k=\frac2N\sum_nx[n]\cos\frac{2\pi kn}{N}},\qquad
+\boxed{\widehat b_k=\frac2N\sum_nx[n]\sin\frac{2\pi kn}{N}},
+\]</span> <span class="math display">\[
+\operatorname{Var}(\widehat a_k)=\operatorname{Var}(\widehat b_k)=\frac{2\sigma^2}{N}.
+\]</span> 系数估计联合高斯、互不相关，所以独立。若只知道噪声白而非高斯，仍可得到这些二阶结论，但不保证独立或全部无偏估计中的最优性。</p>
+<p>若 DFT 约定为 <span class="math display">\[X[k]=\sum_{n=0}^{N-1}x[n]e^{-j2\pi kn/N},\]</span> 则 <span class="math inline">\(\widehat a_k=(2/N)\operatorname{Re}X[k]\)</span>，<span class="math inline">\(\widehat b_k=-(2/N)\operatorname{Im}X[k]\)</span>。</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">警告</span>正交性有条件
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>直流列的平方范数是 <span class="math inline">\(N\)</span>；<span class="math inline">\(N\)</span> 为偶数时，Nyquist 余弦列的平方范数也是 <span class="math inline">\(N\)</span>，其正弦列恒为零。这些点不能套用 <span class="math inline">\(N/2\)</span>。非整数频率、未观测完整 DFT 网格或加窗后，也不能直接假设列正交，应计算实际 <span class="math inline">\(\mathbf H^T\mathbf H\)</span>。</p>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="sec-rbls" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> 充分统计量、Rao–Blackwell 与 Lehmann–Scheffé</h1>
+<section id="充分统计量压缩数据而不丢失参数信息" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="充分统计量压缩数据而不丢失参数信息"><span class="header-section-number">4.1</span> 充分统计量：压缩数据而不丢失参数信息</h2>
+<p><strong>定义</strong>：统计量 <span class="math inline">\(T(\mathbf x)\)</span> 对 <span class="math inline">\(\theta\)</span> 充分，如果给定 <span class="math inline">\(T\)</span> 后，原始数据的条件分布不再依赖 <span class="math inline">\(\theta\)</span>。</p>
+<p>直观上，<span class="math inline">\(T\)</span> 保留了观测中与目标参数有关的全部信息，余下随机性不能进一步区分参数。</p>
+<section id="neymanfisher-因子分解定理" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="neymanfisher-因子分解定理"><span class="header-section-number">4.1.1</span> Neyman–Fisher 因子分解定理</h3>
+<p>对具有共同支配测度的分布族，<span class="math inline">\(T\)</span> 充分当且仅当密度或概率质量函数可分解为 <span class="math display">\[
+\boxed{p(\mathbf x;\theta)=g(T(\mathbf x),\theta)h(\mathbf x)},
+\]</span> 其中 <span class="math inline">\(h\)</span> 不含 <span class="math inline">\(\theta\)</span>，<span class="math inline">\(g\)</span> 对数据的依赖只能通过 <span class="math inline">\(T\)</span>。若支撑随参数变化，相关指示函数也必须放进分解，不能遗漏。</p>
+</section>
+<section id="例题已知方差的高斯均值" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="例题已知方差的高斯均值"><span class="header-section-number">4.1.2</span> 例题：已知方差的高斯均值</h3>
+<p>对 <span class="math inline">\(x[n]\overset{\mathrm{i.i.d.}}\sim\mathcal N(A,\sigma^2)\)</span>，展开得 <span class="math display">\[
+p(\mathbf x;A)
+=(2\pi\sigma^2)^{-N/2}
+\exp\left(-\frac{\sum_nx[n]^2}{2\sigma^2}\right)
+\exp\left(\frac{A\sum_nx[n]}{\sigma^2}-\frac{NA^2}{2\sigma^2}\right).
+\]</span> 因此 <span class="math inline">\(T=\sum_nx[n]\)</span> 对 <span class="math inline">\(A\)</span> 充分；<span class="math inline">\(\overline x=T/N\)</span> 与之等价。若均值和方差都未知，则通常需要二维统计量 <span class="math inline">\((\sum_nx[n],\sum_nx[n]^2)\)</span>。</p>
+</section>
+</section>
+<section id="原稿中三组数据的比较" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="原稿中三组数据的比较"><span class="header-section-number">4.2</span> 原稿中三组数据的比较</h2>
+<p>在上述<strong>已知方差、未知均值</strong>的模型下，比较 <span class="math display">\[
+S_1=\mathbf x,\qquad
+S_2=(x[0]+x[1],\ldots,x[N-2]+x[N-1])^T,\qquad
+S_3=\sum_nx[n].
+\]</span></p>
+<ul>
+<li><span class="math inline">\(S_1\)</span> 是全部数据，当然充分，但没有压缩。</li>
+<li><span class="math inline">\(S_3\)</span> 是一维充分统计量。</li>
+<li><span class="math inline">\(S_2\)</span> 是否充分要分情况，不能仅凭“含有很多相邻和”判断。</li>
+</ul>
+<p>将 <span class="math inline">\(S_2=\mathbf B\mathbf x\)</span>，其零空间由交替向量 <span class="math display">\[\mathbf v=(1,-1,1,-1,\ldots)^T\]</span> 张成。若 <span class="math inline">\(N\)</span> 为偶数，<span class="math inline">\(\mathbf1^T\mathbf v=0\)</span>，总和可由 <span class="math inline">\(S_2\)</span> 恢复，具体为 <span class="math display">\[S_3=(x[0]+x[1])+(x[2]+x[3])+\cdots+(x[N-2]+x[N-1]).\]</span> 所以 <span class="math inline">\(S_2\)</span> 充分。</p>
+<p>若 <span class="math inline">\(N\)</span> 为奇数，<span class="math inline">\(\mathbf1^T\mathbf v=1\)</span>。沿 <span class="math inline">\(\mathbf x\mapsto\mathbf x+c\mathbf v\)</span> 改变数据，<span class="math inline">\(S_2\)</span> 不变但 <span class="math inline">\(S_3\)</span> 改变；两点的似然比含有 <span class="math inline">\(A\)</span>，因此 <span class="math inline">\(S_2\)</span> 不充分。例如 <span class="math inline">\(N=3\)</span> 时，<span class="math inline">\((0,0,0)\)</span> 与 <span class="math inline">\((c,-c,c)\)</span> 的两个相邻和都为零，但对均值的证据不同。</p>
+<p>这里的结论专属于这一高斯均值模型；改变待估参数或噪声模型后，应重新判断充分性。</p>
+</section>
+<section id="raoblackwell-定理用条件期望改善估计" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="raoblackwell-定理用条件期望改善估计"><span class="header-section-number">4.3</span> Rao–Blackwell 定理：用条件期望改善估计</h2>
+<p>设 <span class="math inline">\(U(\mathbf x)\)</span> 是 <span class="math inline">\(g(\theta)\)</span> 的有限方差无偏估计量，<span class="math inline">\(T\)</span> 对 <span class="math inline">\(\theta\)</span> 充分。定义 <span class="math display">\[\widetilde U(T)=\mathbb E[U\mid T].\]</span> 充分性保证可以选取不依赖未知参数的条件期望表达式。由全期望， <span class="math display">\[\mathbb E\widetilde U=\mathbb EU=g(\theta),\]</span> 故它仍无偏。再由全方差公式， <span class="math display">\[
+\operatorname{Var}(U)
+=\operatorname{Var}(\mathbb E[U\mid T])+\mathbb E[\operatorname{Var}(U\mid T)],
+\]</span> 得到 <span class="math display">\[\boxed{\operatorname{Var}(\widetilde U)\le\operatorname{Var}(U)}.\]</span></p>
+<p><strong>解释</strong>：把“在充分统计量确定之后仍剩下的随机摆动”平均掉，就能降低方差。若 <span class="math inline">\(U\)</span> 已经是 <span class="math inline">\(T\)</span> 的函数，则不再改进。</p>
+<p><strong>例题</strong>：取 <span class="math inline">\(U=x[0]\)</span> 估计高斯均值 <span class="math inline">\(A\)</span>。条件于 <span class="math inline">\(T=\sum_nx[n]\)</span>，利用样本的交换对称性，有 <span class="math display">\[
+\mathbb E[x[0]\mid T]=\cdots=\mathbb E[x[N-1]\mid T],\qquad
+\sum_n\mathbb E[x[n]\mid T]=T.
+\]</span> 所以 <span class="math inline">\(\widetilde U=T/N=\overline x\)</span>。方差从 <span class="math inline">\(\sigma^2\)</span> 降至 <span class="math inline">\(\sigma^2/N\)</span>。</p>
+</section>
+<section id="完全性与-lehmannscheffé-定理" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="完全性与-lehmannscheffé-定理"><span class="header-section-number">4.4</span> 完全性与 Lehmann–Scheffé 定理</h2>
+<section id="完全统计量" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="完全统计量"><span class="header-section-number">4.4.1</span> 完全统计量</h3>
+<p>若对每个可积函数 <span class="math inline">\(q\)</span>， <span class="math display">\[
+\mathbb E_\theta[q(T)]=0\quad\text{对所有 }\theta
+\quad\Longrightarrow\quad
+q(T)=0\quad P_\theta\text{-几乎处处，对所有 }\theta,
+\]</span> 则称 <span class="math inline">\(T\)</span> 完全。</p>
+<p>“充分”意味着参数信息没有丢失；“完全”意味着 <span class="math inline">\(T\)</span> 的函数中不存在一个对所有参数都零均值的非平凡改动。仅有充分性并不能保证某个无偏函数已经最优或唯一。</p>
+</section>
+<section id="定理及证明思路" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="定理及证明思路"><span class="header-section-number">4.4.2</span> 定理及证明思路</h3>
+<p>若 <span class="math inline">\(T\)</span> 是<strong>完全充分统计量</strong>，<span class="math inline">\(\delta(T)\)</span> 是 <span class="math inline">\(g(\theta)\)</span> 的有限方差无偏估计，则 <span class="math display">\[\boxed{\delta(T)\text{ 是 }g(\theta)\text{ 的唯一 UMVU 估计（忽略零概率差异）}}.\]</span></p>
+<p>证明分两步：任取另一个无偏估计，先 Rao–Blackwell 化，得到方差不更大的 <span class="math inline">\(T\)</span> 的函数；它与 <span class="math inline">\(\delta(T)\)</span> 的差对所有参数均值为零，由完全性知两者几乎处处相等，因此不存在更小方差的竞争者。</p>
+<p>教材常将 Rao–Blackwell 和 Lehmann–Scheffé 合称 <strong>RBLS 方法</strong>。做题可按以下步骤：</p>
+<ol type="1">
+<li>用因子分解找充分统计量 <span class="math inline">\(T\)</span>。</li>
+<li>说明完全性，例如套用适用的满秩指数族完全性定理。</li>
+<li>找一个 <span class="math inline">\(T\)</span> 的无偏函数，或对已有无偏估计取 <span class="math inline">\(\mathbb E[U\mid T]\)</span>。</li>
+<li>用 Lehmann–Scheffé 宣告 UMVU，而非只写“因为充分，所以最优”。</li>
+</ol>
+</section>
+<section id="高斯均值与平方参数的-umvu" class="level3" data-number="4.4.3">
+<h3 data-number="4.4.3" class="anchored" data-anchor-id="高斯均值与平方参数的-umvu"><span class="header-section-number">4.4.3</span> 高斯均值与平方参数的 UMVU</h3>
+<p>已知 <span class="math inline">\(\sigma^2&gt;0\)</span>、<span class="math inline">\(A\in\mathbb R\)</span> 时，密度构成自然参数 <span class="math inline">\(A/\sigma^2\)</span> 遍历开集的一参数满秩指数族，因此 <span class="math inline">\(T=\sum_nx[n]\)</span> 完全充分。</p>
+<ul>
+<li><span class="math inline">\(T/N\)</span> 无偏估计 <span class="math inline">\(A\)</span>，故是 <span class="math inline">\(A\)</span> 的 UMVU。</li>
+<li><span class="math inline">\((T/N)^2-\sigma^2/N\)</span> 无偏估计 <span class="math inline">\(A^2\)</span>，故是 <span class="math inline">\(A^2\)</span> 的 UMVU。</li>
+</ul>
+<p>第二个例子的方差为 <span class="math inline">\(4A^2\sigma^2/N+2\sigma^4/N^2\)</span>，严格大于函数参数 CRLB <span class="math inline">\(4A^2\sigma^2/N\)</span>。这完成了前文“UMVU 不一定有效”的论证。</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">提示</span>CRLB 与 RBLS 的分工
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>CRLB 给出正则模型中无偏估计的一个下界，若能达到就直接证明最优；RBLS 通过充分性与完全性证明最优，不要求 CRLB 可达到。不能因为 CRLB 未达到，就断言 MVUE 不存在。</p>
+</div>
+</div>
+</section>
+</section>
+</section>
+<section id="sec-blue" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> BLUE：最佳线性无偏估计</h1>
+<section id="假设及目标" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="假设及目标"><span class="header-section-number">5.1</span> 假设及目标</h2>
+<p>考虑 <span class="math display">\[\mathbf x=\mathbf H\boldsymbol\theta+\mathbf w,\qquad
+\mathbb E\mathbf w=\mathbf0,\qquad\operatorname{Cov}(\mathbf w)=\mathbf C\succ0.\]</span> 假设 <span class="math inline">\(\mathbf H\)</span> 满列秩、<span class="math inline">\(\mathbf C\)</span> 已知，<strong>不要求噪声为高斯</strong>。只在线性估计量 <span class="math inline">\(\widehat{\boldsymbol\theta}=\mathbf K\mathbf x\)</span> 中寻找最优解。</p>
+<p>对所有 <span class="math inline">\(\boldsymbol\theta\)</span> 都无偏等价于 <span class="math display">\[\boxed{\mathbf K\mathbf H=\mathbf I_p}.\]</span> 最佳指误差协方差按半正定序最小，也即每个线性组合的方差都不大于竞争者。</p>
+</section>
+<section id="标量幅度模型与唯一性证明" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="标量幅度模型与唯一性证明"><span class="header-section-number">5.2</span> 标量幅度模型与唯一性证明</h2>
+<p>设 <span class="math inline">\(\mathbf x=\theta\mathbf h+\mathbf w\)</span>，<span class="math inline">\(\mathbf h\ne0\)</span> 已知，取 <span class="math inline">\(\widehat\theta=\mathbf a^T\mathbf x\)</span>。则 <span class="math display">\[
+\mathbb E\widehat\theta=\theta\mathbf a^T\mathbf h,\qquad
+\operatorname{Var}(\widehat\theta)=\mathbf a^T\mathbf C\mathbf a.
+\]</span> 问题为 <span class="math display">\[\min_{\mathbf a}\mathbf a^T\mathbf C\mathbf a
+\quad\text{s.t.}\quad\mathbf a^T\mathbf h=1.\]</span> 使用 Lagrange 函数 <span class="math display">\[L=\mathbf a^T\mathbf C\mathbf a+\lambda(\mathbf a^T\mathbf h-1).\]</span> 由 <span class="math inline">\(2\mathbf C\mathbf a+\lambda\mathbf h=0\)</span>，结合约束得 <span class="math display">\[
+\boxed{\mathbf a_\star=\frac{\mathbf C^{-1}\mathbf h}{\mathbf h^T\mathbf C^{-1}\mathbf h}},\qquad
+\operatorname{Var}(\widehat\theta_\star)=\frac1{\mathbf h^T\mathbf C^{-1}\mathbf h}.
+\]</span></p>
+<p><strong>唯一性</strong>：任一可行解写成 <span class="math inline">\(\mathbf a=\mathbf a_\star+\mathbf d\)</span>，则 <span class="math inline">\(\mathbf d^T\mathbf h=0\)</span>。因为 <span class="math inline">\(\mathbf C\mathbf a_\star\)</span> 与 <span class="math inline">\(\mathbf h\)</span> 成比例，交叉项为零，所以 <span class="math display">\[
+\mathbf a^T\mathbf C\mathbf a
+=\mathbf a_\star^T\mathbf C\mathbf a_\star+\mathbf d^T\mathbf C\mathbf d.
+\]</span> 由 <span class="math inline">\(\mathbf C\succ0\)</span>，后项只有在 <span class="math inline">\(\mathbf d=0\)</span> 时为零，故最优权重唯一。若协方差仅半正定，严格凸性和该唯一性论证都需重新检查。</p>
+</section>
+<section id="向量-gaussmarkov-定理" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="向量-gaussmarkov-定理"><span class="header-section-number">5.3</span> 向量 Gauss–Markov 定理</h2>
+<p>候选最优矩阵为 <span class="math display">\[
+\boxed{\mathbf K_\star=(\mathbf H^T\mathbf C^{-1}\mathbf H)^{-1}\mathbf H^T\mathbf C^{-1}}.
+\]</span> 它满足 <span class="math inline">\(\mathbf K_\star\mathbf H=\mathbf I_p\)</span>，协方差为 <span class="math inline">\((\mathbf H^T\mathbf C^{-1}\mathbf H)^{-1}\)</span>。</p>
+<p>任意线性无偏解可写成 <span class="math inline">\(\mathbf K=\mathbf K_\star+\mathbf D\)</span>，其中 <span class="math inline">\(\mathbf D\mathbf H=0\)</span>。交叉项 <span class="math display">\[
+\mathbf K_\star\mathbf C\mathbf D^T
+=(\mathbf H^T\mathbf C^{-1}\mathbf H)^{-1}\mathbf H^T\mathbf D^T=0.
+\]</span> 因此 <span class="math display">\[
+\boxed{\operatorname{Cov}(\mathbf K\mathbf x)
+=\operatorname{Cov}(\mathbf K_\star\mathbf x)+\mathbf D\mathbf C\mathbf D^T
+\succeq\operatorname{Cov}(\mathbf K_\star\mathbf x)}.
+\]</span> 这就是 Gauss–Markov 结论。<span class="math inline">\(\mathbf C\succ0\)</span> 还保证最佳线性无偏矩阵唯一。</p>
+</section>
+<section id="bluemvue-与-ls-的关系" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="bluemvue-与-ls-的关系"><span class="header-section-number">5.4</span> BLUE、MVUE 与 LS 的关系</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>方法或结论</th>
+<th>需要的主要条件</th>
+<th>最优性的范围</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>普通 LS</td>
+<td>给出 <span class="math inline">\(\mathbf H\)</span> 与数据；满列秩保证参数解唯一</td>
+<td>最小化普通残差平方和</td>
+</tr>
+<tr class="even">
+<td>GLS</td>
+<td>指定正定权矩阵 <span class="math inline">\(\mathbf C^{-1}\)</span></td>
+<td>最小化加权残差平方和</td>
+</tr>
+<tr class="odd">
+<td>BLUE</td>
+<td>线性模型、零均值噪声、已知正定协方差、满列秩</td>
+<td>所有线性无偏估计量</td>
+</tr>
+<tr class="even">
+<td>高斯线性 MVUE</td>
+<td>BLUE 条件，加上高斯噪声、协方差不依赖参数</td>
+<td>所有无偏估计量</td>
+</tr>
+</tbody>
+</table>
+<p>当 <span class="math inline">\(\mathbf C=\sigma^2\mathbf I_N\)</span> 时，OLS 为 BLUE；有色噪声下 GLS 为 BLUE。在对应高斯模型中它们进一步是 MLE，并达到 CRLB。离开高斯假设，只能凭二阶信息证明 BLUE，不能自动宣称它在所有非线性无偏估计中也最优。</p>
+</section>
+</section>
+<section id="sec-mle" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> 最大似然估计 MLE</h1>
+<section id="定义与求解步骤" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="定义与求解步骤"><span class="header-section-number">6.1</span> 定义与求解步骤</h2>
+<p>给定观测值 <span class="math inline">\(\mathbf x\)</span>，似然函数把 <span class="math inline">\(\mathbf x\)</span> 固定、把参数当作自变量： <span class="math display">\[L(\boldsymbol\theta;\mathbf x)=p(\mathbf x;\boldsymbol\theta).\]</span> 最大似然估计为 <span class="math display">\[
+\boxed{\widehat{\boldsymbol\theta}_{\mathrm{ML}}
+\in\underset{\boldsymbol\theta\in\Theta}{\operatorname{argmax}}\,p(\mathbf x;\boldsymbol\theta)}.
+\]</span> 常使用等价的对数似然。这里的 <span class="math inline">\(p(\mathbf x;\boldsymbol\theta)\)</span> 是数据分布，不是参数的概率分布；连续变量的单点概率为零，也不妨碍最大化密度。</p>
+<p><strong>做题步骤</strong>：</p>
+<ol type="1">
+<li>写清联合密度，包括独立性假设、参数空间与支撑集。</li>
+<li>取对数，舍去与全部待估参数无关的常数。</li>
+<li>求驻点，或对边界、不可微点、离散参数直接比较。</li>
+<li>验证是最大值，并检查是否存在、唯一、落在参数空间内。</li>
+<li>另行判断偏差、方差、是否达到 CRLB；MLE 的定义本身不保证这些性质。</li>
+</ol>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">警告</span>得分为零只是内点极值的必要条件
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>支撑依赖参数、最大值位于边界、多峰似然等情形，不能仅解 <span class="math inline">\(\nabla\ell=0\)</span>。例如 <span class="math inline">\(U(0,\theta)\)</span> 模型的 MLE 由样本最大值与边界决定。</p>
+</div>
+</div>
+</section>
+<section id="高斯噪声与最小二乘的等价性" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="高斯噪声与最小二乘的等价性"><span class="header-section-number">6.2</span> 高斯噪声与最小二乘的等价性</h2>
+<p>若 <span class="math display">\[\mathbf x=\mathbf s(\boldsymbol\theta)+\mathbf w,\qquad\mathbf w\sim\mathcal N(\mathbf0,\mathbf C),\]</span> 且 <span class="math inline">\(\mathbf C\)</span> 已知、不依赖参数，则 <span class="math display">\[
+\widehat{\boldsymbol\theta}_{\mathrm{ML}}
+\in\arg\min_{\boldsymbol\theta}
+(\mathbf x-\mathbf s(\boldsymbol\theta))^T\mathbf C^{-1}(\mathbf x-\mathbf s(\boldsymbol\theta)).
+\]</span> 白噪声时退化为普通 LS；有色噪声时为加权 LS。若 <span class="math inline">\(\mathbf C\)</span> 随参数变化，<span class="math inline">\(\log\det\mathbf C(\boldsymbol\theta)\)</span> 也依赖参数，不能丢掉。</p>
+<p><strong>不同噪声对应不同准则</strong>：例如独立同尺度 Laplace 噪声使负对数似然正比于绝对残差之和，MLE 是最小绝对偏差解。LS 可以在未指定噪声密度时使用，但不能因此自动称为 MLE。</p>
+</section>
+<section id="例题均值和噪声方差均未知" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="例题均值和噪声方差均未知"><span class="header-section-number">6.3</span> 例题：均值和噪声方差均未知</h2>
+<p>设 <span class="math inline">\(x[n]\overset{\mathrm{i.i.d.}}\sim\mathcal N(A,v)\)</span>，其中 <span class="math inline">\(v=\sigma^2&gt;0\)</span>。对数似然 <span class="math display">\[
+\ell(A,v)=-\frac N2\log(2\pi v)-\frac1{2v}\sum_n(x[n]-A)^2.
+\]</span> 令两个偏导为零，得到 <span class="math display">\[
+\boxed{\widehat A_{\mathrm{ML}}=\overline x},\qquad
+\boxed{\widehat v_{\mathrm{ML}}=\frac1N\sum_n(x[n]-\overline x)^2}.
+\]</span> 在 <span class="math inline">\(N&gt;1\)</span>、残差平方和正的通常样本下该最大值存在。但 <span class="math display">\[\mathbb E\widehat v_{\mathrm{ML}}=\frac{N-1}{N}v,\]</span> 故方差的 MLE 有偏；无偏修正应使用 <span class="math inline">\(1/(N-1)\)</span>。</p>
+<p>对满列秩线性模型、<span class="math inline">\(N&gt;p\)</span>，相应地 <span class="math display">\[
+\widehat{\boldsymbol\theta}_{\mathrm{ML}}=(\mathbf H^T\mathbf H)^{-1}\mathbf H^T\mathbf x,\qquad
+\widehat\sigma^2_{\mathrm{ML}}=\frac{\|\mathbf x-\mathbf H\widehat{\boldsymbol\theta}\|^2}{N},
+\]</span> <span class="math display">\[
+\widehat\sigma^2_{\mathrm{u}}=\frac{\|\mathbf x-\mathbf H\widehat{\boldsymbol\theta}\|^2}{N-p}.
+\]</span> 原因是残差投影矩阵的秩为 <span class="math inline">\(N-p\)</span>，残差平方和的期望为 <span class="math inline">\((N-p)\sigma^2\)</span>。高斯时还有 <span class="math display">\[\frac{\|\mathbf x-\mathbf H\widehat{\boldsymbol\theta}\|^2}{\sigma^2}\sim\chi^2_{N-p}.\]</span> 当 <span class="math inline">\(N=p\)</span> 且 <span class="math inline">\(\mathbf H\)</span> 可逆时，残差为零，允许未知方差趋于零会使似然无界，不能机械地把 <span class="math inline">\(\widehat\sigma^2=0\)</span> 作为正方差参数空间内的 MLE。</p>
+</section>
+<section id="不变性与渐近性质" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="不变性与渐近性质"><span class="header-section-number">6.4</span> 不变性与渐近性质</h2>
+<p><strong>不变性</strong>：若 <span class="math inline">\(\widehat\theta_{\mathrm{ML}}\)</span> 是 MLE，且考虑 <span class="math inline">\(\eta=g(\theta)\)</span>，则以诱导/剖面似然定义参数变换后的 MLE 时，<span class="math inline">\(g(\widehat\theta_{\mathrm{ML}})\)</span> 是一个 MLE。它不保留无偏性：<span class="math inline">\(\widehat A^2\)</span> 可以是 <span class="math inline">\(A^2\)</span> 的 MLE，同时仍然有偏。</p>
+<p>在可辨识、真实参数为内点、光滑性与适当大样本正则条件等假设下，i.i.d. 模型的 MLE 通常满足 <span class="math display">\[
+\widehat\theta_{\mathrm{ML}}\overset P\to\theta_0,
+\qquad
+\sqrt N(\widehat\theta_{\mathrm{ML}}-\theta_0)
+\overset d\longrightarrow\mathcal N(0,\mathcal I_1^{-1}(\theta_0)).
+\]</span> 向量版本将方差改为逆信息矩阵。这是渐近结论，并不声称任意有限样本 MLE 都无偏或有效；非正则模型还可能有不同收敛速度与极限分布。</p>
+</section>
+<section id="非线性高斯模型的信息矩阵补充" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="非线性高斯模型的信息矩阵补充"><span class="header-section-number">6.5</span> 非线性高斯模型的信息矩阵（补充）</h2>
+<p>对实高斯模型 <span class="math inline">\(\mathbf x\sim\mathcal N(\mathbf s(\boldsymbol\theta),\mathbf C)\)</span>，协方差已知且固定，令 Jacobian <span class="math display">\[
+\mathbf J_s(\boldsymbol\theta)=\frac{\partial\mathbf s}{\partial\boldsymbol\theta^T}\in\mathbb R^{N\times p},
+\qquad [\mathbf J_s]_{ni}=\frac{\partial s[n;\boldsymbol\theta]}{\partial\theta_i}.
+\]</span> 则 <span class="math display">\[\mathbf{\mathcal I}=\mathbf J_s^T\mathbf C^{-1}\mathbf J_s.\]</span> 即使这个矩阵可逆，也只是局部信息充足，不保证全局可辨识或存在达到 CRLB 的估计量。例如周期参数会有相位等价类。</p>
+<p>若协方差也依赖参数，实高斯模型的一般形式为 <span class="math display">\[
+[\mathbf{\mathcal I}]_{ij}
+=\left(\frac{\partial\mathbf s}{\partial\theta_i}\right)^T\mathbf C^{-1}\left(\frac{\partial\mathbf s}{\partial\theta_j}\right)
++\frac12\operatorname{tr}\left(\mathbf C^{-1}\frac{\partial\mathbf C}{\partial\theta_i}\mathbf C^{-1}\frac{\partial\mathbf C}{\partial\theta_j}\right).
+\]</span> 它说明参数既可通过均值，也可通过协方差携带信息。</p>
+</section>
+</section>
+<section id="sec-ls" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> 最小二乘：线性、约束与非线性模型</h1>
+<section id="普通线性最小二乘-ols" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="普通线性最小二乘-ols"><span class="header-section-number">7.1</span> 普通线性最小二乘 OLS</h2>
+<p>已知确定性模型 <span class="math inline">\(\mathbf s(\boldsymbol\theta)=\mathbf H\boldsymbol\theta\)</span>，定义 <span class="math display">\[
+J(\boldsymbol\theta)=\|\mathbf x-\mathbf H\boldsymbol\theta\|_2^2
+=\mathbf x^T\mathbf x-2\boldsymbol\theta^T\mathbf H^T\mathbf x+\boldsymbol\theta^T\mathbf H^T\mathbf H\boldsymbol\theta.
+\]</span> 求导： <span class="math display">\[
+\nabla J=-2\mathbf H^T\mathbf x+2\mathbf H^T\mathbf H\boldsymbol\theta,\qquad
+\nabla^2J=2\mathbf H^T\mathbf H\succeq0.
+\]</span> 驻点满足正规方程 <span class="math display">\[\boxed{\mathbf H^T\mathbf H\widehat{\boldsymbol\theta}=\mathbf H^T\mathbf x}.\]</span> 满列秩时 Hessian 正定，故得到唯一全局最小值 <span class="math display">\[\widehat{\boldsymbol\theta}=(\mathbf H^T\mathbf H)^{-1}\mathbf H^T\mathbf x.\]</span></p>
+<section id="几何解释" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="几何解释"><span class="header-section-number">7.1.1</span> 几何解释</h3>
+<p>拟合向量与残差分别为 <span class="math display">\[
+\widehat{\mathbf x}=\mathbf P_H\mathbf x,\qquad
+\mathbf r=(\mathbf I_N-\mathbf P_H)\mathbf x,\qquad
+\mathbf P_H=\mathbf H(\mathbf H^T\mathbf H)^{-1}\mathbf H^T.
+\]</span> 其中 <span class="math inline">\(\mathbf P_H^T=\mathbf P_H\)</span>、<span class="math inline">\(\mathbf P_H^2=\mathbf P_H\)</span>，且 <span class="math display">\[\mathbf H^T\mathbf r=0.\]</span> 所以 LS 把观测正交投影到 <span class="math inline">\(\mathbf H\)</span> 的列空间上。残差不必为零，而是与所有模型方向正交。</p>
+</section>
+<section id="秩不足时" class="level3" data-number="7.1.2">
+<h3 data-number="7.1.2" class="anchored" data-anchor-id="秩不足时"><span class="header-section-number">7.1.2</span> 秩不足时</h3>
+<p>若 <span class="math inline">\(\mathbf H\)</span> 不满列秩，最小二乘仍有解，但参数解不唯一。全部解可写为 <span class="math display">\[
+\widehat{\boldsymbol\theta}=\mathbf H^+\mathbf x+(\mathbf I_p-\mathbf H^+\mathbf H)\mathbf z,
+\qquad\mathbf z\in\mathbb R^p.
+\]</span> <span class="math inline">\(\mathbf H^+\)</span> 是 Moore–Penrose 伪逆。<span class="math inline">\(\mathbf H^+\mathbf x\)</span> 是其中欧氏范数最小的解，拟合向量 <span class="math inline">\(\mathbf H\widehat{\boldsymbol\theta}\)</span> 则唯一。最小范数选择不能恢复模型本来缺失的可辨识性。</p>
+<p><strong>计算提示</strong>：公式中写逆矩阵是为了表达结果，数值计算宜解线性方程或用 QR/SVD。显式形成 <span class="math inline">\(\mathbf H^T\mathbf H\)</span> 会平方条件数，病态问题尤其不宜照抄公式求逆。</p>
+</section>
+</section>
+<section id="加权最小二乘-wls" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="加权最小二乘-wls"><span class="header-section-number">7.2</span> 加权最小二乘 WLS</h2>
+<p>指定 <span class="math inline">\(\mathbf W\succ0\)</span>， <span class="math display">\[J_W=(\mathbf x-\mathbf H\boldsymbol\theta)^T\mathbf W(\mathbf x-\mathbf H\boldsymbol\theta).\]</span> 若 <span class="math inline">\(\mathbf H\)</span> 满列秩，则 <span class="math display">\[
+\boxed{\widehat{\boldsymbol\theta}_W=(\mathbf H^T\mathbf W\mathbf H)^{-1}\mathbf H^T\mathbf W\mathbf x}.
+\]</span> 取 <span class="math inline">\(\mathbf W=\mathbf C^{-1}\)</span> 即 GLS。若权重只是人为指定而未匹配真实噪声协方差，则应按实际线性变换重新计算误差协方差，不能直接写成 <span class="math inline">\((\mathbf H^T\mathbf W\mathbf H)^{-1}\)</span>。</p>
+</section>
+<section id="等式约束最小二乘" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="等式约束最小二乘"><span class="header-section-number">7.3</span> 等式约束最小二乘</h2>
+<section id="模型维数与条件" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="模型维数与条件"><span class="header-section-number">7.3.1</span> 模型、维数与条件</h3>
+<p>求解 <span class="math display">\[
+\min_{\boldsymbol\theta}\|\mathbf x-\mathbf H\boldsymbol\theta\|^2,
+\qquad\text{s.t.}\quad\mathbf A\boldsymbol\theta=\mathbf b,
+\]</span> 其中 <span class="math inline">\(\mathbf A\in\mathbb R^{r\times p}\)</span>、<span class="math inline">\(\mathbf b\in\mathbb R^r\)</span>。本节先假设 <span class="math inline">\(\mathbf H\)</span> 满列秩、<span class="math inline">\(\mathbf A\)</span> 满行秩，<span class="math inline">\(r\le p\)</span>，因此约束相容，且下面所用矩阵可逆。</p>
+<p>记 <span class="math inline">\(\mathbf G=\mathbf H^T\mathbf H\succ0\)</span>、无约束解 <span class="math inline">\(\widehat{\boldsymbol\theta}_0=\mathbf G^{-1}\mathbf H^T\mathbf x\)</span>。</p>
+</section>
+<section id="lagrange-推导" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="lagrange-推导"><span class="header-section-number">7.3.2</span> Lagrange 推导</h3>
+<p>引入乘子 <span class="math inline">\(\boldsymbol\lambda\in\mathbb R^r\)</span>： <span class="math display">\[
+L(\boldsymbol\theta,\boldsymbol\lambda)
+=(\mathbf x-\mathbf H\boldsymbol\theta)^T(\mathbf x-\mathbf H\boldsymbol\theta)
++\boldsymbol\lambda^T(\mathbf A\boldsymbol\theta-\mathbf b).
+\]</span> KKT 方程为 <span class="math display">\[
+2\mathbf G\widehat{\boldsymbol\theta}_c-2\mathbf H^T\mathbf x+\mathbf A^T\boldsymbol\lambda=0,
+\qquad \mathbf A\widehat{\boldsymbol\theta}_c=\mathbf b.
+\]</span> 因此 <span class="math display">\[
+\widehat{\boldsymbol\theta}_c=\widehat{\boldsymbol\theta}_0-\tfrac12\mathbf G^{-1}\mathbf A^T\boldsymbol\lambda,
+\]</span> <span class="math display">\[
+\tfrac12\boldsymbol\lambda
+=(\mathbf A\mathbf G^{-1}\mathbf A^T)^{-1}(\mathbf A\widehat{\boldsymbol\theta}_0-\mathbf b).
+\]</span> 回代得到 <span class="math display">\[
+\boxed{\widehat{\boldsymbol\theta}_c
+=\widehat{\boldsymbol\theta}_0
+-\mathbf G^{-1}\mathbf A^T(\mathbf A\mathbf G^{-1}\mathbf A^T)^{-1}
+(\mathbf A\widehat{\boldsymbol\theta}_0-\mathbf b)}.
+\]</span> 原稿最后一式缺少首项中的 <span class="math inline">\(\mathbf H^T\mathbf x\)</span>，且修正项应含可计算的 <span class="math inline">\(\widehat{\boldsymbol\theta}_0\)</span>，而非仍未知的 <span class="math inline">\(\boldsymbol\theta\)</span>。</p>
+<p><strong>自检</strong>：左乘 <span class="math inline">\(\mathbf A\)</span>，应恰好得到 <span class="math inline">\(\mathbf b\)</span>；若无约束解已经满足约束，修正项应为零。</p>
+</section>
+<section id="几何解释与误差协方差" class="level3" data-number="7.3.3">
+<h3 data-number="7.3.3" class="anchored" data-anchor-id="几何解释与误差协方差"><span class="header-section-number">7.3.3</span> 几何解释与误差协方差</h3>
+<p>因为 <span class="math display">\[
+J(\boldsymbol\theta)=J(\widehat{\boldsymbol\theta}_0)
++(\boldsymbol\theta-\widehat{\boldsymbol\theta}_0)^T\mathbf G(\boldsymbol\theta-\widehat{\boldsymbol\theta}_0),
+\]</span> 约束解是在 <span class="math inline">\(\mathbf G\)</span> 所定义的距离下，把无约束解投影到仿射约束集上。</p>
+<p>若真实参数满足约束，噪声零均值、协方差为 <span class="math inline">\(\sigma^2\mathbf I_N\)</span>，则约束解对受限参数空间无偏，且 <span class="math display">\[
+\operatorname{Cov}(\widehat{\boldsymbol\theta}_c)
+=\sigma^2\left[\mathbf G^{-1}-\mathbf G^{-1}\mathbf A^T
+(\mathbf A\mathbf G^{-1}\mathbf A^T)^{-1}\mathbf A\mathbf G^{-1}\right].
+\]</span> 它比无约束解的协方差小，但比较的是加入额外真实信息后的受限问题，并不违反无约束模型的 CRLB。若约束不真实，则会引入偏差，不能只用方差减小判断估计更好。</p>
+</section>
+<section id="例题两个系数的和已知" class="level3" data-number="7.3.4">
+<h3 data-number="7.3.4" class="anchored" data-anchor-id="例题两个系数的和已知"><span class="header-section-number">7.3.4</span> 例题：两个系数的和已知</h3>
+<p>取 <span class="math inline">\(\mathbf H=\mathbf I_2\)</span>，约束 <span class="math inline">\(\theta_1+\theta_2=1\)</span>。有 <span class="math display">\[
+\widehat{\boldsymbol\theta}_0=(x_1,x_2)^T,\qquad
+\widehat{\boldsymbol\theta}_c=
+\begin{bmatrix}x_1\\x_2\end{bmatrix}
+-\frac{x_1+x_2-1}{2}\begin{bmatrix}1\\1\end{bmatrix}.
+\]</span> 若 <span class="math inline">\(\mathbf x=(0.8,0.5)^T\)</span>，则约束解为 <span class="math inline">\((0.65,0.35)^T\)</span>，和为 <span class="math inline">\(1\)</span>。独立等方差噪声下，误差协方差为 <span class="math display">\[\frac{\sigma^2}{2}\begin{bmatrix}1&amp;-1\\-1&amp;1\end{bmatrix}.\]</span> 奇异性来自系数和已经没有不确定性。</p>
+</section>
+<section id="推广与条件放宽补充" class="level3" data-number="7.3.5">
+<h3 data-number="7.3.5" class="anchored" data-anchor-id="推广与条件放宽补充"><span class="header-section-number">7.3.5</span> 推广与条件放宽（补充）</h3>
+<ul>
+<li>WLS 的等式约束解将 <span class="math inline">\(\mathbf G\)</span> 替换为 <span class="math inline">\(\mathbf H^T\mathbf W\mathbf H\)</span>，并使用相应无约束解。</li>
+<li>如果约束行重复，可先去掉冗余约束；不能对奇异的 <span class="math inline">\(\mathbf A\mathbf G^{-1}\mathbf A^T\)</span> 硬求逆。</li>
+<li>如果 <span class="math inline">\(\mathbf H\)</span> 秩不足，约束仍可能使解唯一。可取特解 <span class="math inline">\(\boldsymbol\theta_p\)</span>，用 <span class="math inline">\(\mathbf Z\)</span> 的列张成 <span class="math inline">\(\ker\mathbf A\)</span>，写 <span class="math inline">\(\boldsymbol\theta=\boldsymbol\theta_p+\mathbf Z\boldsymbol\eta\)</span>，转为对 <span class="math inline">\(\mathbf H\mathbf Z\)</span> 的 LS；唯一性要求 <span class="math inline">\(\mathbf H\mathbf Z\)</span> 满列秩。</li>
+<li>不等式约束还需要互补松弛等 KKT 条件，不可直接沿用上述仅有等式的闭式解。</li>
+</ul>
+</section>
+</section>
+<section id="非线性最小二乘-nls" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="非线性最小二乘-nls"><span class="header-section-number">7.4</span> 非线性最小二乘 NLS</h2>
+<section id="目标函数与一阶条件" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="目标函数与一阶条件"><span class="header-section-number">7.4.1</span> 目标函数与一阶条件</h3>
+<p>设 <span class="math inline">\(\mathbf s:\mathbb R^p\to\mathbb R^N\)</span> 可微， <span class="math display">\[J(\boldsymbol\theta)=\|\mathbf r(\boldsymbol\theta)\|^2,\qquad
+\mathbf r(\boldsymbol\theta)=\mathbf x-\mathbf s(\boldsymbol\theta).\]</span> 令 <span class="math inline">\(\mathbf J_s=\partial\mathbf s/\partial\boldsymbol\theta^T\)</span>，则 <span class="math display">\[
+\nabla J=-2\mathbf J_s^T\mathbf r,\qquad
+\boxed{\mathbf J_s^T(\mathbf x-\mathbf s(\boldsymbol\theta))=0}
+\]</span> 是无约束内点最优解的必要条件。它一般是非线性方程；目标函数也未必凸，所以驻点未必是全局最小值。</p>
+<p>精确 Hessian 为 <span class="math display">\[
+\nabla^2J=2\mathbf J_s^T\mathbf J_s-2\sum_{n=0}^{N-1}r[n]\nabla^2s[n;\boldsymbol\theta].
+\]</span></p>
+</section>
+<section id="gaussnewton-与阻尼" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="gaussnewton-与阻尼"><span class="header-section-number">7.4.2</span> Gauss–Newton 与阻尼</h3>
+<p>在当前点 <span class="math inline">\(\boldsymbol\theta_k\)</span> 附近线性化： <span class="math display">\[\mathbf s(\boldsymbol\theta_k+\boldsymbol\Delta)
+\approx\mathbf s(\boldsymbol\theta_k)+\mathbf J_k\boldsymbol\Delta.\]</span> 解局部 LS 得 <span class="math display">\[
+(\mathbf J_k^T\mathbf J_k)\boldsymbol\Delta_k=\mathbf J_k^T\mathbf r_k,
+\qquad \boldsymbol\theta_{k+1}=\boldsymbol\theta_k+\boldsymbol\Delta_k.
+\]</span> 它忽略了 Hessian 中的残差加权二阶导项。初值好、局部线性化有效时通常较好用；并不保证从任意初值收敛。</p>
+<p>Levenberg–Marquardt 可用阻尼形式 <span class="math display">\[
+(\mathbf J_k^T\mathbf J_k+\lambda_k\mathbf I_p)\boldsymbol\Delta_k=\mathbf J_k^T\mathbf r_k,
+\qquad\lambda_k&gt;0,
+\]</span> 通过检查目标下降来调节步长/阻尼。加权版本把 <span class="math inline">\(\mathbf J_k^T\mathbf J_k\)</span>、<span class="math inline">\(\mathbf J_k^T\mathbf r_k\)</span> 改为 <span class="math inline">\(\mathbf J_k^T\mathbf W\mathbf J_k\)</span>、<span class="math inline">\(\mathbf J_k^T\mathbf W\mathbf r_k\)</span>。</p>
+</section>
+</section>
+<section id="正弦信号利用重新参数化化为线性问题" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="正弦信号利用重新参数化化为线性问题"><span class="header-section-number">7.5</span> 正弦信号：利用重新参数化化为线性问题</h2>
+<p>已知频率 <span class="math inline">\(f_0\)</span>（单位为每样本周数），模型 <span class="math display">\[x[n]=A\cos(2\pi f_0n+\phi)+w[n],\qquad A\ge0.\]</span> 用和角公式 <span class="math display">\[A\cos(\psi+\phi)=A\cos\phi\cos\psi-A\sin\phi\sin\psi.\]</span> 取 <span class="math display">\[\alpha_1=A\cos\phi,\qquad\alpha_2=-A\sin\phi,\]</span> 则 <span class="math display">\[
+\mathbf s=\mathbf H\boldsymbol\alpha,\qquad
+\mathbf H_{n,:}=[\cos(2\pi f_0n),\ \sin(2\pi f_0n)].
+\]</span> 当两列线性独立时，先做 LS： <span class="math display">\[\widehat{\boldsymbol\alpha}=(\mathbf H^T\mathbf H)^{-1}\mathbf H^T\mathbf x.\]</span> 再恢复 <span class="math display">\[
+\boxed{\widehat A=\sqrt{\widehat\alpha_1^2+\widehat\alpha_2^2}},\qquad
+\boxed{\widehat\phi=\operatorname{atan2}(-\widehat\alpha_2,\widehat\alpha_1)}\pmod{2\pi}.
+\]</span> 使用 <code>atan2</code> 是为了保留正确象限。若把 <span class="math inline">\(\alpha_2\)</span> 定义为 <span class="math inline">\(+A\sin\phi\)</span>，观测矩阵第二列必须改为负正弦，不能两处都取正号。</p>
+<p><strong>可辨识性</strong>：<span class="math inline">\(A=0\)</span> 时相位没有定义；<span class="math inline">\(f_0=0\)</span> 或 <span class="math inline">\(1/2\)</span> 等退化频率下，正弦列可能为零，不能同时辨识两个系数。即便 <span class="math inline">\(\widehat{\boldsymbol\alpha}\)</span> 无偏，非线性变换后的幅度估计一般也有偏。</p>
+<p>若频率也未知，可对候选 <span class="math inline">\(f\)</span> 构造 <span class="math inline">\(\mathbf H(f)\)</span>，先解出线性幅相系数，再最小化 <span class="math display">\[
+J_{\mathrm{prof}}(f)=\|\mathbf x-\mathbf H(f)\widehat{\boldsymbol\alpha}(f)\|^2.
+\]</span> 这是可分离非线性最小二乘/剖面优化思路。频率目标可能多峰；DFT 网格搜索给出候选初值，连续频率精估仍需相应优化。</p>
+</section>
+</section>
+<section id="sec-bayes" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> 贝叶斯估计：先验、后验、MMSE、MAP 与 LMMSE</h1>
+<section id="与经典估计的区别" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="与经典估计的区别"><span class="header-section-number">8.1</span> 与经典估计的区别</h2>
+<p>经典估计将 <span class="math inline">\(\boldsymbol\theta\)</span> 视为未知常量；贝叶斯估计给它指定先验分布 <span class="math inline">\(p(\boldsymbol\theta)\)</span>。观测模型写为 <span class="math inline">\(p(\mathbf x\mid\boldsymbol\theta)\)</span>。</p>
+<p>Bayes 公式为 <span class="math display">\[
+\boxed{p(\boldsymbol\theta\mid\mathbf x)
+=\frac{p(\mathbf x\mid\boldsymbol\theta)p(\boldsymbol\theta)}{p(\mathbf x)}},
+\qquad
+p(\mathbf x)=\int p(\mathbf x\mid\boldsymbol\theta)p(\boldsymbol\theta)\,d\boldsymbol\theta.
+\]</span></p>
+<ul>
+<li>先验：观测前对参数的描述。</li>
+<li>似然：参数给定时，观测数据的分布。</li>
+<li>后验：结合数据后更新的参数分布。</li>
+<li>证据 <span class="math inline">\(p(\mathbf x)\)</span>：使后验积分为 <span class="math inline">\(1\)</span> 的归一化因子；它与待优化参数无关。</li>
+</ul>
+<p>离散参数将积分改为求和。所有公式都要求相应分布与积分有定义，尤其使用非正规先验时必须单独检查后验能否归一化。</p>
+</section>
+<section id="损失函数决定最佳估计" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="损失函数决定最佳估计"><span class="header-section-number">8.2</span> 损失函数决定“最佳”估计</h2>
+<p>给定损失 <span class="math inline">\(L(\boldsymbol\theta,\mathbf a)\)</span>，Bayes 估计最小化后验期望损失： <span class="math display">\[
+\widehat{\boldsymbol\theta}_B(\mathbf x)
+\in\arg\min_{\mathbf a}\int L(\boldsymbol\theta,\mathbf a)p(\boldsymbol\theta\mid\mathbf x)\,d\boldsymbol\theta.
+\]</span> 最小化逐个观测值的后验风险，也最小化同时对先验和数据平均的 Bayes 风险。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>损失或准则</th>
+<th>最优估计</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>平方误差 <span class="math inline">\((\theta-a)^2\)</span></td>
+<td>后验均值 <span class="math inline">\(\mathbb E[\theta\mid\mathbf x]\)</span></td>
+</tr>
+<tr class="even">
+<td>绝对误差 <span class="math inline">\(|\theta-a|\)</span></td>
+<td>后验中位数</td>
+</tr>
+<tr class="odd">
+<td>离散参数的 0–1 损失</td>
+<td>后验概率最大的点，即 MAP</td>
+</tr>
+<tr class="even">
+<td>连续参数的后验密度最大化</td>
+<td>后验众数，即连续 MAP；可从适当小邻域损失极限理解</td>
+</tr>
+</tbody>
+</table>
+<p>连续参数中，点命中式 0–1 损失对所有点都几乎处处失败，不能不加说明地用它直接推出连续 MAP。</p>
+</section>
+<section id="mmse后验均值及正交性" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="mmse后验均值及正交性"><span class="header-section-number">8.3</span> MMSE：后验均值及正交性</h2>
+<section id="标量推导" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="标量推导"><span class="header-section-number">8.3.1</span> 标量推导</h3>
+<p>平方损失的后验风险为 <span class="math display">\[
+\mathbb E[(\theta-a)^2\mid\mathbf x]
+=\operatorname{Var}(\theta\mid\mathbf x)+(\mathbb E[\theta\mid\mathbf x]-a)^2.
+\]</span> 所以 <span class="math display">\[\boxed{\widehat\theta_{\mathrm{MMSE}}=\mathbb E[\theta\mid\mathbf x]}.\]</span> 在该观测值下的最小后验风险是 <span class="math inline">\(\operatorname{Var}(\theta\mid\mathbf x)\)</span>；总最小 MSE 是 <span class="math display">\[\operatorname{MMSE}=\mathbb E_{\mathbf x}[\operatorname{Var}(\theta\mid\mathbf x)].\]</span> 向量平方范数损失下，同样得到后验均值，最小条件风险是后验协方差的迹。</p>
+</section>
+<section id="条件期望的正交性" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="条件期望的正交性"><span class="header-section-number">8.3.2</span> 条件期望的正交性</h3>
+<p>令 <span class="math inline">\(e=\theta-\mathbb E[\theta\mid\mathbf x]\)</span>。由 <span class="math inline">\(\mathbb E[e\mid\mathbf x]=0\)</span>，对任意使乘积可积的数据函数 <span class="math inline">\(q(\mathbf x)\)</span>， <span class="math display">\[\boxed{\mathbb E[e\,q(\mathbf x)]=0}.\]</span> 这表示 MMSE 误差与所有数据函数正交，而不仅与数据本身不相关。</p>
+</section>
+</section>
+<section id="map-与-mle" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="map-与-mle"><span class="header-section-number">8.4</span> MAP 与 MLE</h2>
+<p>定义 <span class="math display">\[
+\boxed{\widehat{\boldsymbol\theta}_{\mathrm{MAP}}
+\in\arg\max_{\boldsymbol\theta}p(\boldsymbol\theta\mid\mathbf x)
+=\arg\max_{\boldsymbol\theta}\left[\log p(\mathbf x\mid\boldsymbol\theta)+\log p(\boldsymbol\theta)\right]}.
+\]</span> 如果先验在规定参数空间内为常数，MAP 与该参数空间上的 MLE 一致；有界先验的支撑限制必须保留。全实数轴上的“平坦先验”通常不是正规概率分布，需要作为极限或非正规先验单独处理。</p>
+<p><strong>MAP 与 MMSE 一般不同</strong>：众数追求后验密度最高，均值最小化平方误差。对称高斯后验中二者相等，多峰或偏斜后验则未必相等。</p>
+<p><strong>补充</strong>：连续 MAP 依赖参数化，变换密度时有 Jacobian 因子，所以不能把 MLE 的不变性不加区别地移到 MAP 上。</p>
+</section>
+<section id="例题高斯先验下估计直流幅度" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="例题高斯先验下估计直流幅度"><span class="header-section-number">8.5</span> 例题：高斯先验下估计直流幅度</h2>
+<p>设 <span class="math display">\[
+x[n]=A+w[n],\qquad
+w[n]\overset{\mathrm{i.i.d.}}\sim\mathcal N(0,\sigma^2),\qquad
+A\sim\mathcal N(\mu_0,\tau_0^2),
+\]</span> 先验与噪声独立，<span class="math inline">\(\sigma^2,\tau_0^2&gt;0\)</span>。令 <span class="math inline">\(\overline x\)</span> 为样本均值。</p>
+<p>保留后验中与 <span class="math inline">\(A\)</span> 有关的二次项： <span class="math display">\[
+\log p(A\mid\mathbf x)
+=\text{与 }A\text{ 无关的常数}
+-\frac N{2\sigma^2}(A-\overline x)^2
+-\frac1{2\tau_0^2}(A-\mu_0)^2.
+\]</span> 配方得 <span class="math display">\[
+A\mid\mathbf x\sim\mathcal N(\mu_N,\tau_N^2),
+\]</span> <span class="math display">\[
+\boxed{\tau_N^2=\left(\frac N{\sigma^2}+\frac1{\tau_0^2}\right)^{-1}},
+\qquad
+\boxed{\mu_N=\tau_N^2\left(\frac N{\sigma^2}\overline x+\frac{\mu_0}{\tau_0^2}\right)}.
+\]</span> 因此 <span class="math display">\[
+\widehat A_{\mathrm{MMSE}}=\widehat A_{\mathrm{MAP}}=\mu_N
+=\gamma\overline x+(1-\gamma)\mu_0,\qquad
+\gamma=\frac{N\tau_0^2}{N\tau_0^2+\sigma^2}.
+\]</span></p>
+<p><strong>解释</strong>：先验与数据按精度（方差的倒数）加权。<span class="math inline">\(N\)</span> 越大、观测噪声越小，越偏向数据；先验越集中，越偏向 <span class="math inline">\(\mu_0\)</span>。</p>
+<p><strong>数值例</strong>：观测 <span class="math inline">\((1,2,3,4)\)</span>，<span class="math inline">\(N=4\)</span>、<span class="math inline">\(\sigma^2=4\)</span>，先验为 <span class="math inline">\(\mathcal N(0,1)\)</span>。则 <span class="math inline">\(\overline x=2.5\)</span>、<span class="math inline">\(\gamma=1/2\)</span>，后验为 <span class="math inline">\(\mathcal N(1.25,0.5)\)</span>。MLE 是 <span class="math inline">\(2.5\)</span>，MAP 与 MMSE 都是 <span class="math inline">\(1.25\)</span>。</p>
+<section id="有偏但-mse-可以更小" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="有偏但-mse-可以更小"><span class="header-section-number">8.5.1</span> 有偏但 MSE 可以更小</h3>
+<p>若暂时把真实 <span class="math inline">\(A\)</span> 固定，则该估计量的经典偏差和方差为 <span class="math display">\[
+b(A)=(1-\gamma)(\mu_0-A),\qquad
+\operatorname{Var}(\widehat A\mid A)=\gamma^2\frac{\sigma^2}{N}.
+\]</span> 固定参数下的 MSE 为 <span class="math display">\[
+\gamma^2\frac{\sigma^2}{N}+(1-\gamma)^2(\mu_0-A)^2.
+\]</span> 它未必对每个固定 <span class="math inline">\(A\)</span> 都小于样本均值的 MSE；其最优性是按给定先验平均的平方损失最优。平均后 Bayes 风险为 <span class="math inline">\(\tau_N^2\)</span>。</p>
+<p>当 <span class="math inline">\(\tau_0^2\to\infty\)</span> 且其他条件固定，估计趋于样本均值；当 <span class="math inline">\(\tau_0^2\to0\)</span>，估计趋于已知先验均值。</p>
+</section>
+</section>
+<section id="线性高斯模型的后验" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="线性高斯模型的后验"><span class="header-section-number">8.6</span> 线性高斯模型的后验</h2>
+<p>设 <span class="math display">\[
+\mathbf x=\mathbf H\boldsymbol\theta+\mathbf w,\qquad
+\boldsymbol\theta\sim\mathcal N(\boldsymbol\mu_0,\mathbf C_0),\qquad
+\mathbf w\sim\mathcal N(\mathbf0,\mathbf C_w),
+\]</span> 其中 <span class="math inline">\(\mathbf C_0\succ0\)</span>、<span class="math inline">\(\mathbf C_w\succ0\)</span>，且参数与噪声独立。</p>
+<p>通过二次型配方，得到 <span class="math display">\[
+\boxed{\mathbf C_{\mathrm{post}}=(\mathbf C_0^{-1}+\mathbf H^T\mathbf C_w^{-1}\mathbf H)^{-1}},
+\]</span> <span class="math display">\[
+\boxed{\boldsymbol\mu_{\mathrm{post}}=\mathbf C_{\mathrm{post}}
+(\mathbf C_0^{-1}\boldsymbol\mu_0+\mathbf H^T\mathbf C_w^{-1}\mathbf x)}.
+\]</span> 等价的更新形式为 <span class="math display">\[
+\boldsymbol\mu_{\mathrm{post}}
+=\boldsymbol\mu_0+\mathbf C_0\mathbf H^T(\mathbf H\mathbf C_0\mathbf H^T+\mathbf C_w)^{-1}
+(\mathbf x-\mathbf H\boldsymbol\mu_0),
+\]</span> <span class="math display">\[
+\mathbf C_{\mathrm{post}}=\mathbf C_0-\mathbf C_0\mathbf H^T
+(\mathbf H\mathbf C_0\mathbf H^T+\mathbf C_w)^{-1}\mathbf H\mathbf C_0.
+\]</span> 后验为高斯，所以 MAP、MMSE 相同。该模型中后验协方差与实际观测值无关，平方误差 Bayes 风险为 <span class="math inline">\(\operatorname{tr}\mathbf C_{\mathrm{post}}\)</span>。</p>
+<p>即使 <span class="math inline">\(\mathbf H\)</span> 不满列秩，正定的先验精度也使后验精度正定。此时解的确定性来自先验信息，不等于数据单独使经典参数可辨识。</p>
+<section id="高斯先验与岭回归的联系" class="level3" data-number="8.6.1">
+<h3 data-number="8.6.1" class="anchored" data-anchor-id="高斯先验与岭回归的联系"><span class="header-section-number">8.6.1</span> 高斯先验与岭回归的联系</h3>
+<p>若 <span class="math inline">\(\boldsymbol\mu_0=0\)</span>、<span class="math inline">\(\mathbf C_0=\tau^2\mathbf I_p\)</span>、<span class="math inline">\(\mathbf C_w=\sigma^2\mathbf I_N\)</span>，MAP 等价于 <span class="math display">\[
+\min_{\boldsymbol\theta}\|\mathbf x-\mathbf H\boldsymbol\theta\|^2
++\lambda\|\boldsymbol\theta\|^2,\qquad\lambda=\frac{\sigma^2}{\tau^2}.
+\]</span> 解为 <span class="math display">\[\widehat{\boldsymbol\theta}=(\mathbf H^T\mathbf H+\lambda\mathbf I_p)^{-1}\mathbf H^T\mathbf x.\]</span> 正则化项在这个概率模型下对应高斯先验；它通常引入经典偏差，同时控制估计波动。</p>
+</section>
+</section>
+<section id="lmmse只在仿射估计量中最优" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="lmmse只在仿射估计量中最优"><span class="header-section-number">8.7</span> LMMSE：只在仿射估计量中最优</h2>
+<section id="定义及推导" class="level3" data-number="8.7.1">
+<h3 data-number="8.7.1" class="anchored" data-anchor-id="定义及推导"><span class="header-section-number">8.7.1</span> 定义及推导</h3>
+<p>对具有有限二阶矩的随机参数和观测，不必假设高斯。设 <span class="math display">\[
+\boldsymbol\mu_\theta=\mathbb E\boldsymbol\theta,\quad
+\boldsymbol\mu_x=\mathbb E\mathbf x,\quad
+\mathbf C_{\theta x}=\mathbb E[(\boldsymbol\theta-\boldsymbol\mu_\theta)(\mathbf x-\boldsymbol\mu_x)^T],
+\]</span> 且 <span class="math inline">\(\mathbf C_{xx}\succ0\)</span>。考虑仿射估计 <span class="math display">\[\widehat{\boldsymbol\theta}=\boldsymbol\mu_\theta+\mathbf K(\mathbf x-\boldsymbol\mu_x).\]</span> 最优条件是误差与中心化数据正交： <span class="math display">\[
+\mathbb E[(\boldsymbol\theta-\widehat{\boldsymbol\theta})(\mathbf x-\boldsymbol\mu_x)^T]
+=\mathbf C_{\theta x}-\mathbf K\mathbf C_{xx}=0.
+\]</span> 所以 <span class="math display">\[
+\boxed{\widehat{\boldsymbol\theta}_{\mathrm{LMMSE}}
+=\boldsymbol\mu_\theta+\mathbf C_{\theta x}\mathbf C_{xx}^{-1}(\mathbf x-\boldsymbol\mu_x)},
+\]</span> <span class="math display">\[
+\boxed{\mathbf C_e=\mathbf C_{\theta\theta}-\mathbf C_{\theta x}\mathbf C_{xx}^{-1}\mathbf C_{x\theta}}.
+\]</span> 由于常数项可自由选择，这里实际包含仿射估计；工程中仍通常称“线性 MMSE”。非零均值时，若严格限制估计器不能含常数项，公式会不同。</p>
+</section>
+<section id="与-bluemmse-的区别" class="level3" data-number="8.7.2">
+<h3 data-number="8.7.2" class="anchored" data-anchor-id="与-bluemmse-的区别"><span class="header-section-number">8.7.2</span> 与 BLUE、MMSE 的区别</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>比较项</th>
+<th>BLUE</th>
+<th>LMMSE</th>
+<th>MMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>参数观念</td>
+<td>未知常量</td>
+<td>随机参数</td>
+<td>随机参数</td>
+</tr>
+<tr class="even">
+<td>主要信息</td>
+<td>观测矩阵、噪声二阶统计</td>
+<td>参数与观测的联合二阶统计</td>
+<td>联合分布或后验</td>
+</tr>
+<tr class="odd">
+<td>优化范围</td>
+<td>对所有参数无偏的线性估计</td>
+<td>所有仿射估计</td>
+<td>所有满足可积条件的数据函数</td>
+</tr>
+<tr class="even">
+<td>目标</td>
+<td>最小误差协方差</td>
+<td>最小平均平方误差</td>
+<td>最小平均平方误差</td>
+</tr>
+<tr class="odd">
+<td>关键公式</td>
+<td>GLS</td>
+<td>均值加协方差增益</td>
+<td>条件期望</td>
+</tr>
+</tbody>
+</table>
+<p>如果参数与观测<strong>联合高斯</strong>，条件均值恰好是仿射函数，所以 LMMSE = MMSE。非高斯时 LMMSE 仍可计算，但一般不等于 MMSE。</p>
+<p>LMMSE 的误差与数据正交；只有再有联合高斯等条件，才能由不相关推独立。BLUE 对每个固定参数无偏；LMMSE 一般不具备这一性质，不能把二者的最优性证明混用。</p>
+</section>
+</section>
+</section>
+<section id="sec-tools" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> 数学工具与易错点校订</h1>
+<section id="实向量求导梯度统一采用列向量" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="实向量求导梯度统一采用列向量"><span class="header-section-number">9.1</span> 实向量求导：梯度统一采用列向量</h2>
+<p>对 <span class="math inline">\(\mathbf z,\mathbf b\in\mathbb R^p\)</span>、<span class="math inline">\(\mathbf A\in\mathbb R^{p\times p}\)</span>， <span class="math display">\[
+\nabla_{\mathbf z}(\mathbf b^T\mathbf z)=\mathbf b,\qquad
+\nabla_{\mathbf z}(\mathbf z^T\mathbf A\mathbf z)=(\mathbf A+\mathbf A^T)\mathbf z.
+\]</span> 若 <span class="math inline">\(\mathbf A\)</span> 对称，后一式为 <span class="math inline">\(2\mathbf A\mathbf z\)</span>。因此 <span class="math display">\[
+\nabla_{\boldsymbol\theta}(\mathbf x-\mathbf H\boldsymbol\theta)^T\mathbf W(\mathbf x-\mathbf H\boldsymbol\theta)
+=-2\mathbf H^T\mathbf W(\mathbf x-\mathbf H\boldsymbol\theta)
+\]</span> 适用于对称权矩阵 <span class="math inline">\(\mathbf W\)</span>。非对称情形先取对称部分，不能直接照抄。</p>
+<p><strong>快速维数检查</strong>：<span class="math inline">\(\mathbf H^T\mathbf W(\mathbf x-\mathbf H\boldsymbol\theta)\)</span> 为 <span class="math inline">\(p\times1\)</span>，与参数梯度一致；约束梯度 <span class="math inline">\(\mathbf A^T\boldsymbol\lambda\)</span> 也必须是 <span class="math inline">\(p\times1\)</span>。</p>
+</section>
+<section id="正定半正定与-gram-矩阵" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="正定半正定与-gram-矩阵"><span class="header-section-number">9.2</span> 正定、半正定与 Gram 矩阵</h2>
+<p>以下针对实对称矩阵；复数情形使用 Hermitian 矩阵与 <span class="math inline">\(^H\)</span>。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>性质</th>
+<th>半正定 <span class="math inline">\(\mathbf A\succeq0\)</span></th>
+<th>正定 <span class="math inline">\(\mathbf A\succ0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>二次型</td>
+<td><span class="math inline">\(\mathbf z^T\mathbf A\mathbf z\ge0\)</span></td>
+<td>非零 <span class="math inline">\(\mathbf z\)</span> 时严格大于零</td>
+</tr>
+<tr class="even">
+<td>特征值</td>
+<td>全部 <span class="math inline">\(\lambda_i\ge0\)</span></td>
+<td>全部 <span class="math inline">\(\lambda_i&gt;0\)</span></td>
+</tr>
+<tr class="odd">
+<td>可逆性</td>
+<td>可能奇异</td>
+<td>一定可逆</td>
+</tr>
+<tr class="even">
+<td>对角元</td>
+<td>非负</td>
+<td>严格正，但仅此不能反推正定</td>
+</tr>
+<tr class="odd">
+<td>分解</td>
+<td>存在 <span class="math inline">\(\mathbf B\)</span> 使 <span class="math inline">\(\mathbf A=\mathbf B^T\mathbf B\)</span></td>
+<td>可取可逆方阵 <span class="math inline">\(\mathbf B\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>对任意 <span class="math inline">\(\mathbf H\)</span>， <span class="math display">\[\mathbf z^T\mathbf H^T\mathbf H\mathbf z=\|\mathbf H\mathbf z\|^2\ge0.\]</span> 由此得到 <span class="math display">\[
+\boxed{\mathbf H^T\mathbf H\succ0
+\iff\mathbf H^T\mathbf H\text{ 可逆}
+\iff\ker\mathbf H=\{0\}
+\iff\operatorname{rank}\mathbf H=p}.
+\]</span> 对 <span class="math inline">\(\mathbf C\succ0\)</span>，同理 <span class="math inline">\(\mathbf H^T\mathbf C^{-1}\mathbf H\)</span> 正定当且仅当 <span class="math inline">\(\mathbf H\)</span> 满列秩。</p>
+<p><strong>注意</strong>：一般对称矩阵“行列式为正”不保证正定；如 <span class="math inline">\(\operatorname{diag}(-1,-1)\)</span>。<span class="math inline">\(\mathbf H^T\mathbf H\)</span> 的可逆性足以推出正定，是因为它已经半正定。</p>
+</section>
+<section id="常用概率恒等式" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="常用概率恒等式"><span class="header-section-number">9.3</span> 常用概率恒等式</h2>
+<p><span class="math display">\[
+\mathbb E[\mathbf B\mathbf x+\mathbf c]=\mathbf B\boldsymbol\mu_x+\mathbf c,\qquad
+\operatorname{Cov}(\mathbf B\mathbf x+\mathbf c)=\mathbf B\mathbf C_x\mathbf B^T.
+\]</span> <span class="math display">\[
+\mathbb E[\mathbb E(U\mid T)]=\mathbb EU,\qquad
+\operatorname{Var}(U)=\mathbb E[\operatorname{Var}(U\mid T)]+\operatorname{Var}(\mathbb E[U\mid T]).
+\]</span> 若 <span class="math inline">\(Z\sim\mathcal N(0,v)\)</span>，则 <span class="math display">\[\mathbb EZ^2=v,\quad\mathbb EZ^3=0,\quad\mathbb EZ^4=3v^2.\]</span> 对 <span class="math inline">\(Y=A+Z\)</span> 展开二次和四次幂，即可推导前述 <span class="math inline">\(\operatorname{Var}(Y^2)=4A^2v+2v^2\)</span>。</p>
+</section>
+<section id="原稿主要修订对照" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="原稿主要修订对照"><span class="header-section-number">9.4</span> 原稿主要修订对照</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>原稿的记录或潜在误读</th>
+<th>修订后的表述</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>样本数趋于无穷即等于整个信号分析</td>
+<td>有限维分布描述过程；波形重建需额外条件</td>
+<td><a href="#sec-process">随机过程</a></td>
+</tr>
+<tr class="even">
+<td>WSS 二阶矩积分写 <span class="math inline">\(X^2\)</span>，同时讨论复数</td>
+<td>统一写 <span class="math inline">\(|X|^2\)</span></td>
+<td><a href="#sec-process">随机过程</a></td>
+</tr>
+<tr class="odd">
+<td>遍历性中 <span class="math inline">\(P(|\overline X_N-\mu|&lt;\varepsilon)\to0\)</span></td>
+<td>该概率应趋于 <span class="math inline">\(1\)</span>，或把事件改为 <span class="math inline">\(&gt;\varepsilon\)</span></td>
+<td><a href="#sec-process">随机过程</a></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbb E[g(X)]=\int xg(x)f(x)\,dx\)</span></td>
+<td>删除多余的 <span class="math inline">\(x\)</span></td>
+<td><a href="#sec-process">随机过程</a></td>
+</tr>
+<tr class="odd">
+<td>相关函数时延约定与谱变换符号混用</td>
+<td>统一为 <span class="math inline">\(\mathbb E[X(t+\tau)X^*(t)]\)</span> 配 <span class="math inline">\(e^{-j\omega\tau}\)</span></td>
+<td><a href="#sec-process">随机过程</a></td>
+</tr>
+<tr class="even">
+<td>任意均匀采样带限白噪声即离散白噪声</td>
+<td>需检查采样时延是否落在相关函数零点</td>
+<td><a href="#sec-process">随机过程</a></td>
+</tr>
+<tr class="odd">
+<td>联合高斯只需均值和通常协方差，未区分复数</td>
+<td>实高斯成立；一般复高斯还需伪协方差</td>
+<td><a href="#sec-process">随机过程</a></td>
+</tr>
+<tr class="even">
+<td>Fisher 信息矩阵每项都应为正</td>
+<td>矩阵半正定；非对角项可正可负</td>
+<td><a href="#sec-crlb">CRLB</a></td>
+</tr>
+<tr class="odd">
+<td>直线模型给出两个不一致的逆矩阵</td>
+<td>统一为经求逆验证的矩阵</td>
+<td><a href="#sec-crlb">CRLB</a></td>
+</tr>
+<tr class="even">
+<td>大样本截距与斜率耦合相对消失</td>
+<td>原参数化相关系数趋于 <span class="math inline">\(-\sqrt3/2\)</span>；中心化可解耦</td>
+<td><a href="#sec-crlb">CRLB</a></td>
+</tr>
+<tr class="odd">
+<td>只写平方幅度的一阶近似方差</td>
+<td>补精确方差、偏差、无偏修正及 Delta 失效点</td>
+<td><a href="#sec-crlb">CRLB</a></td>
+</tr>
+<tr class="even">
+<td>“不存在有效估计量，MVUE 存在”没有明确目标</td>
+<td>用估计 <span class="math inline">\(A^2\)</span> 的完整例子说明</td>
+<td><a href="#sec-rbls">RBLS</a></td>
+</tr>
+<tr class="odd">
+<td>Fourier 正交求和未写频率与边界条件</td>
+<td>补单位根求和、直流和 Nyquist 例外</td>
+<td><a href="#sec-linear">线性模型</a></td>
+</tr>
+<tr class="even">
+<td>有色噪声、已知偏置例子连等混乱</td>
+<td>统一为先减偏置，再 GLS</td>
+<td><a href="#sec-linear">线性模型</a></td>
+</tr>
+<tr class="odd">
+<td>用奇异密度中的冲激直接作商</td>
+<td>用条件分布与因子分解避免非法密度操作</td>
+<td><a href="#sec-process">随机过程</a>、<a href="#sec-rbls">RBLS</a></td>
+</tr>
+<tr class="even">
+<td>相邻和是否充分未完成</td>
+<td>已知方差高斯均值模型中需区分 <span class="math inline">\(N\)</span> 奇偶</td>
+<td><a href="#sec-rbls">RBLS</a></td>
+</tr>
+<tr class="odd">
+<td>RBLS、MLE、贝叶斯估计只有标题</td>
+<td>补定义、条件、推导、例题和方法区别</td>
+<td>对应各章</td>
+</tr>
+<tr class="even">
+<td>BLUE 唯一性未证明</td>
+<td>用可行扰动与正定二次型证明</td>
+<td><a href="#sec-blue">BLUE</a></td>
+</tr>
+<tr class="odd">
+<td>约束 LS 末式缺向量项、含未知真参数</td>
+<td>改为无约束估计加可计算的约束修正</td>
+<td><a href="#sec-ls">最小二乘</a></td>
+</tr>
+<tr class="even">
+<td>NLS 求导后“再做 MLE”</td>
+<td>NLS 是优化准则；指定高斯噪声后才等价于 MLE</td>
+<td><a href="#sec-ls">最小二乘</a></td>
+</tr>
+<tr class="odd">
+<td>正弦重新参数化正负号不配套</td>
+<td>正弦列为正时取 <span class="math inline">\(\alpha_2=-A\sin\phi\)</span></td>
+<td><a href="#sec-ls">最小二乘</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="sec-review" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> 考前公式速查与解题路线</h1>
+<section id="常用公式速查" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="常用公式速查"><span class="header-section-number">10.1</span> 常用公式速查</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>问题</th>
+<th>公式</th>
+<th>必须检查的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>WSS 均值与相关</td>
+<td><span class="math inline">\(\mu_X\)</span> 常数，<span class="math inline">\(R_X(t_1,t_2)=R_X(t_1-t_2)\)</span></td>
+<td>二阶矩有限</td>
+</tr>
+<tr class="even">
+<td>离散 PSD</td>
+<td><span class="math inline">\(S_X(e^{j\Omega})=\sum_kR_X[k]e^{-j\Omega k}\)</span></td>
+<td>相关约定、收敛或广义谱意义</td>
+</tr>
+<tr class="odd">
+<td>离散总功率</td>
+<td><span class="math inline">\(R_X[0]=(2\pi)^{-1}\int_{-\pi}^{\pi}S_X\,d\Omega\)</span></td>
+<td>不漏 <span class="math inline">\(1/(2\pi)\)</span></td>
+</tr>
+<tr class="even">
+<td>LTI 输出谱</td>
+<td><span class="math inline">\(S_Y=|H|^2S_X\)</span></td>
+<td>WSS 输入、输出二阶矩存在</td>
+</tr>
+<tr class="odd">
+<td>MSE 分解</td>
+<td><span class="math inline">\(\operatorname{MSE}=\operatorname{Var}+b^2\)</span></td>
+<td>方差/偏差按同一参数模型定义</td>
+</tr>
+<tr class="even">
+<td>标量 CRLB</td>
+<td><span class="math inline">\(\operatorname{Var}(\widehat\theta)\ge1/\mathcal I(\theta)\)</span></td>
+<td>正则、无偏、<span class="math inline">\(0&lt;\mathcal I&lt;\infty\)</span></td>
+</tr>
+<tr class="odd">
+<td>函数参数 CRLB</td>
+<td><span class="math inline">\(\operatorname{Var}(\widehat g)\ge(g')^2/\mathcal I\)</span></td>
+<td>对 <span class="math inline">\(g(\theta)\)</span> 无偏</td>
+</tr>
+<tr class="even">
+<td>向量 CRLB</td>
+<td><span class="math inline">\(\operatorname{Cov}(\widehat{\boldsymbol\theta})\succeq\mathbf{\mathcal I}^{-1}\)</span></td>
+<td>正则、无偏、信息矩阵可逆</td>
+</tr>
+<tr class="odd">
+<td>高斯线性信息</td>
+<td><span class="math inline">\(\mathbf{\mathcal I}=\mathbf H^T\mathbf C^{-1}\mathbf H\)</span></td>
+<td><span class="math inline">\(\mathbf C\)</span> 已知且不依赖参数</td>
+</tr>
+<tr class="even">
+<td>GLS / BLUE</td>
+<td><span class="math inline">\((\mathbf H^T\mathbf C^{-1}\mathbf H)^{-1}\mathbf H^T\mathbf C^{-1}\mathbf x\)</span></td>
+<td>满列秩、<span class="math inline">\(\mathbf C\succ0\)</span>；已知偏置先减去</td>
+</tr>
+<tr class="odd">
+<td>Rao–Blackwell</td>
+<td><span class="math inline">\(\widetilde U=\mathbb E[U\mid T]\)</span></td>
+<td><span class="math inline">\(U\)</span> 无偏有限方差，<span class="math inline">\(T\)</span> 充分</td>
+</tr>
+<tr class="even">
+<td>Lehmann–Scheffé</td>
+<td>完全充分统计量的无偏函数为 UMVU</td>
+<td>充分性和完全性缺一不可</td>
+</tr>
+<tr class="odd">
+<td>OLS</td>
+<td><span class="math inline">\((\mathbf H^T\mathbf H)^{-1}\mathbf H^T\mathbf x\)</span></td>
+<td>满列秩；无需密度假设</td>
+</tr>
+<tr class="even">
+<td>约束 LS</td>
+<td><span class="math inline">\(\widehat\theta_c=\widehat\theta_0-\mathbf G^{-1}\mathbf A^T(\mathbf A\mathbf G^{-1}\mathbf A^T)^{-1}(\mathbf A\widehat\theta_0-\mathbf b)\)</span></td>
+<td>此行 <span class="math inline">\(\theta\)</span> 表示向量；<span class="math inline">\(\mathbf G\succ0\)</span>、<span class="math inline">\(\mathbf A\)</span> 满行秩</td>
+</tr>
+<tr class="odd">
+<td>NLS 驻点</td>
+<td><span class="math inline">\(\mathbf J_s^T(\mathbf x-\mathbf s)=0\)</span></td>
+<td>只是一阶必要条件</td>
+</tr>
+<tr class="even">
+<td>MLE</td>
+<td><span class="math inline">\(\arg\max_\theta p(\mathbf x;\theta)\)</span></td>
+<td>检查边界与全局最大值</td>
+</tr>
+<tr class="odd">
+<td>MMSE</td>
+<td><span class="math inline">\(\mathbb E[\boldsymbol\theta\mid\mathbf x]\)</span></td>
+<td>随机参数、平方误差损失</td>
+</tr>
+<tr class="even">
+<td>MAP</td>
+<td><span class="math inline">\(\arg\max_\theta[\log p(\mathbf x\mid\theta)+\log p(\theta)]\)</span></td>
+<td>先验与参数空间必须明确</td>
+</tr>
+<tr class="odd">
+<td>LMMSE</td>
+<td><span class="math inline">\(\boldsymbol\mu_\theta+\mathbf C_{\theta x}\mathbf C_{xx}^{-1}(\mathbf x-\boldsymbol\mu_x)\)</span></td>
+<td>有限二阶矩、<span class="math inline">\(\mathbf C_{xx}\succ0\)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="按题目选择方法" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="按题目选择方法"><span class="header-section-number">10.2</span> 按题目选择方法</h2>
+<p><strong>问“估计能多准”</strong>：先检查是否是经典无偏估计问题，再检查 CRLB 正则条件。若有多个未知参数，写整个信息矩阵再求逆；若已有估计量，计算实际协方差与下界比较。</p>
+<p><strong>问“找 MVUE”</strong>：先尝试把得分写成 <span class="math inline">\(\mathcal I(\widehat\theta-\theta)\)</span>。若无法找到有效估计量，再检查完全充分统计量，用 RBLS；不能把“没有达到下界”当成题目无解。</p>
+<p><strong>问“线性无偏估计最优权重”</strong>：写 <span class="math inline">\(\mathbf a^T\mathbf h=1\)</span> 或 <span class="math inline">\(\mathbf K\mathbf H=\mathbf I\)</span>，最小化二次型。证明唯一性时明确正定性。</p>
+<p><strong>问“拟合模型”</strong>：先判断对未知参数是否线性，是否可重新参数化，是否有等式约束；再选 OLS、WLS、约束 LS 或 NLS。只有在对应高斯假设下，才能顺便宣称它是 MLE。</p>
+<p><strong>给了先验</strong>：先写后验，再看损失。平方损失求后验均值；MAP 求后验众数。只有二阶统计而没有完整分布时，可以求 LMMSE，但一般不能确定真正的 MMSE。</p>
+</section>
+<section id="自测题" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="自测题"><span class="header-section-number">10.3</span> 自测题</h2>
+<p>建议先遮住答案，用纸笔完成；这些题检查笔记中的关键环节，不声称对应教师命题频率。</p>
+<ol type="1">
+<li>令 <span class="math inline">\(X[n]=U\)</span>，<span class="math inline">\(\mathbb EU=0\)</span>、<span class="math inline">\(\operatorname{Var}(U)=1\)</span>。它是否 WSS？是否均方均值遍历？</li>
+<li>令 <span class="math inline">\(X(t)=Ze^{j3t}\)</span>，<span class="math inline">\(\mathbb EZ=0\)</span>、<span class="math inline">\(\mathbb E|Z|^2=2\)</span>。写出本稿约定下的 <span class="math inline">\(R_X(\tau)\)</span> 和 <span class="math inline">\(S_X(\omega)\)</span>。</li>
+<li>两个相互独立的观测 <span class="math inline">\(x_1=A+w_1\)</span>、<span class="math inline">\(x_2=A+w_2\)</span>，噪声方差分别为 <span class="math inline">\(1\)</span>、<span class="math inline">\(4\)</span>。求 BLUE 权重和方差。</li>
+<li><span class="math inline">\(\widehat A\sim\mathcal N(A,\sigma^2/N)\)</span>，<span class="math inline">\(\sigma^2\)</span> 已知。给出 <span class="math inline">\(A^2\)</span> 的无偏估计及精确方差，说明为何不达到 CRLB。</li>
+<li>三个 i.i.d. <span class="math inline">\(\mathcal N(A,1)\)</span> 样本，只保存 <span class="math inline">\(x_1+x_2\)</span>、<span class="math inline">\(x_2+x_3\)</span>，对 <span class="math inline">\(A\)</span> 是否充分？四个样本保存全部相邻和呢？</li>
+<li>对 <span class="math inline">\(N=3\)</span>、<span class="math inline">\(\sigma^2=1\)</span> 的直线模型 <span class="math inline">\(x[n]=A+Bn+w[n]\)</span>，求信息矩阵及逆矩阵。</li>
+<li>最小化 <span class="math inline">\((x_1-\theta_1)^2+(x_2-\theta_2)^2\)</span>，约束 <span class="math inline">\(\theta_1+\theta_2=1\)</span>，给出闭式解。</li>
+<li>已知 <span class="math inline">\(f_0\)</span> 时拟合 <span class="math inline">\(A\cos(2\pi f_0n+\phi)\)</span>，若正弦列取正号，应如何定义两个线性系数，如何恢复相位？</li>
+<li>对 <span class="math inline">\(N\)</span> 个 i.i.d. <span class="math inline">\(\mathcal N(A,\sigma^2)\)</span> 样本，二参数均未知。噪声方差的 MLE 是否无偏？</li>
+<li>先验 <span class="math inline">\(A\sim\mathcal N(0,1)\)</span>，<span class="math inline">\(N=4\)</span>、独立噪声方差 <span class="math inline">\(4\)</span>，观测均值 <span class="math inline">\(2.5\)</span>。求后验均值、后验方差，并比较 MLE。</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">注记</span>自测答案与关键理由
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p>WSS，相关函数恒为 <span class="math inline">\(1\)</span>；不均值遍历，因为平均仍为 <span class="math inline">\(U\)</span>，均方误差恒为 <span class="math inline">\(1\)</span>。</p></li>
+<li><p><span class="math inline">\(R_X(\tau)=2e^{j3\tau}\)</span>，<span class="math inline">\(S_X(\omega)=4\pi\delta(\omega-3)\)</span>。</p></li>
+<li><p>权重为 <span class="math inline">\(a_1=4/5\)</span>、<span class="math inline">\(a_2=1/5\)</span>；方差为 <span class="math inline">\(4/5\)</span>。由逆方差加权得到，不是噪声大的样本权重大。</p></li>
+<li><p><span class="math inline">\(\widehat A^2-\sigma^2/N\)</span>；方差 <span class="math inline">\(4A^2\sigma^2/N+2\sigma^4/N^2\)</span>。函数 CRLB 只有第一项；完全充分性仍保证它是 UMVU。</p></li>
+<li><p>三个样本时不充分；四个样本时充分，因为可由第一个和第三个相邻和恢复总和。结论依赖已知方差的高斯均值模型。</p></li>
+<li><p><span class="math inline">\(\mathbf{\mathcal I}=\begin{bmatrix}3&amp;3\\3&amp;5\end{bmatrix}\)</span>，<span class="math inline">\(\mathbf{\mathcal I}^{-1}=\begin{bmatrix}5/6&amp;-1/2\\-1/2&amp;1/2\end{bmatrix}\)</span>。</p></li>
+<li><p><span class="math inline">\(\widehat\theta_1=x_1-(x_1+x_2-1)/2\)</span>，<span class="math inline">\(\widehat\theta_2=x_2-(x_1+x_2-1)/2\)</span>。</p></li>
+<li><p><span class="math inline">\(\alpha_1=A\cos\phi\)</span>、<span class="math inline">\(\alpha_2=-A\sin\phi\)</span>；<span class="math inline">\(\widehat\phi=\operatorname{atan2}(-\widehat\alpha_2,\widehat\alpha_1)\)</span>。零幅度下相位无定义。</p></li>
+<li><p><span class="math inline">\(\widehat\sigma^2_{\mathrm{ML}}=N^{-1}\sum_n(x[n]-\overline x)^2\)</span>，期望为 <span class="math inline">\((N-1)\sigma^2/N\)</span>，有偏；无偏修正分母为 <span class="math inline">\(N-1\)</span>。</p></li>
+<li><p>后验为 <span class="math inline">\(\mathcal N(1.25,0.5)\)</span>，所以 MMSE 与 MAP 都为 <span class="math inline">\(1.25\)</span>；MLE 为 <span class="math inline">\(2.5\)</span>。</p></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-references" class="level1 unnumbered">
+<h1 class="unnumbered">参考资料与使用边界</h1>
+<p>本稿以原始课程笔记为组织依据，公式推导、例题和纠错说明均重新编排。以下为核对定义和定理条件的公开一手课程资料，可按主题查阅；它们不替代本课程教师的大纲。</p>
+<ol type="1">
+<li>Alan V. Oppenheim 与 George C. Verghese，MIT 6.011，<em>Signals, Systems and Inference</em>，第 8–11 章。核对随机过程、WSS、PSD、LTI 谱关系和 MMSE 的基本定义。<a href="https://ocw.mit.edu/courses/6-011-introduction-to-communication-control-and-signal-processing-spring-2010/a6bddaee5966f6e73450e6fe79ab0566_MIT6_011S10_notes.pdf">完整讲义</a>。</li>
+<li>Peter Kempthorne，MIT 18.655，Lecture 13，<em>Unbiased Estimation and Risk Inequalities</em>。核对正则条件、Fisher 信息与信息不等式。<a href="https://ocw.mit.edu/courses/18-655-mathematical-statistics-spring-2016/9e3152248b9f79ea4d5cfaae9f31c21b_MIT18_655S16_LecNote13.pdf">讲义</a>。</li>
+<li>Peter Kempthorne，MIT 18.655，Lecture 6，<em>Sufficiency</em>。核对充分性与数据缩减的定义。<a href="https://ocw.mit.edu/courses/18-655-mathematical-statistics-spring-2016/bbbca14a2009e47add8c7ea2a49daa41_MIT18_655S16_LecNote6.pdf">讲义</a>。</li>
+<li>Peter Kempthorne，MIT 18.655，Lecture 9，<em>Methods of Estimation</em>。核对最小二乘、GLS、Gauss–Markov 定理与最大似然方法。<a href="https://ocw.mit.edu/courses/18-655-mathematical-statistics-spring-2016/6006b0a6421c1b9a0223f32ebae9d39e_MIT18_655S16_LecNote9.pdf">讲义</a>。</li>
+<li>Peter Kempthorne，MIT 18.655，Lecture 11，<em>Bayes Procedures</em>。核对损失函数与 Bayes 估计的关系。<a href="https://ocw.mit.edu/courses/18-655-mathematical-statistics-spring-2016/26c63735564a35de8aa1e4e5575bb68e_MIT18_655S16_LecNote11.pdf">讲义</a>。</li>
+<li>Stephen Boyd，Stanford EE263，Lecture 6，<em>Least-Squares</em>。核对正交投影、正规方程与 BLUE 的基本关系。<a href="https://see.stanford.edu/materials/lsoeldsee263/transcripts/IntroToLinearDynamicalSystems-Lecture06.html">课程讲解</a>。</li>
+<li>Stephen Boyd，Stanford EE363，Lecture 7，<em>Estimation</em>。核对高斯向量、退化情形、MMSE 及线性高斯估计。该资料某些“BLUE”用语与本稿的经典确定参数定义不同；本稿已将随机参数的仿射 MMSE 明确记作 LMMSE。<a href="https://ee363.stanford.edu/archive/lectures/estim.pdf">讲义</a>。</li>
+<li>Anuran Makur，MIT 6.437，<em>Recitation Notes</em>，其中 Bayesian Estimation Theory 与 Sufficient Statistics 部分。核对损失准则、充分统计量、完全性与 Lehmann–Scheffé 方法。<a href="https://www.cs.purdue.edu/homes/amakur/docs/6.437%20Recitation%20Notes%20Anuran%20Makur.pdf">作者提供的讲义</a>。</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lzoi-zjx\.github\.io\/Seme2627\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"可滚动的代码","output":"可滚动的输出"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
