@@ -26,4 +26,4 @@ title: "2026–2027 学期笔记"
 
 ### [随机信号分析](stasig/ssnote.qmd)
 
-随机过程、宽平稳与二阶统计。
+随机过程、宽平稳与二阶统计。[统计信号处理笔记-rev](stasig/ssnote-rev.qmd) · [练习题集](stasig/ex.qmd)

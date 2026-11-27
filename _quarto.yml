@@ -8,6 +8,8 @@ project:
     - miwavremos/Untitled-2.qmd
     - Quantinfo/Untitled-2.qmd
     - stasig/ssnote.qmd
+    - stasig/ssnote-rev.qmd
+    - stasig/ex.qmd
 
 lang: zh
 
@@ -33,8 +35,14 @@ website:
         text: 微波遥感
       - href: Quantinfo/Untitled-2.qmd
         text: 量子信息学
-      - href: stasig/ssnote.qmd
-        text: 随机信号分析
+      - text: 随机信号分析
+        menu:
+          - href: stasig/ssnote.qmd
+            text: 笔记
+          - href: stasig/ssnote-rev.qmd
+            text: 统计信号处理笔记-rev
+          - href: stasig/ex.qmd
+            text: 练习题集
 
 format:
   html:
