@@ -218,6 +218,14 @@ window.Quarto = {
   <li><a href="#一般形式" id="toc-一般形式" class="nav-link" data-scroll-target="#一般形式">一般形式</a></li>
   <li><a href="#eg-example" id="toc-eg-example" class="nav-link" data-scroll-target="#eg-example">eg example</a></li>
   </ul></li>
+  <li><a href="#rbls定理" id="toc-rbls定理" class="nav-link" data-scroll-target="#rbls定理">RBLS定理</a></li>
+  <li><a href="#blue" id="toc-blue" class="nav-link" data-scroll-target="#blue">BLUE</a></li>
+  </ul></li>
+  <li><a href="#セッション２" id="toc-セッション２" class="nav-link" data-scroll-target="#セッション２">セッション２</a>
+  <ul class="collapse">
+  <li><a href="#mle" id="toc-mle" class="nav-link" data-scroll-target="#mle">MLE</a></li>
+  <li><a href="#最小二乘" id="toc-最小二乘" class="nav-link" data-scroll-target="#最小二乘">最小二乘</a></li>
+  <li><a href="#贝叶斯估计" id="toc-贝叶斯估计" class="nav-link" data-scroll-target="#贝叶斯估计">贝叶斯估计</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -701,9 +709,45 @@ f(\hat{A}) \approx f(A) + f'(A)(\hat{A} - A) = A^2 + 2A(\hat{A} - A)
 \]</span></p>
 <p>与A无关，是充分统计量</p>
 <p>fisher 定理 若pdf可以进行分解 <span class="math inline">\(p(x;\theta)=g(T(x),\theta)h(x)\)</span> ,则 <span class="math inline">\(T(x)\)</span> 是充分统计量</p>
-
-
 </section>
+</section>
+<section id="rbls定理" class="level2">
+<h2 class="anchored" data-anchor-id="rbls定理">RBLS定理</h2>
+</section>
+<section id="blue" class="level2">
+<h2 class="anchored" data-anchor-id="blue">BLUE</h2>
+<p><span class="math inline">\(\hat{\theta}=\sum a_n x[n]\)</span> <span class="math inline">\(Var(\hat{\theta})=a^TC_xa\)</span> <span class="math inline">\(s\in \{s|a^Ts=1\}\)</span> <span class="math inline">\(\mathbb{E}(\theta)=\theta\)</span> show that <span class="math inline">\(a_{opt}\)</span> unique</p>
+</section>
+</section>
+<section id="セッション２" class="level1">
+<h1>セッション２</h1>
+<section id="mle" class="level2">
+<h2 class="anchored" data-anchor-id="mle">MLE</h2>
+</section>
+<section id="最小二乘" class="level2">
+<h2 class="anchored" data-anchor-id="最小二乘">最小二乘</h2>
+<p>つつく</p>
+<p>constrain : <span class="math inline">\(\theta s[n]=s[n;\theta]\)</span> such that <span class="math inline">\(min J(\theta}=\sum_n (x[n]-s[n])^2= (\vec{x}-\vec{s})^T(\vec{x}-\vec{s})\)</span> <span class="math inline">\(\vec{s}=H\theta\)</span> linear <span class="math inline">\(\frac{\partial J(\vec{\theta})}{\partial \theta}\)</span></p>
+<p><span class="math inline">\(A\vec{\theta}=\vec{b}, A=[a_1^T,a_2,...,a_n]^T\)</span></p>
+<p><span class="math display">\[
+J_c(\theta)= \sum (x[n]-s[n])^2 + \sum_{i=1}^n \lambda_i(a_i \theta -b_i)
+\]</span></p>
+<p>let <span class="math inline">\(\vec{\lambda}=[\lambda_1,...,\lambda_r]\)</span></p>
+<p><span class="math inline">\(J_c=(\vec{x}-\vec{s})^T(\vec{x}-\vec{s})+\vec{\lambda}^T(A\theta-b)\)</span></p>
+<p>$=-2H<sup>T+2H</sup>TH+A^T =(H<sup>TH)</sup>{-1}H<sup>T-(H</sup>TH)<sup>{-1}A</sup>T $</p>
+<p>then we have</p>
+<p><span class="math inline">\(\hat{\theta_c}=(H^TH)^{-1}-(H^TH)^{-1}A^T(A(H^TH)^{-1}A^T)^{-1}(A\vec{\theta}-b)\)</span></p>
+<p>if s not linear, i.e.&nbsp;<span class="math inline">\(s(\theta)\neq H\theta\)</span></p>
+<p>still div to <span class="math inline">\(J(\theta)\)</span></p>
+<p><span class="math inline">\(\frac{\vec{s}}{\vec{\theta}}\)</span> Jacobi Matrix</p>
+<p>we have <span class="math inline">\(\frac{\vec{s}}{\vec{\theta}}^T(\vec{x}-\vec{s(\theta)})=0\)</span> then we do the MLE</p>
+<p>for some situatuon we can find <span class="math inline">\(h\)</span> for <span class="math inline">\(\theta =h(\alpha)\)</span> such that <span class="math inline">\(H h\)</span> linear</p>
+<p><span class="math inline">\(s[n;\theta]=A\cos(2\pi f_0n+\varphi)\)</span> and let <span class="math inline">\(\alpha_1=A\cos \varphi \alpha_2=A\sin \varphi\)</span> <span class="math inline">\(\hat{\theta}=(\hat{A},\hat{\varphi})\)</span></p>
+</section>
+<section id="贝叶斯估计" class="level2">
+<h2 class="anchored" data-anchor-id="贝叶斯估计">贝叶斯估计</h2>
+
+
 </section>
 </section>
 

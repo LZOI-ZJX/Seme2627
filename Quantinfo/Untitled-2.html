@@ -235,6 +235,21 @@ window.Quarto = {
   <li><a href="#三-约化密度算子与偏迹揭示纠缠的代数指纹" id="toc-三-约化密度算子与偏迹揭示纠缠的代数指纹" class="nav-link" data-scroll-target="#三-约化密度算子与偏迹揭示纠缠的代数指纹">三、 约化密度算子与偏迹：揭示纠缠的代数指纹</a></li>
   <li><a href="#四-核心物理应用严格证明隐形传态不超光速" id="toc-四-核心物理应用严格证明隐形传态不超光速" class="nav-link" data-scroll-target="#四-核心物理应用严格证明隐形传态不超光速">四、 核心物理应用：严格证明隐形传态不超光速</a></li>
   </ul></li>
+  <li><a href="#section-8" id="toc-section-8" class="nav-link" data-scroll-target="#section-8">5</a>
+  <ul class="collapse">
+  <li><a href="#导言计算是物理过程与量子算法鸟瞰4.1" id="toc-导言计算是物理过程与量子算法鸟瞰4.1" class="nav-link" data-scroll-target="#导言计算是物理过程与量子算法鸟瞰4.1">导言：计算是物理过程与量子算法鸟瞰（§4.1）</a></li>
+  <li><a href="#一-单比特门与分解定理构造受控操作的钥匙4.2" id="toc-一-单比特门与分解定理构造受控操作的钥匙4.2" class="nav-link" data-scroll-target="#一-单比特门与分解定理构造受控操作的钥匙4.2">一、 单比特门与分解定理：构造受控操作的钥匙（§4.2）</a></li>
+  <li><a href="#二-受控操作与线路中的测量原理4.3-4.4" id="toc-二-受控操作与线路中的测量原理4.3-4.4" class="nav-link" data-scroll-target="#二-受控操作与线路中的测量原理4.3-4.4">二、 受控操作与线路中的测量原理（§4.3 – §4.4）</a></li>
+  <li><a href="#三-通用量子门三级构造与离散逼近4.5" id="toc-三-通用量子门三级构造与离散逼近4.5" class="nav-link" data-scroll-target="#三-通用量子门三级构造与离散逼近4.5">三、 通用量子门：三级构造与离散逼近（§4.5）</a></li>
+  <li><a href="#四-复杂度边界与量子模拟4.5.4-4.7" id="toc-四-复杂度边界与量子模拟4.5.4-4.7" class="nav-link" data-scroll-target="#四-复杂度边界与量子模拟4.5.4-4.7">四、 复杂度边界与量子模拟（§4.5.4 – §4.7）</a></li>
+  </ul></li>
+  <li><a href="#section-9" id="toc-section-9" class="nav-link" data-scroll-target="#section-9">5.1</a>
+  <ul class="collapse">
+  <li><a href="#一-从经典-dft-到量子-qft同一个变换不同的载体" id="toc-一-从经典-dft-到量子-qft同一个变换不同的载体" class="nav-link" data-scroll-target="#一-从经典-dft-到量子-qft同一个变换不同的载体">一、 从经典 DFT 到量子 QFT：同一个变换，不同的载体</a></li>
+  <li><a href="#二-核心数学枢纽二进制小数与乘积表示" id="toc-二-核心数学枢纽二进制小数与乘积表示" class="nav-link" data-scroll-target="#二-核心数学枢纽二进制小数与乘积表示">二、 核心数学枢纽：二进制小数与乘积表示</a></li>
+  <li><a href="#三-thetan2-量子线路构造与近似-qft" id="toc-三-thetan2-量子线路构造与近似-qft" class="nav-link" data-scroll-target="#三-thetan2-量子线路构造与近似-qft">三、 <span class="math inline">\(\Theta(n^2)\)</span> 量子线路构造与近似 QFT</a></li>
+  <li><a href="#四-能力边界与真正用法从算频谱到相位-to-刻度转换器" id="toc-四-能力边界与真正用法从算频谱到相位-to-刻度转换器" class="nav-link" data-scroll-target="#四-能力边界与真正用法从算频谱到相位-to-刻度转换器">四、 能力边界与真正用法：从“算频谱”到“相位 <span class="math inline">\(\to\)</span> 刻度转换器”</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -1094,6 +1109,279 @@ window.Quarto = {
 <ol start="3" type="1">
 <li><strong>结论</strong>：在收到 Alice 的 2 bit 经典通信之前，无论待传态 <span class="math inline">\(\vert{}\psi\rangle = \alpha\vert{}0\rangle + \beta\vert{}1\rangle\)</span> 是什么，Bob 手里的约化密度矩阵<strong>恒为 <span class="math inline">\(\frac{I}{2}\)</span>（完全白噪声）</strong>，不含 <span class="math inline">\(\alpha, \beta\)</span> 的任何蛛丝马迹。Bob 此时做任何测量都只能得到 50% 对 50% 的纯随机结果，信息必须等待不超光速的经典通道送达后才能恢复，相对论因果律固若金汤。</li>
 </ol>
+</section>
+</section>
+<section id="section-8" class="level1">
+<h1>5</h1>
+<p>本讲（第4章 量子线路 §4.1–§4.7）的核心逻辑是从物理实现与算法设计的角度，建立起量化量子计算代价的<strong>量子线路模型</strong>。全章围绕一条清晰的主线展开：先配齐<strong>单比特门与受控门</strong>等基础积木，接着探讨<strong>测量在线路中的灵活安放</strong>，随后通过三级构造严格证明<strong>有限离散门集的通用性</strong>，最后落脚于复杂度边界与杀手级应用<strong>量子模拟</strong>。</p>
+<hr>
+<section id="导言计算是物理过程与量子算法鸟瞰4.1" class="level3">
+<h3 class="anchored" data-anchor-id="导言计算是物理过程与量子算法鸟瞰4.1">导言：计算是物理过程与量子算法鸟瞰（§4.1）</h3>
+<ul>
+<li><p><strong>量子线路模型的意义</strong>：计算机能算什么由物理定律决定（Deutsch）。量子线路模型用离散的“门、导线、测量”构成通用语言，使我们能够用<strong>门数量</strong>与<strong>线路深度</strong>来精确衡量算法的复杂度代价。一个完整的量子线路模型包含五大要素：经典辅助资源、<span class="math inline">\(2^n\)</span> 维态空间、计算基态制备、通用量子门族以及计算基测量。</p></li>
+<li><p><strong>两大量子算法家族</strong>：迄今已知的量子加速算法主要源自两类核心技术：</p></li>
+</ul>
+<ol type="1">
+<li><p><strong>Fourier 变换类（指数级加速）</strong>：包括质因数分解、离散对数、阶查找等（可归结为一般的“隐藏子群问题”），直接威胁 RSA 等主流密码体制。</p></li>
+<li><p><strong>量子搜索类（平方级加速）</strong>：基于 Grover 搜索算法，用于在无序数据中提取统计量、加速部分 NP 问题的暴力搜索或搜索 DES 密钥。</p></li>
+</ol>
+<ul>
+<li>(注：将量子搜索与 Fourier 变换结合，即可得到快速估计解数量的<strong>量子计数</strong>算法。)</li>
+</ul>
+<hr>
+</section>
+<section id="一-单比特门与分解定理构造受控操作的钥匙4.2" class="level3">
+<h3 class="anchored" data-anchor-id="一-单比特门与分解定理构造受控操作的钥匙4.2">一、 单比特门与分解定理：构造受控操作的钥匙（§4.2）</h3>
+<p>单比特量子门在数学上对应 <span class="math inline">\(2\times 2\)</span> 酉矩阵，在几何上对应 Bloch 球面上的旋转。</p>
+<ol type="1">
+<li><strong>六个基本单比特门</strong>：</li>
+</ol>
+<ul>
+<li>除熟悉的 Pauli 门（<span class="math inline">\(X, Y, Z\)</span>）与制造均匀叠加态的 Hadamard 门（<span class="math inline">\(H = \frac{X+Z}{\sqrt{2}}\)</span>）外，本章引入了两个关键的绕 <span class="math inline">\(z\)</span> 轴相位门：</li>
+</ul>
+<p><span class="math display">\[S = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; i \end{pmatrix}, \quad T = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; e^{i\pi/4} \end{pmatrix}\]</span></p>
+<ul>
+<li>其中 <span class="math inline">\(S\)</span> 称为<strong>相位门</strong>，<span class="math inline">\(T\)</span> 称为 <strong><span class="math inline">\(\pi/8\)</span> 门</strong>，两者满足 <span class="math inline">\(S = T^2\)</span>。</li>
+</ul>
+<ol start="2" type="1">
+<li><strong>旋转算符与 Bloch 球几何</strong>：</li>
+</ol>
+<ul>
+<li><p>绕三个坐标轴的旋转算符定义为 <span class="math inline">\(R_x(\theta) \equiv e^{-i\theta X/2}\)</span>、<span class="math inline">\(R_y(\theta) \equiv e^{-i\theta Y/2}\)</span>、<span class="math inline">\(R_z(\theta) \equiv e^{-i\theta Z/2}\)</span>。</p></li>
+<li><p>推广到绕任意三维单位实向量 <span class="math inline">\(\hat{n}\)</span> 的旋转算符（其作用正是把 Bloch 球上的态矢量绕 <span class="math inline">\(\hat{n}\)</span> 轴旋转 <span class="math inline">\(\theta\)</span> 角）：</p></li>
+</ul>
+<p><span class="math display">\[R_{\hat{n}}(\theta) = \cos\frac{\theta}{2}I - i\sin\frac{\theta}{2}(\hat{n}\cdot\vec{\sigma})\]</span></p>
+<ul>
+<li>任意单比特酉算符 <span class="math inline">\(U\)</span> 都可写成“全局相位 <span class="math inline">\(+\)</span> 绕某轴旋转”的形式：<span class="math inline">\(U = e^{i\alpha}R_{\hat{n}}(\theta)\)</span>。</li>
+</ul>
+<ol start="3" type="1">
+<li><strong>Z-Y 分解与 ABC 分解（从单比特通往受控门的桥梁）</strong>：</li>
+</ol>
+<ul>
+<li><strong>定理 4.1（Z-Y 分解）</strong>：任意单比特酉算符均可分解为全局相位与三个坐标轴旋转的乘积：</li>
+</ul>
+<p><span class="math display">\[U = e^{i\alpha}R_z(\beta)R_y(\gamma)R_z(\delta)\]</span></p>
+<ul>
+<li><strong>推论 4.2（ABC 分解）</strong>：对于任意单比特酉算符 <span class="math inline">\(U\)</span>，总能找到适当的单比特酉算符 <span class="math inline">\(A, B, C\)</span>，使其满足：</li>
+</ul>
+<p><span class="math display">\[U = e^{i\alpha}AXBXC \quad \text{且} \quad ABC = I\]</span></p>
+<ul>
+<li><strong>物理巧思</strong>：因为 Pauli-<span class="math inline">\(X\)</span> 门会反转绕 <span class="math inline">\(y\)</span> 轴和 <span class="math inline">\(z\)</span> 轴的旋转角（如 <span class="math inline">\(XR_y(\theta)X = R_y(-\theta)\)</span>）。把旋转拆成“半角”放在 <span class="math inline">\(X\)</span> 门两侧：当两个 <span class="math inline">\(X\)</span> 门出现时，反转负号被抵消，半角相加恰好拼成完整的旋转 <span class="math inline">\(U\)</span>；当两个 <span class="math inline">\(X\)</span> 门不出现时，正负半角直接相互抵消，化为单位阵 <span class="math inline">\(ABC = I\)</span>。</li>
+</ul>
+<hr>
+</section>
+<section id="二-受控操作与线路中的测量原理4.3-4.4" class="level3">
+<h3 class="anchored" data-anchor-id="二-受控操作与线路中的测量原理4.3-4.4">二、 受控操作与线路中的测量原理（§4.3 – §4.4）</h3>
+<section id="受控操作的实现从单控制到多重控制4.3" class="level4">
+<h4 class="anchored" data-anchor-id="受控操作的实现从单控制到多重控制4.3">1. 受控操作的实现：从单控制到多重控制（§4.3）</h4>
+<p>量子计算需要实现经典逻辑中的“若 A 则 B”分支结构，即<strong>受控操作</strong>：</p>
+<ul>
+<li><p><strong>单比特受控-<span class="math inline">\(U\)</span> 门（沙漏结构）</strong>：</p></li>
+<li><p>目标是实现 <span class="math inline">\(\vert{}c\rangle\vert{}t\rangle \to \vert{}c\rangle U^c\vert{}t\rangle\)</span>（控制位 <span class="math inline">\(c=1\)</span> 时作用 <span class="math inline">\(U\)</span>，<span class="math inline">\(c=0\)</span> 时不动）。</p></li>
+<li><p><strong>构造方法</strong>：直接套用 ABC 分解（<span class="math inline">\(U = e^{i\alpha}AXBXC, ABC=I\)</span>）。在目标线上从左到右依次放置 <span class="math inline">\(C \to \text{CNOT} \to B \to \text{CNOT} \to A\)</span>，并在控制线上放置一个单比特对角门 <span class="math inline">\(V = \text{diag}(1, e^{i\alpha})\)</span> 来提供受控全局相位。</p></li>
+<li><p><strong>验证</strong>：当 <span class="math inline">\(c=0\)</span> 时，两个 CNOT 不触发，目标线经历 <span class="math inline">\(ABC=I\)</span> 保持不变；当 <span class="math inline">\(c=1\)</span> 时，两个 CNOT 变成 <span class="math inline">\(X\)</span> 门，目标线经历 <span class="math inline">\(AXBXC\)</span> 并乘上控制线的相位 <span class="math inline">\(e^{i\alpha}\)</span>，完美合成 <span class="math inline">\(U\)</span>。这证明了<strong>任意受控-<span class="math inline">\(U\)</span> 门只需 2 个 CNOT 门加常数个单比特门即可拼出</strong>。</p></li>
+<li><p><strong>多重控制 <span class="math inline">\(C^n(U)\)</span> 与 Toffoli 门</strong>：</p></li>
+<li><p><span class="math inline">\(C^n(U)\)</span> 要求当且仅当 <span class="math inline">\(n\)</span> 个控制位全为 <span class="math inline">\(1\)</span> 时，才对目标作用 <span class="math inline">\(U\)</span>（线路记号中实心圆代表“条件于 <span class="math inline">\(1\)</span>”，空心圆代表“条件于 <span class="math inline">\(0\)</span>”，空心圆可用 <span class="math inline">\(X\)</span> 门左右包夹实心圆转化）。</p></li>
+<li><p><strong>双控制门 <span class="math inline">\(C^2(U)\)</span> 与 Toffoli 门</strong>：取满足 <span class="math inline">\(V^2 = U\)</span> 的算符 <span class="math inline">\(V\)</span>（即 <span class="math inline">\(U\)</span> 的平方根），利用两个 CNOT 门与三个受控-<span class="math inline">\(V\)</span>/<span class="math inline">\(V^\dagger\)</span> 门即可拼出 <span class="math inline">\(C^2(U)\)</span>。令 <span class="math inline">\(U=X\)</span>，即可<strong>仅用单比特门和双比特门精确实现三比特 Toffoli 门 <span class="math inline">\(C^2(X)\)</span></strong>（这在经典可逆逻辑中是做不到的）。</p></li>
+<li><p><strong>一般 <span class="math inline">\(C^n(U)\)</span> 的展开</strong>：可引入 <span class="math inline">\(n-1\)</span> 个辅助工作比特，用一条 Toffoli 门链先算出所有控制位的乘积 <span class="math inline">\(c_1 c_2 \cdots c_n\)</span>，触发目标门后再反向运行 Toffoli 链将工作比特清零还原（若不用工作比特，也可耗费 <span class="math inline">\(O(n^2)\)</span> 个基本门直接实现）。</p></li>
+<li><p><strong>化简线路的核心恒等式</strong>：Hadamard 门是不同旋转轴之间的“换轨器”，满足 <span class="math inline">\(HXH = Z\)</span>、<span class="math inline">\(HYH = -Y\)</span>、<span class="math inline">\(HZH = X\)</span>（同理可将绕 <span class="math inline">\(z\)</span> 轴的 <span class="math inline">\(T\)</span> 门换轨为绕 <span class="math inline">\(x\)</span> 轴旋转：<span class="math inline">\(HTH = R_x(\pi/4)\)</span>）。此外，把 <span class="math inline">\(H\)</span> 门加在 CNOT 的全部导线上（即换到 <span class="math inline">\(\vert{}+\rangle, \vert{}-\rangle\)</span> 基），CNOT 的<strong>控制位与目标位角色会完全互换</strong>。</p></li>
+</ul>
+</section>
+<section id="线路中的测量原理4.4" class="level4">
+<h4 class="anchored" data-anchor-id="线路中的测量原理4.4">2. 线路中的测量原理（§4.4）</h4>
+<p>测量在线路中绝非死板的“终点站”，而是可以灵活移动、对易和嵌入的元件：</p>
+<ul>
+<li><p><strong>原理一：测量延迟原理（Deferred Measurement）</strong>：线路中间的任何测量操作，总是可以推迟到线路的最末端进行；只需将原本依赖测量结果的“经典受控门”全部替换为“量子受控门”，整个线路的物理作用严格不变。(直接推论：当被测比特恰好只作为后续门的控制位时，“先测量再经典控制”与“先量子受控再测量”可自由交换次序。)</p></li>
+<li><p><strong>原理二：隐式测量原理（Implicit Measurement）</strong>：量子线路末端任何未被测量的导线，都可以默认视为已经被测量了。因为对其他量子比特的测量绝不会改变当前比特的约化密度矩阵，所有观测统计保持一致。</p></li>
+<li><p><strong>两个高频测量模块</strong>：</p></li>
+</ul>
+<ol type="1">
+<li><p><strong>贝尔基测量</strong>：想在某组正交基下测量，只需先用酉门把该基旋转回计算基，再做常规测量；用 <strong><span class="math inline">\(\text{CNOT} + H\)</span></strong> 即可将四个贝尔态旋回计算基实现贝尔基测量。</p></li>
+<li><p><strong>算符测量（相位估计的前身）</strong>：若算符 <span class="math inline">\(U\)</span> 既是厄米又是酉的（本征值为 <span class="math inline">\(\pm 1\)</span>），可引入一个初态为 <span class="math inline">\(\vert{}0\rangle\)</span> 的辅助比特，依次经过 <span class="math inline">\(H \to \text{受控-}U \to H \to \text{测量}\)</span>，即可通过辅助比特的 <span class="math inline">\(0/1\)</span> 读出 <span class="math inline">\(U\)</span> 的本征值，并将目标态投影到对应的本征态上。</p></li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="三-通用量子门三级构造与离散逼近4.5" class="level3">
+<h3 class="anchored" data-anchor-id="三-通用量子门三级构造与离散逼近4.5">三、 通用量子门：三级构造与离散逼近（§4.5）</h3>
+<p>经典计算机仅靠与非门（或可逆的 Toffoli 门）就能搭建一切计算；量子世界同样存在一套<strong>通用门集（Universal Gate Set）</strong>，能以任意精度逼近任意规模的酉变换。教材通过三个层层递进的台阶完成了证明：</p>
+<pre><code>[任意 n 比特酉矩阵 U] 
+   │  Step 1: 高斯消元法（精确分解）
+   ▼
+[两能级酉门的乘积] 
+   │  Step 2: Gray 码搬运构造（精确分解）
+   ▼
+[任意连续单比特门 + CNOT 门] 
+   │  Step 3: 无理旋转稠密性 + Solovay-Kitaev 定理（任意精度逼近）
+   ▼
+[有限离散门集：{H, S, CNOT, T}]
+</code></pre>
+<ol type="1">
+<li><strong>第一级：两能级酉门是通用的（精确分解）</strong></li>
+</ol>
+<ul>
+<li><p><strong>两能级酉门</strong>是指仅对 <span class="math inline">\(d\)</span> 维空间中的两个基矢分量起非平凡作用、对其余分量保持恒等的酉矩阵（它是数学证明的脚手架）。</p></li>
+<li><p>模仿矩阵的高斯消元法，每用一个两能级酉门就能消去酉矩阵 <span class="math inline">\(U\)</span> 的一个非对角元，最终将 <span class="math inline">\(U\)</span> 化为单位阵 <span class="math inline">\(I\)</span>。把消元矩阵求逆倒乘回来，即可证明：<strong>任意 <span class="math inline">\(d\)</span> 维酉矩阵可精确分解为至多 <span class="math inline">\(d(d-1)/2\)</span> 个两能级酉门的乘积</strong>（对 <span class="math inline">\(n\)</span> 比特系统，<span class="math inline">\(d=2^n\)</span>，至多需要 <span class="math inline">\(2^{n-1}(2^n-1)\)</span> 个两能级门）。</p></li>
+</ul>
+<ol start="2" type="1">
+<li><strong>第二级：单比特门 + CNOT 门是通用的（精确分解）</strong></li>
+</ol>
+<ul>
+<li><p>下一步是把任意一个只耦合基态 <span class="math inline">\(\vert{}s\rangle\)</span> 与 <span class="math inline">\(\vert{}t\rangle\)</span> 的两能级门，拆解成硬件可实现的单比特门与 CNOT 门。</p></li>
+<li><p><strong>Gray 码构造</strong>：在二进制串 <span class="math inline">\(s\)</span> 和 <span class="math inline">\(t\)</span> 之间找一条 <strong>Gray 码路径</strong>（相邻两项永远只差 1 个比特位，至多 <span class="math inline">\(n+1\)</span> 步）。先用一系列受控翻转操作沿着 Gray 码把状态 <span class="math inline">\(\vert{}s\rangle\)</span> 逐步“搬运”到与 <span class="math inline">\(\vert{}t\rangle\)</span> 仅差最后 1 个比特位的相邻状态；随后对该差异位执行一次 <span class="math inline">\((n-1)\)</span> 重受控单比特门 <span class="math inline">\(C^{n-1}(\tilde{U})\)</span>；最后把前面的受控搬运操作反向执行一遍以复原其他基态。</p></li>
+<li><p>结合前两步即得：<strong>任意多比特酉变换均可由单比特门和 CNOT 门精确拼出</strong>（总门数开销为 <span class="math inline">\(O(n^2 4^n)\)</span>）。</p></li>
+</ul>
+<ol start="3" type="1">
+<li><strong>第三级：有限离散门集 <span class="math inline">\(\{H, S, \text{CNOT}, T\}\)</span> 是通用的（任意精度逼近）</strong></li>
+</ol>
+<ul>
+<li><p>实际物理硬件无法对连续参数的单比特旋转门进行容错编码，必须只用有限种固定门（如具备容错构造的 <span class="math inline">\(H, S, \text{CNOT}, T\)</span>）来逼近连续旋转。</p></li>
+<li><p><strong>近似误差理论（Box 4.1）</strong>：定义目标门 <span class="math inline">\(U\)</span> 与实际门 <span class="math inline">\(V\)</span> 之间的最坏态算子距离为 <span class="math inline">\(E(U, V) \equiv \max_{\vert{}\psi\rangle}\Vert{}(U-V)\vert{}\psi\rangle\Vert{}\)</span>。它有两个极佳性质：一是测量结果的概率偏差受其直接控制 <span class="math inline">\(\vert{}P_U - P_V\vert{} \le 2E(U,V)\)</span>；二是当 <span class="math inline">\(m\)</span> 个门串联时，<strong>总误差至多呈线性累加</strong>（而非指数放大）：</p></li>
+</ul>
+<p><span class="math display">\[E(U_m\cdots U_1, V_m\cdots V_1) \le \sum_{j=1}^m E(U_j, V_j)\]</span></p>
+<p>这意味着：要让包含 <span class="math inline">\(m\)</span> 个门的量子线路整体误差不超过 <span class="math inline">\(\epsilon\)</span>，只需把其中每个门逼近到 <strong><span class="math inline">\(\epsilon/m\)</span></strong> 的精度即可。</p>
+<ul>
+<li><p><strong><span class="math inline">\(H+T\)</span> 旋转的稠密性</strong>：<span class="math inline">\(T\)</span> 门本身是绕 <span class="math inline">\(z\)</span> 轴转 <span class="math inline">\(\pi/4\)</span>（<span class="math inline">\(R_z(\pi/4)\)</span>），用 <span class="math inline">\(H\)</span> 门换轴后得到的 <span class="math inline">\(HTH\)</span> 则是绕 <span class="math inline">\(x\)</span> 轴转 <span class="math inline">\(\pi/4\)</span>（<span class="math inline">\(R_x(\pi/4)\)</span>）。将两者相乘，合成出一个绕某轴旋转 <span class="math inline">\(\theta\)</span> 角的旋转算符，其转角满足 <span class="math inline">\(\cos\frac{\theta}{2} = \cos^2\frac{\pi}{8}\)</span>，可证该角度 <span class="math inline">\(\theta\)</span> 是 <strong><span class="math inline">\(2\pi\)</span> 的无理倍数</strong>。由鸽笼原理，将该组合算符重复作用足够多次，旋转角度就会在 <span class="math inline">\([0, 2\pi)\)</span> 圆周上<strong>处处稠密</strong>，从而以任意精度逼近任意角度的旋转。</p></li>
+<li><p><strong>Solovay-Kitaev 定理（效率保证）</strong>：如果靠盲目重复去逼近精度 <span class="math inline">\(\epsilon\)</span>，所需门数会随 <span class="math inline">\(1/\epsilon\)</span> 多项式增长；而 <strong>Solovay-Kitaev 定理</strong>证明了可以用极少量的门聪明地构造逼近：达到单门精度 <span class="math inline">\(\epsilon\)</span> 仅需 <strong><span class="math inline">\(O(\log^c(1/\epsilon))\)</span></strong> 个离散门（其中 <span class="math inline">\(c \approx 2\)</span>）。因此，模拟一个含 <span class="math inline">\(m\)</span> 个门的连续电路，总开销仅为 <span class="math inline">\(O(m\cdot\text{polylog}(m/\epsilon))\)</span>，代价几乎可以忽略不计。</p></li>
+</ul>
+<hr>
+</section>
+<section id="四-复杂度边界与量子模拟4.5.4-4.7" class="level3">
+<h3 class="anchored" data-anchor-id="四-复杂度边界与量子模拟4.5.4-4.7">四、 复杂度边界与量子模拟（§4.5.4 – §4.7）</h3>
+<ol type="1">
+<li><strong>通用不等于高效与 BQP 复杂度类（§4.5.4 – §4.5.5）</strong>：</li>
+</ol>
+<ul>
+<li><p><strong>计数下界</strong>：虽然通用门集能搭出一切酉矩阵，但通过高维空间的“球堆积”计数论证可以严格证明：绝大多数 <span class="math inline">\(n\)</span> 比特酉变换注定需要 <strong><span class="math inline">\(\Omega(2^n\log(1/\epsilon)/\log n)\)</span>（指数级数量）</strong> 的基本门才能逼近。这说明前面的 <span class="math inline">\(O(n^2 4^n)\)</span> 通用构造在量级上已接近最优，同时也宣告了“靠通用分解死算”绝不可能带来快速算法，量子算法设计必须发掘特殊的结构。</p></li>
+<li><p><strong>BQP 在复杂度版图中的位置</strong>：可以用多项式规模量子线路、在有界错误概率下高效求解的判定问题类记为 <strong>BQP</strong>，它满足包含关系：</p></li>
+</ul>
+<p><span class="math display">\[\text{BPP} \subseteq \text{BQP} \subseteq \text{PSPACE}\]</span></p>
+<p>（其中 BPP 是经典概率多项式时间类；<span class="math inline">\(\text{BQP} \subseteq \text{PSPACE}\)</span> 是因为经典计算机可以通过在每一层门之间插入完备性关系、逐条路径累加振幅的方式，用多项式空间和指数时间模拟任何量子线路）。</p>
+<ol start="2" type="1">
+<li><strong>量子模拟与 Trotter 公式（§4.7）</strong>：</li>
+</ol>
+<ul>
+<li><p><strong>物理动机</strong>：在经典计算机上模拟 <span class="math inline">\(n\)</span> 比特量子系统的时间演化 <span class="math inline">\(\vert{}\psi(t)\rangle = e^{-iHt}\vert{}\psi(0)\rangle\)</span> 需要求解 <span class="math inline">\(2^n\)</span> 个耦合微分方程，计算量指数爆炸。Feynman 提出直接用量子计算机来模拟量子物理。</p></li>
+<li><p><strong>局部哈密顿量分解</strong>：真实物理系统（如 Ising 模型、Hubbard 模型）的哈密顿量通常可以写成局部相互作用项之和：<span class="math inline">\(H = \sum_{k=1}^L H_k\)</span>，其中每一项 <span class="math inline">\(H_k\)</span> 仅作用于常数个粒子（因而单个 <span class="math inline">\(e^{-iH_k \Delta t}\)</span> 极易用少量量子门实现），且总项数 <span class="math inline">\(L\)</span> 只是粒子数 <span class="math inline">\(n\)</span> 的多项式。</p></li>
+<li><p><strong>定理 4.3（Trotter 公式）</strong>：难点在于各个局部项 <span class="math inline">\(H_k\)</span> 之间往往<strong>不对易</strong>，指数不能直接拆开（<span class="math inline">\(e^{-i(A+B)t} \neq e^{-iAt}e^{-iBt}\)</span>）。<strong>Trotter 公式</strong>指出，只要将时间切分成足够细的步长 <span class="math inline">\(\Delta t = t/n\)</span> 并交错作用，就能克服不对易性：</p></li>
+</ul>
+<p><span class="math display">\[\lim_{n\to\infty} \left(e^{iAt/n}e^{iBt/n}\right)^n = e^{i(A+B)t}\]</span></p>
+<ul>
+<li><strong>模拟算法流程</strong>：将总演化时间切分为小步长 <span class="math inline">\(\Delta t\)</span>（一阶近似单步误差为 <span class="math inline">\(O(\Delta t^2)\)</span>，采用对称交错的二阶近似可将单步误差压至 <span class="math inline">\(O(\Delta t^3)\)</span>），在线路中制备好初态后，反复串联作用每个局部项的短时演化门 <span class="math inline">\(\prod_{k=1}^L e^{-iH_k \Delta t}\)</span>，即可在多项式时间内高效模拟复杂量子系统的动力学演化。</li>
+</ul>
+</section>
+</section>
+<section id="section-9" class="level1">
+<h1>5.1</h1>
+<p>本讲（第5章 §5.1 量子 Fourier 变换）是通往 Shor 质因数分解算法的第一站。整章的核心逻辑是一条严密的算法链：<strong>量子 Fourier 变换（<span class="math inline">\(\Theta(n^2)\)</span>）<span class="math inline">\(\to\)</span> 相位估计子程序 <span class="math inline">\(\to\)</span> 求阶算法 <span class="math inline">\(\to\)</span> 质因数分解</strong>（将 <span class="math inline">\(n\)</span> 比特整数分解从指数级复杂度降到多项式级，直接威胁 RSA 密码体制）。</p>
+<p>以下是按逻辑脉络整理的极简核心笔记：</p>
+<hr>
+<section id="一-从经典-dft-到量子-qft同一个变换不同的载体" class="level3">
+<h3 class="anchored" data-anchor-id="一-从经典-dft-到量子-qft同一个变换不同的载体">一、 从经典 DFT 到量子 QFT：同一个变换，不同的载体</h3>
+<ol type="1">
+<li><strong>经典离散 Fourier 变换（DFT）</strong>：</li>
+</ol>
+<ul>
+<li>输入 <span class="math inline">\(N\)</span> 个复数 <span class="math inline">\(x_0, \dots, x_{N-1}\)</span>，输出 <span class="math inline">\(N\)</span> 个复数 <span class="math inline">\(y_0, \dots, y_{N-1}\)</span>，定义为：</li>
+</ul>
+<p><span class="math display">\[y_k \equiv \frac{1}{\sqrt{N}}\sum_{j=0}^{N-1} x_j e^{2\pi i j k / N}\]</span></p>
+<ul>
+<li><strong>经典加速（Cooley-Tukey FFT）</strong>：朴素计算需要 <span class="math inline">\(\Theta(N^2)\)</span> 次运算；利用下标 <span class="math inline">\(k\)</span> 的奇偶性将 <span class="math inline">\(N\)</span> 点变换递归拆分为两个 <span class="math inline">\(N/2\)</span> 点变换（分而治之），可将复杂度降至 <span class="math inline">\(\Theta(N\log N)\)</span>（当 <span class="math inline">\(N=2^n\)</span> 时即 <span class="math inline">\(\Theta(n2^n)\)</span>）。</li>
+</ul>
+<ol start="2" type="1">
+<li><strong>量子 Fourier 变换（QFT）的定义</strong>：</li>
+</ol>
+<ul>
+<li><p>QFT 在数学上与 DFT <strong>完全相同</strong>，唯一的改动是<strong>不处理经典数据，而是直接作用在量子态的振幅上</strong>。</p></li>
+<li><p>取 <span class="math inline">\(N = 2^n\)</span>（对应 <span class="math inline">\(n\)</span> 个量子比特的计算基 <span class="math inline">\(\vert{}0\rangle, \dots, \vert{}2^n-1\rangle\)</span>），QFT 在计算基矢上的作用定义为：</p></li>
+</ul>
+<p><span class="math display">\[\vert{}j\rangle \longrightarrow \frac{1}{\sqrt{N}}\sum_{k=0}^{N-1} e^{2\pi i j k / N}\vert{}k\rangle\]</span></p>
+<ul>
+<li>线性延拓到任意叠加态 <span class="math inline">\(\sum_{j=0}^{N-1} x_j\vert{}j\rangle \longrightarrow \sum_{k=0}^{N-1} y_k\vert{}k\rangle\)</span>，输出的振幅 <span class="math inline">\(y_k\)</span> 恰好就是输入振幅 <span class="math inline">\(x_j\)</span> 的经典离散 Fourier 变换。（特例：<span class="math inline">\(N=2\)</span> 即单比特时，QFT 就是 <strong>Hadamard 门 <span class="math inline">\(H\)</span></strong>；<span class="math inline">\(N=8\)</span> 时矩阵元为 <span class="math inline">\(\frac{1}{\sqrt{8}}\omega^{jk}\)</span>，其中 <span class="math inline">\(\omega = e^{2\pi i/8}\)</span>，相比 <span class="math inline">\(H^{\otimes n}\)</span> 多出了能分辨周期的二次相位项。）</li>
+</ul>
+<ol start="3" type="1">
+<li><strong>酉性的两条证明路线</strong>：</li>
+</ol>
+<ul>
+<li><p><strong>代数路线</strong>：直接利用等比级数求和验证基矢内积 <span class="math inline">\(\langle k\vert{}U^\dagger U\vert{}k'\rangle = \frac{1}{N}\sum_{j=0}^{N-1} e^{2\pi i j(k'-k)/N} = \delta_{kk'}\)</span>，证明其保内积，是合法的酉变换。</p></li>
+<li><p><strong>构造路线（更深刻）</strong>：通过下面的“乘积表示”直接用酉门拼出量子线路，从而免费获得整体的酉性。</p></li>
+</ul>
+<hr>
+</section>
+<section id="二-核心数学枢纽二进制小数与乘积表示" class="level3">
+<h3 class="anchored" data-anchor-id="二-核心数学枢纽二进制小数与乘积表示">二、 核心数学枢纽：二进制小数与乘积表示</h3>
+<p>从定义式看，QFT 似乎把一个基矢变成了 <span class="math inline">\(2^n\)</span> 项的复杂纠缠求和；但借助<strong>二进制小数</strong>因式分解后，会发现输出其实是一个<strong>毫无纠缠的 <span class="math inline">\(n\)</span> 比特直积态</strong>。</p>
+<ol type="1">
+<li><strong>二进制小数记法与关键恒等式</strong>：</li>
+</ol>
+<ul>
+<li><p>将整数 <span class="math inline">\(j\)</span> 写为 <span class="math inline">\(n\)</span> 位二进制串 <span class="math inline">\(j = j_1 j_2 \cdots j_n = j_1 2^{n-1} + j_2 2^{n-2} + \cdots + j_n 2^0\)</span>。</p></li>
+<li><p>定义<strong>二进制小数</strong>：<span class="math inline">\(0.j_l j_{l+1} \cdots j_m \equiv \frac{j_l}{2} + \frac{j_{l+1}}{4} + \cdots + \frac{j_m}{2^{m-l+1}}\)</span>。</p></li>
+<li><p><strong>核心消去恒等式</strong>：</p></li>
+</ul>
+<p><span class="math display">\[e^{2\pi i j 2^{-l}} = e^{2\pi i (0.j_{n-l+1}j_{n-l+2}\cdots j_n)}\]</span></p>
+<p><em>物理直观</em>：给 <span class="math inline">\(j\)</span> 乘以 <span class="math inline">\(2^{-l}\)</span> 相当于把二进制小数点左移 <span class="math inline">\(l\)</span> 位；小数点左边的<strong>前 <span class="math inline">\(n-l\)</span> 个高位比特变成了整数圈数</strong>（对 <span class="math inline">\(e^{2\pi i \times \text{整数}} = 1\)</span> 无贡献，直接隐身），只有小数点右边的<strong>最后 <span class="math inline">\(l\)</span> 个低位比特</strong>留在了相位里。</p>
+<ol start="2" type="1">
+<li><p><strong>乘积表示的推导三步曲</strong>：</p></li>
+<li><p><strong>展开指标 <span class="math inline">\(k\)</span></strong>：将求和指标 <span class="math inline">\(k\)</span> 写成二进制 <span class="math inline">\(k = \sum_{l=1}^n k_l 2^{n-l}\)</span>，于是相位中的分数化为 <span class="math inline">\(\frac{jk}{2^n} = \sum_{l=1}^n k_l j 2^{-l}\)</span>。</p></li>
+<li><p><strong>指数和变连乘，交换求和与连乘</strong>：利用 <span class="math inline">\(e^{2\pi i \sum_l k_l j 2^{-l}} = \prod_{l=1}^n e^{2\pi i k_l j 2^{-l}}\)</span>，将原本耦合在一起的 <span class="math inline">\(N\)</span> 项大求和，拆解为 <span class="math inline">\(n\)</span> 个单比特独立求和的张量积。</p></li>
+<li><p><strong>逐比特求和</strong>：每个比特 <span class="math inline">\(k_l\)</span> 仅取 <span class="math inline">\(0\)</span> 和 <span class="math inline">\(1\)</span>，即 <span class="math inline">\(\sum_{k_l=0}^1 e^{2\pi i k_l j 2^{-l}}\vert{}k_l\rangle = \vert{}0\rangle + e^{2\pi i j 2^{-l}}\vert{}1\rangle\)</span>，再代入上面的二进制小数恒等式即得最终结果。</p></li>
+<li><p><strong>QFT 的乘积表示（比原定义更好用的等价定义）</strong>：</p></li>
+</ol>
+<p><span class="math display">\[\vert{}j_1, \dots, j_n\rangle \longrightarrow \frac{\left(\vert{}0\rangle + e^{2\pi i 0.j_n}\vert{}1\rangle\right)\left(\vert{}0\rangle + e^{2\pi i 0.j_{n-1}j_n}\vert{}1\rangle\right)\cdots\left(\vert{}0\rangle + e^{2\pi i 0.j_1 j_2 \cdots j_n}\vert{}1\rangle\right)}{2^{n/2}}\]</span></p>
+<ul>
+<li><strong>三大直接红利</strong>：① 一眼看出如何用单比特门和受控相位门逐个因子搭出线路；② 自动证明了 QFT 的酉性；③ 揭示了每个输出比特的相位都按位编码了更低位比特的全部信息。</li>
+</ul>
+<hr>
+</section>
+<section id="三-thetan2-量子线路构造与近似-qft" class="level3">
+<h3 class="anchored" data-anchor-id="三-thetan2-量子线路构造与近似-qft">三、 <span class="math inline">\(\Theta(n^2)\)</span> 量子线路构造与近似 QFT</h3>
+<p>有了乘积表示，构造 QFT 线路就变成了“一个比特接一个比特地拼湊二进制小数相位”的过程：</p>
+<ol type="1">
+<li><strong>两个基本积木</strong>：</li>
+</ol>
+<ul>
+<li><p><strong>Hadamard 门 <span class="math inline">\(H\)</span></strong>：作用在 <span class="math inline">\(\vert{}j_l\rangle\)</span> 上，由于 <span class="math inline">\(e^{2\pi i 0.j_l} = (-1)^{j_l}\)</span>，直接生成小数点后第一位相位：<span class="math inline">\(\vert{}j_l\rangle \xrightarrow{H} \frac{\vert{}0\rangle + e^{2\pi i 0.j_l}\vert{}1\rangle}{\sqrt{2}}\)</span>。</p></li>
+<li><p><strong>受控相位门 <span class="math inline">\(R_k\)</span></strong>：定义单比特相位门为：</p></li>
+</ul>
+<p><span class="math display">\[R_k \equiv \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; e^{2\pi i / 2^k} \end{pmatrix}\]</span></p>
+<p>（其中 <span class="math inline">\(R_2 = S\)</span> 门，<span class="math inline">\(R_3 = T\)</span> 门）。当以第 <span class="math inline">\(m\)</span> 个比特作为控制位对目标位作用受控-<span class="math inline">\(R_k\)</span> 时，若控制位为 <span class="math inline">\(1\)</span>，就会在目标位的相位小数点后第 <span class="math inline">\(k\)</span> 位精准补入该比特的数值。</p>
+<ol start="2" type="1">
+<li><strong>线路执行流程與反序修正</strong>：</li>
+</ol>
+<ul>
+<li><p><strong>第 1 根导线（输入 <span class="math inline">\(\vert{}j_1\rangle\)</span>）</strong>：先过 1 个 <span class="math inline">\(H\)</span> 门得到相位 <span class="math inline">\(0.j_1\)</span>；随后依次以 <span class="math inline">\(j_2, j_3, \dots, j_n\)</span> 为控制位，串接作用受控-<span class="math inline">\(R_2, R_3, \dots, R_n\)</span>，每过一个门就在小数点后追加一位，最终拼出完整的 <span class="math inline">\(\frac{\vert{}0\rangle + e^{2\pi i 0.j_1 j_2 \cdots j_n}\vert{}1\rangle}{\sqrt{2}}\)</span>。</p></li>
+<li><p><strong>第 2 至第 <span class="math inline">\(n\)</span> 根导线</strong>：同理，第 <span class="math inline">\(l\)</span> 根导线先过 1 个 <span class="math inline">\(H\)</span> 门，再受后续比特控制依次作用 <span class="math inline">\(R_2, \dots, R_{n-l+1}\)</span>，得到相位 <span class="math inline">\(0.j_l \cdots j_n\)</span>（第 <span class="math inline">\(n\)</span> 根导线只需过 1 个 <span class="math inline">\(H\)</span> 门即得 <span class="math inline">\(0.j_n\)</span>）。</p></li>
+<li><p><strong>SWAP 反序修正</strong>：上述步骤走完后，第 1 根导线携带的是最长的 <span class="math inline">\(0.j_1\cdots j_n\)</span>，第 <span class="math inline">\(n\)</span> 根导线携带的是最短的 <span class="math inline">\(0.j_n\)</span>，<strong>输出比特的排列顺序与乘积表示公式恰好首尾颠倒</strong>。因此需要在电路最末端补上至多 <strong><span class="math inline">\(n/2\)</span> 个 SWAP 门</strong>（每个 SWAP 门可用 3 个 CNOT 实现）将顺序翻转过来。</p></li>
+</ul>
+<ol start="3" type="1">
+<li><strong>门数复杂度与近似 QFT（Approximate QFT）</strong>：</li>
+</ol>
+<ul>
+<li><p><strong>精确 QFT 门数</strong>：第 1 至第 <span class="math inline">\(n\)</span> 根导线消耗的 <span class="math inline">\(H\)</span> 门与受控-<span class="math inline">\(R_k\)</span> 门数量构成等差数列 <span class="math inline">\(n + (n-1) + \cdots + 1 = \frac{n(n+1)}{2}\)</span>，加上 <span class="math inline">\(O(n)\)</span> 个 SWAP 门，总复杂度为 <strong><span class="math inline">\(\Theta(n^2)\)</span></strong>。相比经典 FFT 的 <span class="math inline">\(\Theta(n2^n)\)</span> 实现了<strong>指数级加速</strong>（例如 <span class="math inline">\(n=100\)</span> 时，QFT 仅需约 5000 个门，而经典 FFT 需要约 <span class="math inline">\(10^{32}\)</span> 次运算）。</p></li>
+<li><p><strong>近似 QFT（<span class="math inline">\(\Theta(n\log n)\)</span>）</strong>：当 <span class="math inline">\(k\)</span> 很大时，<span class="math inline">\(R_k\)</span> 旋转角 <span class="math inline">\(2\pi/2^k\)</span> 极小，实验上既无法制造指数级精度的相位门，其对态矢量的改变也微乎其微。如果直接<strong>删掉所有 <span class="math inline">\(k\)</span> 大于 <span class="math inline">\(O(\log n)\)</span> 的小角度受控-<span class="math inline">\(R_k\)</span> 门</strong>，由误差线性累加原理可知总误差依然任意小，而总门数更是从 <span class="math inline">\(\Theta(n^2)\)</span> 进一步降至 <strong><span class="math inline">\(\Theta(n\log n)\)</span></strong>。</p></li>
+</ul>
+<hr>
+</section>
+<section id="四-能力边界与真正用法从算频谱到相位-to-刻度转换器" class="level3">
+<h3 class="anchored" data-anchor-id="四-能力边界与真正用法从算频谱到相位-to-刻度转换器">四、 能力边界与真正用法：从“算频谱”到“相位 <span class="math inline">\(\to\)</span> 刻度转换器”</h3>
+<p>既然 QFT 比经典 FFT 快了指数倍，<strong>为什么不能用它来直接加速语音、图像或雷达的经典信号处理？</strong></p>
+<ol type="1">
+<li><strong>无法替代经典 FFT 的三大物理障碍</strong>：</li>
+</ol>
+<ul>
+<li><p><strong>读不出（测量塌缩）</strong>：变换后的 <span class="math inline">\(2^n\)</span> 个结果 <span class="math inline">\(y_k\)</span> 藏在量子态的振幅里，单次测量只能随机塌缩并读出 1 个基矢；若想靠重复测量重构全部 <span class="math inline">\(N\)</span> 个振幅，省下的指数时间会全部赔回去。</p></li>
+<li><p><strong>喂不进（态制备瓶颈）</strong>：把 <span class="math inline">\(2^n\)</span> 个任意经典数据加载成量子态的振幅，在一般情况下需要指数级长度的线路，根本无法高效制备。</p></li>
+<li><p><strong>统计局限</strong>：重复测量只能估计少数统计量，无法给出经典工程所需的完整频谱曲线。</p></li>
+</ul>
+<ol start="2" type="1">
+<li><strong>QFT 的真正威力：“相位 <span class="math inline">\(\to\)</span> 可测整数刻度”的转换器</strong>：</li>
+</ol>
+<ul>
+<li><p>QFT 的正确用法是<strong>间接使用</strong>：不去读全部振幅，而是利用相干干涉，让隐藏在相位里的全局周期信息<strong>高度集中到少数几个基矢峰值上</strong>，从而一举测出。</p></li>
+<li><p><strong>核心物理图景</strong>：如果输入态的振幅或相位具有周期 <span class="math inline">\(r\)</span>（例如周期叠加态），经过 QFT（或逆 QFT）后，绝大多数基矢的振幅会因相消干涉归零，<strong>概率峰值只会精准地出现在 <span class="math inline">\(N/r\)</span> 的整数倍刻度位置上</strong>（即 <span class="math inline">\(k = 0, \frac{N}{r}, \frac{2N}{r}, \dots\)</span>）。</p></li>
+<li><p>只需一次测量读出峰值的整数坐标 <span class="math inline">\(k\)</span>，再通过经典连分数展开分析 <span class="math inline">\(k/N\)</span>，就能顺藤摸瓜提取出隐藏的周期 <span class="math inline">\(r\)</span>——这正是下一讲“相位估计”与 Shor 算法得以运转的心脏。</p></li>
+</ul>
 
 
 </section>
