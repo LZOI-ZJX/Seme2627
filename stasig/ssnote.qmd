@@ -563,3 +563,61 @@ $$
 
 fisher 定理
 若pdf可以进行分解 $p(x;\theta)=g(T(x),\theta)h(x)$ ,则 $T(x)$ 是充分统计量
+
+## RBLS定理
+
+
+## BLUE
+
+$\hat{\theta}=\sum a_n x[n]$ $Var(\hat{\theta})=a^TC_xa$ $s\in \{s|a^Ts=1\}$ $\mathbb{E}(\theta)=\theta$
+show that $a_{opt}$ unique
+
+
+# セッション２
+
+## MLE
+
+
+## 最小二乘
+
+
+つつく
+
+constrain : $\theta s[n]=s[n;\theta]$
+such that $min J(\theta}=\sum_n (x[n]-s[n])^2= (\vec{x}-\vec{s})^T(\vec{x}-\vec{s})$
+$\vec{s}=H\theta$ linear
+$\frac{\partial J(\vec{\theta})}{\partial \theta}$
+
+$A\vec{\theta}=\vec{b}, A=[a_1^T,a_2,...,a_n]^T$
+
+$$
+J_c(\theta)= \sum (x[n]-s[n])^2 + \sum_{i=1}^n \lambda_i(a_i \theta -b_i)
+$$
+
+let $\vec{\lambda}=[\lambda_1,...,\lambda_r]$
+
+$J_c=(\vec{x}-\vec{s})^T(\vec{x}-\vec{s})+\vec{\lambda}^T(A\theta-b)$
+
+$\frac{\partial J_c(\vec{\theta})}{\partial \theta}=-2H^T\vec{x}+2H^TH\vec{\theta}+A^T\lambda=0 \iff \hat{\theta_c}=(H^TH)^{-1}H^T\vec{x}-(H^TH)^{-1}A^T\frac{\lambda}{2} $
+
+then we have
+
+$\hat{\theta_c}=(H^TH)^{-1}-(H^TH)^{-1}A^T(A(H^TH)^{-1}A^T)^{-1}(A\vec{\theta}-b)$
+
+if s not linear, i.e. $s(\theta)\neq H\theta$
+
+still div to $J(\theta)$
+
+$\frac{\vec{s}}{\vec{\theta}}$ Jacobi Matrix
+
+we have $\frac{\vec{s}}{\vec{\theta}}^T(\vec{x}-\vec{s(\theta)})=0$ then we do the MLE
+
+for some situatuon we can find $h$ for $\theta =h(\alpha)$ such that $H h$ linear
+
+$s[n;\theta]=A\cos(2\pi f_0n+\varphi)$ and let $\alpha_1=A\cos \varphi \alpha_2=A\sin \varphi$
+$\hat{\theta}=(\hat{A},\hat{\varphi})$
+
+
+## 贝叶斯估计
+
+

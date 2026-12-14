@@ -1,0 +1,1731 @@
+---
+title: "统计信号处理：Kay 第一卷配套练习"
+subtitle: "依教材第1—15章顺序 · 64 道解答题与折叠详解"
+lang: zh-CN
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    toc-title: "教材章节与练习"
+    number-sections: false
+    theme: cosmo
+    html-math-method: mathjax
+    embed-resources: true
+execute:
+  eval: false
+---
+
+# 使用说明
+
+本题集配合 `ssnote.qmd`，按 Kay《估计理论》第 1—15 章编排，共 **64 道解答题**。附录 A 复习随机过程与功率谱，附录 B 复习矩阵计算。前版 42 道题的题号对照见文末。
+
+四道课程作业分别对应第 3、10、17、19 题。每题下方可展开参考解答。建议先列出已知量、未知量和待优化的准则，再动笔推导。
+
+## 统一约定
+
+默认使用实值列向量。记录 $x[n]$ 的下标为 $n=0,\ldots,N-1$，向量分量 $x_i$ 从 $1$ 开始编号。除非题目另有说明，$N$ 为正整数，$\sigma^2>0$ 已知，$\log$ 表示自然对数。$\mathcal I$ 表示 Fisher 信息，$\mathbf I$ 表示单位矩阵。MVU、MVUE 和 UMVU 在本题集中均指对所有参数值同时达到最小方差的无偏估计量。把参数固定后取期望时用 $\mathbb E_\theta$，贝叶斯风险则对参数和数据联合平均。
+
+对联合宽平稳过程，采用 $R_{XY}[k]=\mathbb E[X[n+k]Y^*[n]]$，谱变换采用负指数核。连续时间用角频率 $\omega$，离散时间用角频率 $\Omega$。复噪声方差指 $\mathbb E|w-\mathbb Ew|^2$。$\mathrm{i.i.d.}$ 表示独立同分布。
+
+## 四份作业对应
+
+| 原作业 | 本版题号 |
+| --- | --- |
+| 作业 I | [第3题](#ex11) |
+| 作业 II | [第10题](#ex16) |
+| 作业 III | [第17题](#ex20) |
+| 作业 IV | [第19题](#ex25) |
+
+## 教材章—练习覆盖表
+
+| 教材章 | 训练内容 | 本版题号 |
+| --- | --- | --- |
+| 1 引言 | 经验偏差、方差、MSE 与模拟误差 | [1](#ex64) |
+| 2 最小方差无偏估计 | 无偏估计族与 UMVU 的存在性 | [2](#ex43) |
+| 3 Cramér–Rao 下界 | 得分、有效估计、参数变换与谱域信息 | [3](#ex11), [4](#ex12), [5](#ex13), [6](#ex14), [7](#ex15), [8](#ex44), [9](#ex45) |
+| 4 线性模型 | 相关噪声、白化与 Fourier 系数 | [10](#ex16), [11](#ex17), [12](#ex18) |
+| 5 一般最小方差无偏估计 | 充分性、完全性与条件期望 | [13](#ex19), [14](#ex22), [15](#ex23), [16](#ex24) |
+| 6 最佳线性无偏估计 | Gauss–Markov 定理与无偏权重 | [17](#ex20), [18](#ex21) |
+| 7 最大似然估计 | 似然极值、参数边界、数值迭代与 EM | [19](#ex25), [20](#ex26), [21](#ex27), [22](#ex28), [23](#ex46), [24](#ex47) |
+| 8 最小二乘 | 投影、递推、约束与非线性拟合 | [25](#ex29), [26](#ex30), [27](#ex31), [28](#ex48), [29](#ex49), [30](#ex32), [31](#ex33), [32](#ex41), [33](#ex34), [34](#ex35) |
+| 9 矩估计 | 样本矩、Delta 方法与 AR(1) | [35](#ex50), [36](#ex51), [37](#ex52) |
+| 10 贝叶斯思想 | 共轭先验、线性高斯后验与干扰参数 | [38](#ex53), [39](#ex36), [40](#ex40), [41](#ex54) |
+| 11 一般贝叶斯估计 | 后验风险、MMSE、MAP 与风险界 | [42](#ex37), [43](#ex38), [44](#ex42), [45](#ex55) |
+| 12 线性贝叶斯估计 | 仿射估计与 Wiener 滤波 | [46](#ex39), [47](#ex56) |
+| 13 卡尔曼滤波 | 预测、更新、Joseph 形式与稳态 | [48](#ex57), [49](#ex58), [50](#ex59) |
+| 14 估计方法总结 | 同一观测模型下的估计准则 | [51](#ex60) |
+| 15 复数数据与参数扩展 | 复幅度、实幅度与伪协方差 | [52](#ex61), [53](#ex62), [54](#ex63) |
+| 附录A | 过程、平稳、遍历、谱与白噪声 | [55](#ex01), [56](#ex02), [57](#ex03), [58](#ex04), [59](#ex05), [60](#ex06), [61](#ex07), [62](#ex08), [63](#ex09) |
+| 附录B | 矩阵求导、Gram正定性与数值稳定 | [64](#ex10) |
+
+# 第1章 引言（Introduction）
+
+## 第1题：估计性能与 Monte Carlo 样本误差 {#ex64}
+
+固定真参数 $\theta_0=2$，四次独立模拟得到算法甲的估计 $(1,3,2,2)$，算法乙的估计 $(1.8,1.8,1.8,1.8)$。
+
+1. 分别计算经验偏差、分母为 $4$ 的经验方差与经验 MSE，验证分解恒等式。
+2. 改用分母 $3$ 的样本方差时，恒等式应如何改写？
+3. 用算法甲的四个平方误差估计经验 MSE 的 Monte Carlo 标准误差。为什么这次模拟不足以证明算法乙在整个参数空间上最优？
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+甲的误差为 $(-1,1,0,0)$，经验偏差为 $0$，分母为 $4$ 的经验方差为 $1/2$，经验 MSE 为 $1/2$。乙的经验偏差为 $-0.2$，经验方差为零，经验 MSE 为 $0.04$。两者都满足 $\widehat{\mathrm{MSE}}=\widehat{\operatorname{Var}}_M+\widehat b^2$。
+
+使用分母 $M-1$ 的样本方差 $s^2$ 时，恒等式变为 $\widehat{\mathrm{MSE}}=(M-1)s^2/M+\widehat b^2$；甲的 $s^2=2/3$，不能不乘系数就代回原式。
+
+甲的平方误差为 $(1,1,0,0)$，其无偏样本方差为 $1/3$，故平均平方误差的标准误差估计为
+$$\boxed{\frac{\sqrt{1/3}}{\sqrt4}=\sqrt{1/12}\approx0.2887}.$$
+只有四次模拟，难以精确判断风险估计的抽样波动；且只考察了 $\theta_0=2$ 这一点。有限记录中乙的四次结果恰好相同，也不能由此证明其总体方差为零、对所有参数无偏或全局最优。
+
+:::
+
+# 第2章 最小方差无偏估计（Minimum Variance Unbiased Estimation）
+
+## 第2题：无偏估计存在，不代表 UMVU 必然存在 {#ex43}
+
+设 $X\in\{0,1,2\}$，其概率为 $(1-\theta)/2,1/2,\theta/2$，$0<\theta<1$。
+
+1. 求所有形如 $g(X)$ 的 $\theta$ 的无偏估计量。
+2. 求第 1 问中各无偏估计量的方差，并证明没有一个固定的无偏估计规则能在所有 $\theta$ 上同时使方差最小。
+3. 求 Fisher 信息，说明“对每个参数点存在取等形式”与“存在整个参数空间上的有效估计量”之间的区别。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+无偏条件为
+$$\frac{1-\theta}2g(0)+\frac12g(1)+\frac\theta2g(2)=\theta.$$
+匹配常数和一次项，得到 $g(0)=a,g(1)=-a,g(2)=a+2$，$a$ 必须为固定常数。方差为
+$$V_a(\theta)=a^2+2a\theta+2\theta-\theta^2.$$
+将方差写成 $V_a(\theta)=(a+\theta)^2+2\theta(1-\theta)$。给定一个比较点 $\theta_0$，取固定常数 $a=-\theta_0$ 便能在该点使方差最小。这一规则在别的参数点仍无偏，但在那里会被其他规则超过。任取固定 $a$，总能找到 $\theta_0\ne-a$ 使 $V_{-\theta_0}(\theta_0)<V_a(\theta_0)$，故不存在 UMVU。
+
+三个得分分别为 $-1/(1-\theta),0,1/\theta$，所以
+$$\mathcal I(\theta)=\frac1{2(1-\theta)}+\frac1{2\theta}=\frac1{2\theta(1-\theta)}.$$
+CRLB 为 $2\theta(1-\theta)$，与 $V_{-\theta}(\theta)$ 相等。但逐个点换一个估计规则，不是一个可实际使用的全参数有效估计量。普通无偏规则很多，UMVU 却不存在。
+
+:::
+
+# 第3章 Cramér–Rao 下界（Cramer–Rao Lower Bound）
+
+## 第3题：指数模板幅度的 CRLB 与有效估计（作业 I） {#ex11}
+
+观测
+$$x[n]=Ar^n+w[n],\qquad n=0,\ldots,N-1,$$
+其中 $w[n]\overset{\mathrm{i.i.d.}}\sim\mathcal N(0,\sigma^2)$，$r>0$ 已知，$A\in\mathbb R$ 未知。
+
+1. 写出联合似然和得分，求 $A$ 的 CRLB。
+2. 构造达到下界的估计量，验证分布、无偏性和方差。
+3. 分别写出 $r=1$ 与 $r\ne1$ 的显式结果，并分析 $0<r<1$、$r=1$、$r>1$ 时增加样本数对下界的影响。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+记 $Q_N=\sum_{n=0}^{N-1}r^{2n}>0$。联合似然为
+$$p(\mathbf x;A)=(2\pi\sigma^2)^{-N/2}\exp\left[-\frac1{2\sigma^2}\sum_n(x[n]-Ar^n)^2\right].$$
+得分为
+$$U(A)=\frac1{\sigma^2}\sum_nr^n(x[n]-Ar^n),\qquad\mathcal I(A)=\frac{Q_N}{\sigma^2}.$$
+因此任意对所有 $A$ 无偏的估计量都满足 $\boxed{\operatorname{Var}_A(\widehat A)\ge\sigma^2/Q_N}$。
+
+将得分整理为
+$$U(A)=\frac{Q_N}{\sigma^2}\left(\frac{\sum_nr^nx[n]}{Q_N}-A\right),$$
+可得有效估计
+$$\boxed{\widehat A=\frac{\sum_nr^nx[n]}{Q_N}}.$$
+代入观测模型，$\widehat A=A+\sum_nr^nw[n]/Q_N$，故
+$$\widehat A\sim\mathcal N(A,\sigma^2/Q_N).$$
+它无偏且方差达到 CRLB，也是 MVUE。
+
+若 $r=1$，$Q_N=N$，估计为样本均值、下界为 $\sigma^2/N$。若 $r\ne1$，
+$$Q_N=\frac{1-r^{2N}}{1-r^2},\qquad\operatorname{CRLB}=\frac{\sigma^2(1-r^2)}{1-r^{2N}}.$$
+当 $r<1$，信息趋于有限值 $1/[\sigma^2(1-r^2)]$，下界趋于 $\sigma^2(1-r^2)>0$；后续信号越来越弱，不能无限积累信息。$r=1$ 时按 $1/N$ 下降；$r>1$ 时模板幅度随时间增长，$Q_N$ 指数增长、下界趋零。这些比较均以噪声方差和该模板模型固定为前提。
+
+:::
+
+## 第4题：CRLB 的证明、有偏估计与一致性 {#ex12}
+
+设标量模型满足正则条件，支撑与 $\theta$ 无关，可将对 $\theta$ 的求导移入相关积分。得分为 $U=\partial_\theta\log p(\mathbf x;\theta)$，且 $0<\mathcal I(\theta)=\mathbb E_\theta U^2<\infty$。
+
+1. 证明 $\mathbb E_\theta U=0$，由 Cauchy–Schwarz 推导估计 $g(\theta)$ 的无偏方差下界，并写出取等条件。
+2. 设 $x[n]=A+w[n]$，$A\in\mathbb R$，$w[n]$ 独立同分布于 $\mathcal N(0,\sigma^2)$。令 $\widehat A_c=c\overline x$，其中 $0<c<1$ 为已知常数。求偏差、方差和 MSE，验证有偏 CRLB。
+3. 解释该估计在 $A=0$ 时 MSE 小于 $\sigma^2/N$ 为什么不违反无偏 CRLB，并研究固定 $c$ 时它是否对所有 $A$ 一致。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 在允许积分求导交换时，
+$$\mathbb E_\theta U=\int\partial_\theta p(\mathbf x;\theta)d\mathbf x=\partial_\theta1=0.$$
+若 $\mathbb E_\theta\widehat g=g(\theta)$，则
+$$g'(\theta)=\mathbb E_\theta[(\widehat g-g(\theta))U].$$
+所以
+$$[g'(\theta)]^2\le\operatorname{Var}(\widehat g)\mathcal I(\theta).$$
+因此 $\operatorname{Var}_\theta(\widehat g)\ge [g'(\theta)]^2/\mathcal I(\theta)$。由 Cauchy–Schwarz 的取等条件，等号成立当且仅当
+$$\widehat g-g(\theta)=\frac{g'(\theta)}{\mathcal I(\theta)}U\quad\text{几乎处处成立}.$$
+这个写法也适用于 $g'(\theta)=0$ 的点，此时取等要求估计量在该点的方差为零。要在整个参数空间取等，还需找到同一个只依赖数据和已知量的估计规则。
+
+**（2）** 记 $v=\sigma^2/N$，有
+$$b(A)=(c-1)A,\quad\operatorname{Var}(\widehat A_c)=c^2v,\quad\operatorname{MSE}=c^2v+(1-c)^2A^2.$$
+在本题的高斯模型中，$U_A=N(\overline x-A)/\sigma^2$，$\mathcal I(A)=N/\sigma^2=1/v$。把第 1 问的目标函数换成 $\mathbb E_A\widehat A_c=A+b(A)$，得到有偏估计量的方差下界
+$$\operatorname{Var}(\widehat A_c)\ge\frac{[1+b'(A)]^2}{\mathcal I(A)}=c^2v,$$
+本例取等。
+
+**（3）** 它在整个参数空间不是无偏估计，所以不能应用无偏 CRLB 比较其 MSE。$\overline x\overset P\to A$，从而 $\widehat A_c\overset P\to cA$；除 $A=0$ 外，固定 $c<1$ 不一致。一致、无偏和小样本 MSE 是不同要求。
+
+:::
+
+## 第5题：直线参数、干扰参数与时间中心化 {#ex13}
+
+设 $x[n]=A+Bn+w[n]$，$N\ge2$，噪声为独立方差 $\sigma^2$ 的零均值高斯噪声。
+
+1. 推导 $(A,B)^T$ 的 Fisher 信息矩阵及其逆矩阵。
+2. 求达到矩阵 CRLB 的估计量。比较 $B$ 已知与未知时 $A$ 的下界，用 Schur 补解释差异。
+3. 改用 $u_n=n-(N-1)/2$ 和参数 $A_c=A+B(N-1)/2$，求新的信息矩阵，解释误差解耦。
+4. 说明斜率下界 $O(N^{-3})$ 对采样间隔的假设；计算原参数化下两个估计误差的相关系数极限。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 记 $s_1=N(N-1)/2$、$s_2=N(N-1)(2N-1)/6$。对均值的两个导数为 $1,n$，所以
+$$\mathcal I=\frac1{\sigma^2}\begin{bmatrix}N&s_1\\s_1&s_2\end{bmatrix},$$
+$$\boxed{\mathcal I^{-1}=\sigma^2\begin{bmatrix}
+\frac{2(2N-1)}{N(N+1)}&-\frac6{N(N+1)}\\-\frac6{N(N+1)}&\frac{12}{N(N^2-1)}
+\end{bmatrix}}.$$
+
+**（2）** 记 $\overline n=(N-1)/2$，估计为
+$$\widehat B=\frac{\sum_n(n-\overline n)(x[n]-\overline x)}{\sum_n(n-\overline n)^2},\qquad\widehat A=\overline x-\overline n\widehat B.$$
+这是满列秩高斯线性模型解，协方差恰为逆信息矩阵。$B$ 已知时下界为 $\sigma^2/N$；未知时为逆矩阵的第一个对角元，不能用 $1/\mathcal I_{AA}$ 代替。未知 $B$ 后 $A$ 的有效信息是
+$$\mathcal I_{A\mid B}=\frac1{\sigma^2}\left(N-\frac{s_1^2}{s_2}\right),$$
+其倒数即所求下界。
+
+**（3）** 因 $\sum_nu_n=0$，
+$$\mathcal I_c=\frac1{\sigma^2}\operatorname{diag}\left(N,\frac{N(N^2-1)}{12}\right).$$
+估计为 $\widehat A_c=\overline x$ 与上面的 $\widehat B$，误差不相关；联合高斯进一步使它们独立。这改变了截距代表的时间位置，并非原 $A$ 自动解耦。
+
+**（4）** $B$ 表示每个采样步长的变化量。设采样间隔为 $\Delta t$，则物理时间斜率为 $B/\Delta t$，其方差下界为 $12\sigma^2/[N(N^2-1)(\Delta t)^2]$。保持每个样本的噪声方差不变时，固定 $\Delta t$ 得 $O(N^{-3})$，固定总时长 $T=(N-1)\Delta t$ 则得 $O(N^{-1})$。由逆信息矩阵的非对角元除以两个标准差的乘积，原参数估计误差的相关系数为
+$$\rho=-\sqrt{\frac{3(N-1)}{2(2N-1)}}\longrightarrow-\frac{\sqrt3}{2},$$
+并不趋于零。
+
+:::
+
+## 第6题：平方幅度的精确方差与 Delta 近似 {#ex14}
+
+设 $x[n]\overset{\mathrm{i.i.d.}}\sim\mathcal N(A,\sigma^2)$，$v=\sigma^2/N$。
+
+1. 求 $\overline x^2$ 的偏差及精确方差，并构造 $A^2$ 的无偏估计。
+2. 求估计 $A^2$ 的无偏 CRLB，与上面的精确方差比较。
+3. 用一阶 Delta 方法求近似方差，解释 $A=0$ 时的失效。仅因无偏修正不达到 CRLB，能否断言不存在 MVUE？
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+写成 $\overline x=A+Z$，$Z\sim\mathcal N(0,v)$。由 $\mathbb EZ^2=v$、$\mathbb EZ^3=0$、$\mathbb EZ^4=3v^2$，
+$$\mathbb E\overline x^2=A^2+v,\qquad\operatorname{Var}(\overline x^2)=4A^2v+2v^2.$$
+无偏修正为
+$$\boxed{\widehat{A^2}_{u}=\overline x^2-v},$$
+方差仍为 $4A^2v+2v^2$；该估计可能为负，截零会破坏无偏性。
+
+因为 $\mathcal I(A)=1/v$、$g'(A)=2A$，函数参数 CRLB 为 $4A^2v$，比实际方差少 $2v^2$。
+
+Delta 展开 $\overline x^2\approx A^2+2A(\overline x-A)$，得到近似方差 $4A^2v$。当 $A=0$，一阶项为零，而精确方差仍为 $2v^2$，必须保留高阶项。CRLB 不一定可达到，不能因此否定 MVUE 的存在；第15题将证明该无偏修正正是 UMVU。
+
+:::
+
+## 第7题：参数既可藏在均值中，也可藏在协方差中 {#ex15}
+
+1. 设 $x[n]\overset{\mathrm{i.i.d.}}\sim\mathcal N(0,v)$，$v>0$ 未知，求得分、Fisher 信息与无偏 CRLB，并给出有效估计量。
+2. 改为均值 $A$ 和方差 $v$ 均未知，求 $(A,v)$ 的信息矩阵，解释交叉项为何为零。
+3. 对一般实高斯模型 $\mathcal N(\mathbf m(\boldsymbol\theta),\mathbf C(\boldsymbol\theta))$，写出信息矩阵中均值项和协方差项；代入 $\mathbf C=v\mathbf I$ 验证第1问。说明信息矩阵的每个元素是否必须为正。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）**
+$$\ell(v)=-\frac N2\log(2\pi v)-\frac{\sum_nx[n]^2}{2v},\qquad U(v)=-\frac N{2v}+\frac{\sum_nx[n]^2}{2v^2}.$$
+由负二阶导的期望，$\mathcal I(v)=N/(2v^2)$，所以 CRLB 为 $2v^2/N$。取 $\widehat v=N^{-1}\sum_nx[n]^2$，无偏且方差为 $2v^2/N$；也可直接观察 $U=\mathcal I(v)(\widehat v-v)$。
+
+**（2）** 均值得分为 $\sum_n(x[n]-A)/v$，方差得分为 $-N/(2v)+\sum_n(x[n]-A)^2/(2v^2)$。交叉期望涉及零均值高斯的奇数阶矩，故
+$$\mathcal I(A,v)=\operatorname{diag}\left(\frac Nv,\frac N{2v^2}\right).$$
+交叉信息为零不表示任意有限样本估计量都有效；例如未知均值时方差估计要考虑损失的一个自由度。
+
+**（3）** 记 $\mathbf m_i=\partial_i\mathbf m$、$\mathbf C_i=\partial_i\mathbf C$，有
+$$\mathcal I_{ij}=\mathbf m_i^T\mathbf C^{-1}\mathbf m_j+\frac12\operatorname{tr}(\mathbf C^{-1}\mathbf C_i\mathbf C^{-1}\mathbf C_j).$$
+第1问 $\mathbf m_i=0$、$\mathbf C_v=\mathbf I$，立即得 $N/(2v^2)$。信息矩阵半正定，但非对角元可负；如均值模型 $A-Bn$ 对 $(A,B)$ 的交叉项为 $-\sum_nn/v$。
+
+:::
+
+## 第8题：向量变换的 CRLB {#ex44}
+
+在 $N=3$ 的模型 $x[n]=A+Bn+w[n]$ 中，噪声独立 $\mathcal N(0,\sigma^2)$。目标为 $\boldsymbol\alpha=(A+B,2A-B)^T$。
+
+1. 写出原参数信息矩阵与变换 Jacobian，求估计 $\boldsymbol\alpha$ 的无偏协方差下界。
+2. 构造达到此矩阵界的估计量。
+3. 若目标改成 $(A^2,B)^T$，给出一般 Jacobian 下界，解释为何不能仅把 $\widehat A$ 平方就断言无偏取等。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+设计矩阵的两列为 $(1,1,1)^T$ 和 $(0,1,2)^T$，所以原参数的 Fisher 信息矩阵及其逆为
+$$\mathcal I=\frac1{\sigma^2}\begin{bmatrix}3&3\\3&5\end{bmatrix},$$
+$$\mathcal I^{-1}=\sigma^2\begin{bmatrix}5/6&-1/2\\-1/2&1/2\end{bmatrix}.$$
+线性变换 Jacobian 为 $\mathbf G=\begin{bmatrix}1&1\\2&-1\end{bmatrix}$，故
+$$\boxed{\operatorname{Cov}(\widehat{\boldsymbol\alpha})\succeq\sigma^2\begin{bmatrix}1/3&2/3\\2/3&35/6\end{bmatrix}}.$$
+这里对所有无偏估计量使用 $\operatorname{Cov}(\widehat{\boldsymbol\alpha})\succeq\mathbf G\mathcal I^{-1}\mathbf G^T$。令 $\widehat B=(x[2]-x[0])/2$、$\widehat A=\overline x-\widehat B$，则
+$$\widehat{\boldsymbol\alpha}=(\overline x,\ 2\overline x-3\widehat B)^T.$$
+该估计是有效直线参数估计的线性变换，故无偏且协方差达到上式的矩阵下界。
+
+对目标 $(A^2,B)^T$，Jacobian 为 $\mathbf D=\operatorname{diag}(2A,1)$。任意无偏估计量的协方差下界为
+$$\mathbf D\mathcal I^{-1}\mathbf D^T
+=\sigma^2\begin{bmatrix}10A^2/3&-A\\-A&1/2\end{bmatrix}.$$
+由于 $\mathbb E[\widehat A^2]=A^2+5\sigma^2/6$，应减去 $5\sigma^2/6$ 才能无偏。根据第 6 题，修正后第一分量的方差仍比下界多 $2(5\sigma^2/6)^2$。
+
+:::
+
+## 第9题：平稳高斯过程的谱域渐近信息 {#ex45}
+
+设零均值实宽平稳（WSS）高斯过程的谱为 $S(\Omega;v)=vS_0(\Omega)$，$v>0$ 未知；$S_0$ 已知、光滑且严格正，满足所需渐近条件。
+
+1. 用 $N/(4\pi)$ 的谱积分形式求 $v$ 的渐近信息和下界。
+2. 若有限记录的精确协方差为 $v\mathbf C_0$、$\mathbf C_0\succ0$ 已知，直接求精确信息及有效估计，说明何时第1问不是近似而是精确结果。
+3. 另考虑平稳高斯过程 $X[n]=aX[n-1]+e[n]$，$|a|<1$，创新 $e[n]$ 独立同分布于 $\mathcal N(0,q)$，与过去独立，$q>0$ 已知。求 $a$ 的谱域渐近信息与下界。若一般平稳高斯过程的均值也依赖参数，说明信息矩阵还要补哪一项。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+有 $\partial_v\log S=1/v$，故
+$$\mathcal I(v)\approx\frac N{4\pi}\int_{-\pi}^{\pi}\frac1{v^2}d\Omega=\frac N{2v^2},\qquad\operatorname{CRLB}\approx\frac{2v^2}N.$$
+有限高斯向量的精确信息为
+$$\mathcal I(v)=\tfrac12\operatorname{tr}((v\mathbf C_0)^{-1}\mathbf C_0(v\mathbf C_0)^{-1}\mathbf C_0)=\frac N{2v^2}.$$
+白化后平方和给出
+$$\boxed{\widehat v=\frac1N\mathbf x^T\mathbf C_0^{-1}\mathbf x},\qquad\operatorname{Var}(\widehat v)=\frac{2v^2}N.$$
+它无偏有效，且高斯白化平方和除以 $v$ 为 $\chi_N^2$。这里 $v$ 只改变协方差的整体尺度，所以谱积分给出的首阶结果恰好等于有限样本的精确信息。
+
+对 AR(1)，$S(\Omega)=q/(1-2a\cos\Omega+a^2)$。由 $|a|<1$，对 $\log|1-ae^{-j\Omega}|^2$ 作幂级数展开再求导，得到
+$$\partial_a\log S=2\sum_{m=1}^{\infty}a^{m-1}\cos(m\Omega).$$
+不同阶余弦在 $[-\pi,\pi]$ 上正交，每一阶余弦的平方积分为 $\pi$。因此
+$$\mathcal I_N(a)\sim\frac{N}{4\pi}\,4\pi\sum_{m=1}^\infty a^{2m-2}
+=\frac{N}{1-a^2},\qquad \mathrm{CRLB}_N(a)\sim\frac{1-a^2}{N}.$$
+若均值为 $\mu(\boldsymbol\theta)$，记 $\mu_i=\partial\mu/\partial\theta_i$，则均值项精确为 $\mu_i\mu_j\mathbf1^T\mathbf C^{-1}\mathbf1$。在中心化谱光滑且有正下界等常用条件下，其首阶项为 $N\mu_i\mu_j/S(0)$。这里 $S$ 取中心化过程的谱。
+
+:::
+
+# 第4章 线性模型（Linear Models）
+
+## 第10题：两个相关高斯样本的 MVU（作业 II） {#ex16}
+
+观测 $x[0]=A+w[0]$、$x[1]=A+w[1]$，其中
+$$\mathbf w\sim\mathcal N\left(\mathbf0,\sigma^2\begin{bmatrix}1&\rho\\\rho&1\end{bmatrix}\right),\qquad -1<\rho<1.$$
+其中 $\sigma^2,\rho$ 已知；第3问另讨论退化边界。
+
+1. 用线性高斯模型求 $A$ 的 MVU 估计量及其方差。
+2. 解释为什么估计量与 $\rho$ 无关，而方差与 $\rho$ 有关。
+3. **边界拓展**：分别直接分析 $\rho=1$、$\rho=-1$，说明为什么不能继续代入含 $\mathbf C^{-1}$ 的公式。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** $\mathbf H=\mathbf1=(1,1)^T$，
+$$\mathbf C^{-1}=\frac1{\sigma^2(1-\rho^2)}\begin{bmatrix}1&-\rho\\-\rho&1\end{bmatrix},\qquad
+\mathbf C^{-1}\mathbf1=\frac1{\sigma^2(1+\rho)}\mathbf1.$$
+代入 $\widehat A=(\mathbf1^T\mathbf C^{-1}\mathbf x)/(\mathbf1^T\mathbf C^{-1}\mathbf1)$ 及 $\operatorname{Var}(\widehat A)=1/(\mathbf1^T\mathbf C^{-1}\mathbf1)$，得到
+$$\boxed{\widehat A=\frac{x[0]+x[1]}2},\qquad
+\boxed{\operatorname{Var}(\widehat A)=\frac{\sigma^2(1+\rho)}2}.$$
+它是无偏的高斯线性估计，协方差达到 $1/(\mathbf1^T\mathbf C^{-1}\mathbf1)$，所以是有效估计与 MVUE。
+
+**（2）** 两样本在均值方向和噪声方差上完全对称；$\mathbf1$ 是协方差的特征向量，其特征值为 $\sigma^2(1+\rho)$。GLS 分子、分母中的该特征值抵消，权重均为 $1/2$。正相关增大共同噪声，负相关使平均时噪声相抵，因此方差会变。
+
+**（3）** 端点时矩阵奇异，普通逆矩阵不存在。若 $\rho=1$，$\operatorname{Var}(w[0]-w[1])=0$，故二者几乎处处相同，等于只有一个有效观测，平均的方差为 $\sigma^2$。若 $\rho=-1$，$\operatorname{Var}(w[0]+w[1])=0$，故平均几乎必然等于 $A$，方差为零。这些结论来自退化模型的直接分析，不能将其当作正则、正定协方差模型内的普通 CRLB 运算。
+
+:::
+
+## 第11题：已知偏置、有色噪声与负权重 {#ex17}
+
+设
+$$\mathbf x=A\mathbf1+\mathbf s+\mathbf w,\qquad
+\mathbf s=(1,2)^T,\qquad
+\mathbf w\sim\mathcal N\left(\mathbf0,\begin{bmatrix}1&3/2\\3/2&4\end{bmatrix}\right).$$
+
+1. 验证协方差正定，求 $A$ 的 MVUE 及方差。
+2. 当观测 $\mathbf x=(4,6)^T$ 时求估计值，与减去偏置后的普通均值比较其误差方差。
+3. 给出一种白化变换，解释负的观测权重为什么不矛盾。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+协方差的首个顺序主子式为 $1$，行列式为 $7/4>0$，故正定。令 $\mathbf y=\mathbf x-\mathbf s$。对一般矩阵 $\begin{bmatrix}1&c\\c&4\end{bmatrix}$，常数幅度的权重为
+$$a_1=\frac{4-c}{5-2c},\qquad a_2=\frac{1-c}{5-2c}.$$
+取 $c=3/2$，得
+$$\boxed{\widehat A=\tfrac54(x_1-1)-\tfrac14(x_2-2)},\qquad
+\boxed{\operatorname{Var}(\widehat A)=\frac{4-c^2}{5-2c}=\frac78}.$$
+权重之和为 $1$，因此无偏；高斯线性模型使它达到 CRLB。
+
+观测下 $\mathbf y=(3,4)^T$，$\widehat A=11/4$。普通均值为 $7/2$，其方差为 $(1+4+2c)/4=2$，高于 $7/8$。两个实际估计值的大小本身不能说明哪次更接近未知真值，比较的是模型下误差方差。
+
+Cholesky 因子可取
+$$\mathbf L=\begin{bmatrix}1&0\\3/2&\sqrt7/2\end{bmatrix},\qquad\mathbf C=\mathbf L\mathbf L^T.$$
+用 $\mathbf L^{-1}$ 左乘 $\mathbf y$ 和 $\mathbf1$，变成单位协方差模型后做 OLS。第二个噪声较强且与第一个正相关，适当减去第二观测可抵消共同噪声；无偏只约束权重和，不要求所有权重非负。
+
+:::
+
+## 第12题：Fourier 系数估计、正交性与例外点 {#ex18}
+
+设独立高斯白噪声中的信号为
+$$x[n]=c+\sum_{k=1}^M\left(a_k\cos\frac{2\pi kn}N+b_k\sin\frac{2\pi kn}N\right)+w[n],$$
+其中 $w[n]$ 独立同分布于 $\mathcal N(0,\sigma^2)$，$M$ 为非负整数且 $M\le\lfloor(N-1)/2\rfloor$。
+
+1. 用单位根求和证明设计矩阵各列正交，写出各列平方范数。
+2. 求所有系数的 MVUE、方差，并给出与 DFT 的关系。
+3. 若 $N$ 为偶数，再加入 Nyquist 余弦项 $d\cos(\pi n)$，应怎样估计？为何不能同时辨识 Nyquist 正弦系数？若频率不在 DFT 网格上，原公式是否仍能直接用？
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+使用
+$$\sum_{n=0}^{N-1}e^{j2\pi qn/N}=N\mathbf1_{\{q\equiv0\pmod N\}},$$
+令 $c_k[n]=\cos(2\pi kn/N)$、$s_k[n]=\sin(2\pi kn/N)$。对 $1\le k,l\le M$，积化和差给出
+$$\sum_n c_k[n]c_l[n]=\tfrac12\sum_n(c_{k-l}[n]+c_{k+l}[n])=\tfrac N2\mathbf1_{\{k=l\}}.$$
+这里 $0<k+l<N$，且 $k-l$ 只有在 $k=l$ 时才是 $N$ 的倍数。正弦乘积对应两项之差，故也得到 $N\mathbf1_{\{k=l\}}/2$。正余弦混合项只含正弦，和为零。各非直流列与常数列正交，常数列的范数平方为 $N$。由于高斯白噪声下 LS 的协方差达到逆信息矩阵，逐列投影便得到 MVUE
+$$\widehat c=\frac1N\sum_nx[n],\quad
+\widehat a_k=\frac2N\sum_nx[n]\cos\frac{2\pi kn}N,\quad
+\widehat b_k=\frac2N\sum_nx[n]\sin\frac{2\pi kn}N.$$
+方差分别为 $\sigma^2/N,2\sigma^2/N,2\sigma^2/N$，不同系数估计不相关，联合高斯进一步保证独立。
+
+若 $X[k]=\sum_nx[n]e^{-j2\pi kn/N}$，则
+$$\widehat c=X[0]/N,\qquad\widehat a_k=2\operatorname{Re}X[k]/N,\qquad\widehat b_k=-2\operatorname{Im}X[k]/N.$$
+
+Nyquist 余弦列为 $(-1)^n$，范数平方为 $N$，所以
+$$\widehat d=\frac1N\sum_n(-1)^nx[n],\qquad\operatorname{Var}(\widehat d)=\sigma^2/N.$$
+由于 $\sin(\pi n)=0$，其系数不可辨识。已知的非网格频率通常破坏列正交性，若设计矩阵满列秩且噪声仍为白噪声，可用 $(\mathbf H^T\mathbf H)^{-1}\mathbf H^T\mathbf x$。若对数据加窗，窗函数也会改变噪声协方差，求 MVUE 时需同时处理变换后的设计矩阵与协方差。
+
+:::
+
+# 第5章 一般最小方差无偏估计（General Minimum Variance Unbiased Estimation）
+
+## 第13题：高斯均值的充分统计量与条件分布 {#ex19}
+
+设 $N\ge2$，$x[n]$ 独立同分布于 $\mathcal N(A,\sigma^2)$。前两问只有 $A$ 未知。
+
+1. 用因子分解证明 $T=\sum_nx[n]$ 对未知 $A$ 充分。
+2. 求 $\mathbf x\mid T=t$ 的条件均值和协方差，解释其退化性，以及条件分布为什么不含 $A$。
+3. 若 $A$、$\sigma^2$ 均未知，应保留什么自然充分统计量？只保留 $T$ 是否仍足够？
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 联合密度可分为
+$$p(\mathbf x;A)=(2\pi\sigma^2)^{-N/2}e^{-\sum_nx[n]^2/(2\sigma^2)}
+\exp\left(\frac{AT}{\sigma^2}-\frac{NA^2}{2\sigma^2}\right),$$
+参数与数据的联系只通过 $T$，故充分。
+
+**（2）** 令 $\mathbf r=\mathbf x-(T/N)\mathbf1$。它与 $T$ 的协方差为零；由于联合高斯，二者独立，而且
+$$\mathbb E\mathbf r=0,\qquad\operatorname{Cov}(\mathbf r)=\sigma^2\left(\mathbf I-\frac{\mathbf1\mathbf1^T}N\right).$$
+因此给定 $T=t$，
+$$\mathbb E[\mathbf x\mid T=t]=\frac tN\mathbf1,\qquad
+\operatorname{Cov}(\mathbf x\mid T=t)=\sigma^2\left(\mathbf I-\frac{\mathbf1\mathbf1^T}N\right).$$
+协方差秩为 $N-1$，条件分布限制在 $\mathbf1^T\mathbf x=t$ 的超平面上。两参数中 $A$ 已消失，正是充分性的条件分布解释。
+
+**（3）** 联合未知时，$(\sum_nx[n],\sum_nx[n]^2)$ 充分。只保留总和会丢掉关于方差的残差能量；上面条件协方差仍含未知 $\sigma^2$，所以 $T$ 对整个二参数问题不充分。
+
+:::
+
+## 第14题：相邻和是否保留全部均值信息 {#ex22}
+
+设 $x[n]$ 独立同分布于 $\mathcal N(A,\sigma^2)$，$\sigma^2$ 已知。只保存
+$$\mathbf y=(x[0]+x[1],\ldots,x[N-2]+x[N-1])^T=\mathbf B\mathbf x,\quad N\ge2.$$
+
+1. 分别研究 $N$ 为偶数、奇数时 $\mathbf y$ 对 $A$ 是否充分，给出明确论证。
+2. **拓展**：利用 $\ker\mathbf B$ 求压缩后观测关于 $A$ 的 Fisher 信息，并与原数据的 $N/\sigma^2$ 比较。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+令 $\mathbf v=(1,-1,1,-1,\ldots)^T$，则 $\ker\mathbf B=\operatorname{span}\{\mathbf v\}$。
+
+当 $N$ 偶数，$\sum_nx[n]=y_0+y_2+\cdots+y_{N-2}$ 可恢复；该总和对 $A$ 充分，所以 $\mathbf y$ 也充分。
+
+当 $N$ 为奇数，$\mathbf1^T\mathbf v=1$。令 $T=\mathbf1^T\mathbf x$，$Z=\mathbf v^T\mathbf x$。沿 $\mathbf x\mapsto\mathbf x+c\mathbf v$ 移动时，$\mathbf y$ 不变，$T$ 却发生变化。进一步，$\operatorname{Cov}(Z,\mathbf y)=\sigma^2\mathbf v^T\mathbf B^T=0$，联合高斯性给出独立性。于是 $Z\mid\mathbf y\sim\mathcal N(A,N\sigma^2)$ 仍依赖 $A$，直接证明 $\mathbf y$ 不充分。
+
+压缩后均值为 $A\mathbf B\mathbf1$、协方差为 $\sigma^2\mathbf B\mathbf B^T$，后者正定，因为 $\mathbf B$ 满行秩。其信息为
+$$\mathcal I_y=\frac1{\sigma^2}\mathbf1^T\mathbf B^T(\mathbf B\mathbf B^T)^{-1}\mathbf B\mathbf1.$$
+中间矩阵是到行空间的正交投影，即 $\mathbf I-\mathbf v\mathbf v^T/N$，所以
+$$\boxed{\mathcal I_y=\frac1{\sigma^2}\left(N-\frac{(\mathbf1^T\mathbf v)^2}N\right)}.$$
+偶数时仍为 $N/\sigma^2$；奇数时为 $(N-1/N)/\sigma^2$，严格损失信息。本结论特指已知方差的高斯均值模型。
+
+:::
+
+## 第15题：Rao–Blackwell 化与平方参数的 UMVU {#ex23}
+
+仍设 $x[n]\overset{\mathrm{i.i.d.}}\sim\mathcal N(A,\sigma^2)$，$A\in\mathbb R$。
+
+1. 以 $x[0]$ 为初始估计，求 $\mathbb E[x[0]\mid T]$，$T=\sum_nx[n]$，并证明方差不增加。
+2. 以 $x[0]^2-\sigma^2$ 为 $A^2$ 的初始无偏估计，求其 Rao–Blackwell 改进。
+3. 说明 $T$ 的完全性，利用 Lehmann–Scheffé 证明两个改进估计均为相应目标的唯一 UMVU。可使用满秩指数族在自然参数空间含开集时其自然统计量完全的定理。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+由条件均值或交换对称性，$\mathbb E[x[0]\mid T]=T/N$。全方差公式给出
+$$\operatorname{Var}(U)=\operatorname{Var}(\mathbb E[U\mid T])+\mathbb E[\operatorname{Var}(U\mid T)],$$
+因此条件期望不增加方差；本例由 $\sigma^2$ 变为 $\sigma^2/N$。充分性保证条件期望可不含未知 $A$，成为合法估计量。
+
+由第13题，$\operatorname{Var}(x[0]\mid T)=\sigma^2(1-1/N)$，所以
+$$\mathbb E[x[0]^2-\sigma^2\mid T]
+=\frac{T^2}{N^2}+\sigma^2(1-1/N)-\sigma^2
+=\boxed{\overline x^2-\sigma^2/N}.$$
+
+联合密度自然参数为 $A/\sigma^2\in\mathbb R$，自然统计量为 $T$，是满足所给定理条件的一参数满秩指数族。故 $T$ 完全充分。两个改进估计都是 $T$ 的有限方差无偏函数，由 Lehmann–Scheffé 均为唯一 UMVU。
+
+证明其最优性的逻辑是：任何竞争无偏估计先条件化后方差不会增大；条件化结果与候选的差是对所有参数零均值的 $T$ 的函数，完全性使该差几乎处处为零。第6题表明平方参数的 UMVU 仍严格高于 CRLB，因此 UMVU 不等于“必定达到 CRLB”。
+
+:::
+
+## 第16题：支撑依赖参数时，改用充分统计量 {#ex24}
+
+设 $X_1,\ldots,X_N\overset{\mathrm{i.i.d.}}\sim U(0,\theta)$，$\theta>0$，采用含边界的密度版本
+$$p(\mathbf x;\theta)=\theta^{-N}\mathbf1_{\{0\le x_i\le\theta,\ \forall i\}}.$$
+
+1. 说明为什么不能忽略指示函数后直接套普通正则 CRLB。
+2. 令 $M=\max_iX_i$，求其密度、均值与方差，并给出 MLE。
+3. 构造 $\theta$ 的无偏估计，证明 $M$ 完全充分，进而给出 UMVU 及其方差。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+若只对 $-N\log\theta$ 求导，会得到得分 $-N/\theta$，期望不为零，已经不满足普通正则 CRLB 的恒等式。问题在于积分区域也随 $\theta$ 改变，不能忽略边界求导。
+
+由 $P(M\le m)=(m/\theta)^N$（$0\le m\le\theta$），
+$$f_M(m)=\frac{Nm^{N-1}}{\theta^N}\mathbf1_{[0,\theta]}(m),\qquad
+\mathbb EM^q=\frac{N}{N+q}\theta^q\quad(q>0).$$
+因此
+$$\mathbb EM=\frac N{N+1}\theta,\qquad
+\operatorname{Var}(M)=\frac{N\theta^2}{(N+1)^2(N+2)}.$$
+在 $M>0$ 时，似然在 $\theta\ge M$ 上严格递减，故 $\widehat\theta_{\mathrm{ML}}=M$ 几乎处处成立。若恰好所有样本均为零，则似然在 $\theta\downarrow0$ 时无界，此事件概率为零。
+
+无偏修正为
+$$\boxed{\widehat\theta_u=\frac{N+1}{N}M},\qquad
+\boxed{\operatorname{Var}(\widehat\theta_u)=\frac{\theta^2}{N(N+2)}}.$$
+因子分解中与 $\theta$ 有关的部分为 $\theta^{-N}\mathbf1_{\{M\le\theta\}}$，所以 $M$ 充分。若对所有 $\theta$ 有 $\mathbb E_\theta q(M)=0$，则
+$$\int_0^\theta q(m)m^{N-1}dm=0.$$
+对 $\theta$ 求导得 $q(\theta)\theta^{N-1}=0$ 几乎处处，因此 $q(M)=0$ 对各 $\theta$ 几乎处处成立，$M$ 完全。于是无偏修正由 Lehmann–Scheffé 为 UMVU；无需普通正则 CRLB 可适用。
+
+:::
+
+# 第6章 最佳线性无偏估计（Best Linear Unbiased Estimators）
+
+## 第17题：有确定性偏置的 BLUE 及其唯一性（作业 III） {#ex20}
+
+设
+$$\mathbf x=\mathbf H\boldsymbol\theta+\mathbf s+\mathbf w,$$
+其中 $\mathbf H\in\mathbb R^{N\times p}$ 已知、$N>p$、秩为 $p$，$\mathbf s$ 已知。噪声满足 $\mathbb E\mathbf w=\mathbf0$，已知 $\operatorname{Cov}(\mathbf w)=\mathbf C\succ0$。允许对扣除已知偏置后的数据作线性估计，等价于对原始数据作仿射估计。
+
+1. 求 $\boldsymbol\theta$ 的 BLUE 和误差协方差，不假设高斯性。
+2. 用与任意线性无偏竞争者的比较，证明协方差最优性和唯一性。
+3. 说明估计量对原始 $\mathbf x$ 是线性还是仿射；若噪声再满足高斯性，可增加哪些结论？
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+令 $\mathbf y=\mathbf x-\mathbf s$。若 $\widehat{\boldsymbol\theta}=\mathbf K\mathbf x+\mathbf b$，则对每个 $\boldsymbol\theta$ 无偏要求 $\mathbf K\mathbf H=\mathbf I_p$ 且 $\mathbf b=-\mathbf K\mathbf s$。于是所有竞争者均可写成 $\mathbf K\mathbf y$。候选解为
+$$\boxed{\mathbf K_\star=(\mathbf H^T\mathbf C^{-1}\mathbf H)^{-1}\mathbf H^T\mathbf C^{-1}},$$
+$$\boxed{\widehat{\boldsymbol\theta}=\mathbf K_\star(\mathbf x-\mathbf s)},\qquad
+\boxed{\operatorname{Cov}(\widehat{\boldsymbol\theta})=(\mathbf H^T\mathbf C^{-1}\mathbf H)^{-1}}.$$
+
+任一线性无偏竞争者写成 $\mathbf K=\mathbf K_\star+\mathbf D$，有 $\mathbf D\mathbf H=0$。于是
+$$\mathbf K_\star\mathbf C\mathbf D^T=(\mathbf H^T\mathbf C^{-1}\mathbf H)^{-1}\mathbf H^T\mathbf D^T=0,$$
+$$\operatorname{Cov}(\mathbf K\mathbf y)=\operatorname{Cov}(\mathbf K_\star\mathbf y)+\mathbf D\mathbf C\mathbf D^T\succeq\operatorname{Cov}(\mathbf K_\star\mathbf y).$$
+当协方差矩阵相等时，$\mathbf D\mathbf C\mathbf D^T=0$，由 $\mathbf C\succ0$ 得 $\mathbf D=0$，故最优矩阵唯一。
+
+估计对减去偏置的数据 $\mathbf y$ 线性，对原始 $\mathbf x$ 通常仿射：$\mathbf K_\star\mathbf x-\mathbf K_\star\mathbf s$。不能漏减已知偏置。若 $\mathbf w$ 为高斯且协方差不依赖参数，它还为 MLE，达到矩阵 CRLB，并在所有无偏估计中最优。没有高斯性时，上述二阶推导只保证 BLUE。
+
+:::
+
+## 第18题：标量 BLUE 的 Lagrange 推导 {#ex21}
+
+设 $\mathbf x=\theta\mathbf h+\mathbf w$，其中 $\mathbf h\ne\mathbf0$ 已知，$\mathbb E\mathbf w=0$、协方差为已知 $\mathbf C\succ0$。
+
+1. 在 $\widehat\theta=\mathbf a^T\mathbf x$ 中求最小方差无偏权重，要求写出 Lagrange 方程。
+2. 用可行扰动证明最优解唯一。
+3. 当噪声相互不相关、方差分别为 $v_n$ 时写出权重；进一步取 $h_n=1$，解释逆方差加权。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+无偏条件为 $\mathbf a^T\mathbf h=1$，目标为 $\mathbf a^T\mathbf C\mathbf a$。设
+$$L=\mathbf a^T\mathbf C\mathbf a+\lambda(\mathbf a^T\mathbf h-1).$$
+驻点 $2\mathbf C\mathbf a+\lambda\mathbf h=0$，代入约束得到
+$$\boxed{\mathbf a_\star=\frac{\mathbf C^{-1}\mathbf h}{\mathbf h^T\mathbf C^{-1}\mathbf h}},\qquad
+\operatorname{Var}(\widehat\theta)=\frac1{\mathbf h^T\mathbf C^{-1}\mathbf h}.$$
+
+对可行扰动 $\mathbf a=\mathbf a_\star+\mathbf d$，$\mathbf d^T\mathbf h=0$。交叉项为零，故目标增加 $\mathbf d^T\mathbf C\mathbf d$，非零扰动时严格为正，因此唯一。
+
+不相关噪声下
+$$a_n=\frac{h_n/v_n}{\sum_mh_m^2/v_m}.$$
+取 $h_n=1$ 后，$a_n=(1/v_n)/\sum_m1/v_m$。方差小的样本精度高，权重大；高斯性并非此最优线性权重所需条件。
+
+:::
+
+# 第7章 最大似然估计（Maximum Likelihood Estimation）
+
+## 第19题：无结构确定性信号的 MLE（作业 IV） {#ex25}
+
+观测
+$$x[n]=s[n]+w[n],\qquad n=0,\ldots,N-1,$$
+其中 $w[n]$ 独立同分布于 $\mathcal N(0,\sigma^2)$，方差已知。$s[n]$ 是未知确定性信号，各个分量均可自由取任意实数。
+
+1. 将 $\mathbf s=(s[0],\ldots,s[N-1])^T$ 视为 $N$ 维参数，求其 MLE。
+2. 求该估计的误差协方差与总 MSE，并计算信息矩阵，说明是否有效。
+3. 解释为何不能仅凭“信号”二字擅自增加平滑或低维模型；增加 $N$ 是否自动降低每个样本的误差方差？
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+联合对数似然为
+$$\ell(\mathbf s)=-\frac N2\log(2\pi\sigma^2)-\frac1{2\sigma^2}\|\mathbf x-\mathbf s\|^2.$$
+其梯度为 $(\mathbf x-\mathbf s)/\sigma^2$，Hessian 为 $-\mathbf I_N/\sigma^2\prec0$。所以唯一全局最大值是
+$$\boxed{\widehat s[n]=x[n],\quad\widehat{\mathbf s}=\mathbf x}.$$
+估计误差为 $\mathbf w$，因此
+$$\operatorname{Cov}(\widehat{\mathbf s})=\sigma^2\mathbf I_N,\qquad
+\mathbb E\|\widehat{\mathbf s}-\mathbf s\|^2=N\sigma^2.$$
+信息矩阵为 $\mathcal I=\mathbf I_N/\sigma^2$，逆矩阵等于误差协方差，估计无偏且有效。
+
+每增加一个样本，也增加一个待估的信号分量；每个参数仍只有一个直接带噪观测，单分量方差仍是 $\sigma^2$。若要求平滑、带限或 $\mathbf s=\mathbf H\theta$，已改变参数空间，估计问题及答案都会改变。原题没有这些约束。
+
+:::
+
+## 第20题：未知噪声方差、残差自由度与 MLE 不存在 {#ex26}
+
+设 $\mathbf x=\mathbf H\boldsymbol\theta+\mathbf w$，已知 $\mathbf H\in\mathbb R^{N\times p}$ 满列秩，$\mathbf w\sim\mathcal N(\mathbf0,v\mathbf I_N)$，$\boldsymbol\theta$ 与 $v>0$ 都未知。
+
+1. 当 $N>p$ 且观测不能被精确拟合时，求联合 MLE。
+2. 求方差估计的偏差，给出无偏修正，并说明残差平方和的分布。
+3. 当 $N=p$ 且 $\mathbf H$ 可逆时分析似然是否存在最大值。将结论用于第19题中连噪声方差也未知的情形。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+记 $\mathrm{RSS}(\boldsymbol\theta)=\|\mathbf x-\mathbf H\boldsymbol\theta\|^2$，有
+$$\ell(\boldsymbol\theta,v)=-\frac N2\log(2\pi v)-\frac{\mathrm{RSS}(\boldsymbol\theta)}{2v}.$$
+固定 $v$ 时最大化似然等价于 OLS。代入最小残差平方和 $\mathrm{RSS}_*$ 后，剖面对数似然的导数为 $(\mathrm{RSS}_*-Nv)/(2v^2)$。当 $\mathrm{RSS}_*>0$ 时，导数在 $v=\mathrm{RSS}_*/N$ 处由正变负，故
+$$\widehat{\boldsymbol\theta}=(\mathbf H^T\mathbf H)^{-1}\mathbf H^T\mathbf x,\qquad
+\boxed{\widehat v_{\mathrm{ML}}=\mathrm{RSS}(\widehat{\boldsymbol\theta})/N}.$$
+题设非零残差保证 $\widehat v>0$。在 $N>p$ 的高斯模型下非零残差以概率 $1$ 成立。
+
+设 $\mathbf P=\mathbf H(\mathbf H^T\mathbf H)^{-1}\mathbf H^T$。残差为 $(\mathbf I-\mathbf P)\mathbf w$，投影矩阵秩 $N-p$，因此
+$$\mathrm{RSS}/v\sim\chi^2_{N-p},\quad\mathbb E\mathrm{RSS}=(N-p)v.$$
+MLE 的偏差为 $-pv/N$；无偏估计为 $\widehat v_u=\mathrm{RSS}/(N-p)$。高斯正交投影还保证拟合参数估计与残差独立。
+
+若 $N=p$ 且 $\mathbf H$ 可逆，可精确拟合 $\boldsymbol\theta=\mathbf H^{-1}\mathbf x$，此时 $\ell=-N\log(2\pi v)/2\to+\infty$（$v\downarrow0$）。参数空间要求 $v>0$，故没有联合最大值，不能把 $v=0$ 当合法 MLE。第19题的自由信号模型相当于 $\mathbf H=\mathbf I_N$，因此未知方差时同样发生这个问题。
+
+:::
+
+## 第21题：噪声分布与边界会改变 MLE {#ex27}
+
+分别解以下两个模型。
+
+1. $x[n]=A+w[n]$，$N=2m+1$，$w[n]$ 独立且服从已知尺度 $b$ 的 Laplace 密度 $e^{-|w|/b}/(2b)$。从似然求 $A$ 的 MLE，解释它为何一般不是样本均值。
+2. 噪声改为独立 $\mathcal N(0,\sigma^2)$，但参数限制为 $A\ge0$。求 MLE，分别讨论 $\overline x\ge0$ 与 $\overline x<0$。
+3. 对第2问，在真实 $A=0$ 时求估计期望，说明为何不能直接用无偏 CRLB 宣称该估计有效。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 对数似然等于常数减 $b^{-1}\sum_n|x[n]-A|$。设排序为 $x_{(1)}\le\cdots\le x_{(N)}$，在不与样本重合的点，绝对偏差和的斜率是左侧样本数减右侧样本数。最小值在中位数：
+$$\boxed{\widehat A_{\mathrm{ML}}=x_{(m+1)}}.$$
+高斯噪声对应平方损失、Laplace 对应绝对损失，故不能在任意噪声模型中把 LS 自动称为 MLE。
+
+**（2）** 高斯似然需最小化 $\sum_n(x[n]-A)^2=\sum_n(x[n]-\overline x)^2+N(A-\overline x)^2$，限制 $A\ge0$，故
+$$\boxed{\widehat A_{\mathrm{ML}}=\max(0,\overline x)}.$$
+当均值为负时，最大值位于边界，不满足无约束得分为零。
+
+**（3）** 令 $v=\sigma^2/N$，$A=0$ 时 $\overline x\sim\mathcal N(0,v)$，
+$$\mathbb E\max(0,\overline x)=\int_0^\infty\frac{z}{\sqrt{2\pi v}}e^{-z^2/(2v)}dz=\sqrt{\frac v{2\pi}}>0.$$
+估计有偏，而且参数值在边界，不能直接套用普通内点无偏 CRLB 的有效性结论。
+
+:::
+
+## 第22题：MLE 不变性、有限样本与渐近有效性 {#ex28}
+
+设 $x[n]\overset{\mathrm{i.i.d.}}\sim\mathcal N(0,v)$，$v>0$ 未知。
+
+1. 求 $v$ 的 MLE，验证它无偏并达到 CRLB。
+2. 要估计 $\eta=\log v$，利用 MLE 不变性写出估计。用 Jensen 不等式说明其有限样本偏差方向。
+3. 利用 CLT 与 Delta 方法求 $\sqrt N(\widehat\eta-\eta)$ 的极限分布，并与函数参数 CRLB 比较。区分有限样本无偏有效性和渐近有效性。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 令 $S=\sum_n x[n]^2$。由 $\ell'(v)=(S-Nv)/(2v^2)$，若 $S>0$，则唯一最大值点为 $\widehat v=S/N$。因 $S/v\sim\chi^2_N$，估计量期望为 $v$、方差为 $2v^2/N$，达到第 7 题的下界。全零样本使似然在 $v\downarrow0$ 时无界，在本模型下该事件概率为零。
+
+**（2）** 变换一一对应，故 $\widehat\eta_{\mathrm{ML}}=\log\widehat v$。$\log$ 严格凹，$\widehat v$ 非退化，且相应期望存在，所以
+$$\mathbb E\log\widehat v<\log\mathbb E\widehat v=\log v.$$
+MLE 不变性不保留无偏性。
+
+**（3）** 因 $x[n]^2$ 的均值为 $v$、方差为 $2v^2$，
+$$\sqrt N(\widehat v-v)\overset d\longrightarrow\mathcal N(0,2v^2).$$
+取 $g(v)=\log v$，$g'=1/v$，得到
+$$\boxed{\sqrt N(\widehat\eta-\eta)\overset d\longrightarrow\mathcal N(0,2)}.$$
+一阶方差近似为 $2/N$，与无偏估计 $\log v$ 的函数 CRLB $g'^2/\mathcal I(v)=2/N$ 一致。但这里 $\widehat\eta$ 有偏；极限分布的结果不能证明其任意有限 $N$ 下无偏或精确达到下界。它说明该正则变换 MLE 的渐近效率。
+
+:::
+
+## 第23题：Newton 与 Fisher scoring 的一次更新 {#ex46}
+
+设 $x[n]\overset{\mathrm{i.i.d.}}\sim\mathcal N(0,v)$，写 $v=e^\eta$，观测满足 $N^{-1}\sum_nx[n]^2=2$。
+
+1. 求 $\eta$ 的对数似然、得分、Hessian 与 Fisher 信息。
+2. 从 $\eta_0=0$ 分别作一次 Newton 与 Fisher scoring 更新，与精确 MLE 比较。
+3. 说明对数参数化、阻尼及线搜索各解决什么问题。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+令 $S=\sum_nx[n]^2$，
+$$\ell=-N\eta/2-Se^{-\eta}/2+\text{常数},\quad g=-N/2+Se^{-\eta}/2,$$
+$$H=-Se^{-\eta}/2,\qquad\mathcal I_\eta=N/2.$$
+Newton 增量 $-g/H=1-Ne^\eta/S$，所以 $\eta_1^{\mathrm N}=1/2$。Fisher scoring 增量 $g/\mathcal I=Se^{-\eta}/N-1$，所以 $\eta_1^{\mathrm F}=1$。精确解为 $\widehat\eta=\log2$，两条路径不同。
+
+对数参数化保证迭代中的 $v>0$；阻尼/线搜索控制一步的跨度并检查似然上升。参数化本身不保证一步到最优；一般非凹问题也不能靠这两种迭代保证全局最大值。
+
+:::
+
+## 第24题：一个可手算的 EM 更新 {#ex47}
+
+设 $x_n=A+2Z_n+w_n$，其中所有 $Z_n$ 与 $w_n$ 相互独立，$Z_n\sim\mathrm{Bernoulli}(1/2)$、$w_n\sim\mathcal N(0,1)$。只有 $A$ 未知。观测为 $x_1=0,x_2=1$。
+
+1. 写出边缘似然，以及给定当前 $A_k$ 的责任概率 $r_n=P(Z_n=1\mid x_n;A_k)$。
+2. 写完整数据对数似然的条件期望，并推导 M 步。
+3. 从 $A_0=0$ 作一次更新。说明精确 EM 对观测似然的保证，并判断它能否保证收敛到全局最大值。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+令 $\varphi$ 为标准正态密度，边缘密度是 $\tfrac12\varphi(x_n-A)+\tfrac12\varphi(x_n-A-2)$，样本间取乘积。E 步为
+$$r_n=\frac{\varphi(x_n-A_k-2)}{\varphi(x_n-A_k)+\varphi(x_n-A_k-2)}.$$
+完整数据中与 $A$ 有关的期望项为
+$$Q(A\mid A_k)=-\tfrac12\sum_n\big((1-r_n)(x_n-A)^2+r_n(x_n-A-2)^2\big)+\text{常数}.$$
+求导得 $\boxed{A_{k+1}=N^{-1}\sum_n(x_n-2r_n)}$。注意 $r_n$ 固定用旧参数算，不能在 M 步又把它当作新参数的函数求导。
+
+初值零时，$r_1=1/(1+e^2)$、$r_2=1/2$，所以
+$$\boxed{A_1=-\frac1{1+e^2}\approx-0.1192}.$$
+记 $\ell$ 为观测对数似然。由 Jensen 不等式，$\ell(A_{k+1})-\ell(A_k)\ge Q(A_{k+1}\mid A_k)-Q(A_k\mid A_k)\ge0$。这只保证精确 EM 的观测似然单调不减。一般非凸模型中，迭代可能停在局部极大点或其他驻点。
+
+:::
+
+# 第8章 最小二乘（Least Squares）
+
+## 第25题：一次完整的 OLS 与正交投影计算 {#ex29}
+
+已知
+$$\mathbf H=\begin{bmatrix}1&0\\1&1\\1&2\end{bmatrix},\qquad\mathbf x=\begin{bmatrix}1\\2\\2\end{bmatrix}.$$
+
+1. 从梯度推导正规方程，求 $\widehat{\boldsymbol\theta}$。
+2. 求拟合值、残差及残差平方和，验证残差与设计矩阵列空间正交。
+3. 写出投影矩阵并证明它对称、幂等。若实际模型为 $\mathbf x=\mathbf H\boldsymbol\theta+\mathbf w$，噪声独立、零均值、方差均为 $\sigma^2$，求参数误差协方差。再加上什么分布假设即可得到 MVUE 和 MLE 的结论？
+4. 改用二次模型 $x[n]=A+Bn+Cn^2+w[n]$ 拟合同一组数据，求系数，并解释未知噪声方差时为何会出现第20题的边界问题。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+由 $\nabla\|\mathbf x-\mathbf H\boldsymbol\theta\|^2=-2\mathbf H^T\mathbf x+2\mathbf H^T\mathbf H\boldsymbol\theta$，有
+$$\mathbf H^T\mathbf H=\begin{bmatrix}3&3\\3&5\end{bmatrix},\quad
+(\mathbf H^T\mathbf H)^{-1}=\begin{bmatrix}5/6&-1/2\\-1/2&1/2\end{bmatrix},\quad
+\mathbf H^T\mathbf x=\begin{bmatrix}5\\6\end{bmatrix}.$$
+因此 $\boxed{\widehat{\boldsymbol\theta}=(7/6,1/2)^T}$。
+
+拟合为 $(7/6,5/3,13/6)^T$，残差为 $(-1/6,1/3,-1/6)^T$，残差平方和为 $1/6$。残差总和与其按 $n$ 加权之和都为零，故 $\mathbf H^T\mathbf r=0$。
+
+投影矩阵为
+$$\mathbf P=\frac16\begin{bmatrix}5&2&-1\\2&2&2\\-1&2&5\end{bmatrix}.$$
+由 $\mathbf P=\mathbf H(\mathbf H^T\mathbf H)^{-1}\mathbf H^T$ 直接得 $\mathbf P^T=\mathbf P$、$\mathbf P^2=\mathbf P$。参数协方差为 $\sigma^2(\mathbf H^T\mathbf H)^{-1}$，只用二阶矩便可证明 BLUE。再有高斯噪声时，它同时为 MLE、达到 CRLB 的 MVUE。
+
+二次模型仍对 $(A,B,C)$ 线性。解三个插值方程得到 $(\widehat A,\widehat B,\widehat C)=(1,3/2,-1/2)$，残差为零。若噪声为独立零均值高斯噪声，且方差已知为正，插值解也最大化似然。若方差也未知且要求为正，精确拟合使似然在方差趋零时无界，无联合最大值。
+
+:::
+
+## 第26题：秩不足、伪逆与约束补足信息 {#ex30}
+
+设 $\mathbf x=\mathbf H\boldsymbol\theta+\mathbf w$。给定设计矩阵和一次观测
+$$\mathbf H=\begin{bmatrix}1&1\\2&2\end{bmatrix},\qquad\mathbf x=(1,0)^T.$$
+
+1. 求所有 OLS 解和最小范数解，说明哪些参数组合可辨识。
+2. 假设噪声零均值，且其分布固定、不依赖待估参数，解释为何不能对整个 $(\theta_1,\theta_2)$ 构造对所有参数无偏的估计量。
+3. 加入真实约束 $\theta_1=\theta_2$ 后求唯一解。对一般相容约束 $\mathbf A\boldsymbol\theta=\mathbf b$，用零空间参数化给出 LS 解唯一的条件。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+令 $c=\theta_1+\theta_2$，目标为 $(1-c)^2+4c^2$。求导得 $c=1/5$。因此全部解为
+$$\theta_1=\frac1{10}+t,\qquad\theta_2=\frac1{10}-t,\qquad t\in\mathbb R.$$
+最小范数解取 $t=0$，即 $(1/10,1/10)^T=\mathbf H^+\mathbf x$。数据只辨识和，不能辨识差；所有解给出同一拟合向量 $(1/5,2/5)^T$。
+
+若两个参数向量之差在 $\ker\mathbf H$ 中，其观测分布相同。任何估计量在相同分布下期望相同，不能同时等于这两个不同的真参数，所以不存在全参数无偏向量估计。使用伪逆只是选出一个解，未创造数据缺失的信息。
+
+约束使 $t=0$，故解唯一。一般取一特解 $\boldsymbol\theta_p$，令 $\mathbf Z$ 的列为 $\ker\mathbf A$ 的基，则
+$$\boldsymbol\theta=\boldsymbol\theta_p+\mathbf Z\eta,\quad\min_\eta\|\mathbf x-\mathbf H\boldsymbol\theta_p-\mathbf H\mathbf Z\eta\|^2.$$
+唯一性要求 $\mathbf H\mathbf Z$ 满列秩，等价于 $\ker\mathbf H\cap\ker\mathbf A=\{0\}$；前提是约束相容。
+
+:::
+
+## 第27题：权重选择与真实误差协方差 {#ex31}
+
+设 $\mathbf x=A\mathbf1+\mathbf w$，$\mathbb E\mathbf w=0$，$\operatorname{Cov}(\mathbf w)=\operatorname{diag}(1,4,9)$。
+
+1. 用 WLS 推导最优线性无偏权重和方差。
+2. 若错误地使用单位权矩阵，求估计量及其真实方差。
+3. 对一般满列秩 $\mathbf H$、指定 $\mathbf W\succ0$ 及真实噪声协方差 $\mathbf C$，推导 WLS 协方差的“三明治”表达，并说明何时简化为 $(\mathbf H^T\mathbf W\mathbf H)^{-1}$。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+对未知常数 $A$，取 $\mathbf W=\operatorname{diag}(1,1/4,1/9)$，对 $\sum_i (x_i-A)^2/v_i$ 求导得 $\sum_i(x_i-\widehat A)/v_i=0$。由第 18 题，这给出 BLUE。逆方差之和为 $1+1/4+1/9=49/36$，所以
+$$\boxed{\widehat A=\frac{36x_1+9x_2+4x_3}{49}},\qquad\boxed{\operatorname{Var}(\widehat A)=36/49}.$$
+单位权矩阵得到普通平均，方差为 $(1+4+9)/9=14/9$，仍无偏但不再 BLUE。
+
+一般令 $\mathbf K_W=(\mathbf H^T\mathbf W\mathbf H)^{-1}\mathbf H^T\mathbf W$，由 $\widehat{\boldsymbol\theta}-\boldsymbol\theta=\mathbf K_W\mathbf w$，
+$$\boxed{\operatorname{Cov}(\widehat{\boldsymbol\theta})=
+(\mathbf H^T\mathbf W\mathbf H)^{-1}\mathbf H^T\mathbf W\mathbf C\mathbf W\mathbf H(\mathbf H^T\mathbf W\mathbf H)^{-1}}.$$
+令 $\mathbf G=\mathbf H^T\mathbf W\mathbf H$。将上式左右各乘 $\mathbf G$，可见协方差等于 $\mathbf G^{-1}$ 的充要条件为 $\mathbf H^T\mathbf W\mathbf C\mathbf W\mathbf H=\mathbf H^T\mathbf W\mathbf H$。当 $\mathbf C\succ0$ 时，取 $\mathbf W=\mathbf C^{-1}$ 即满足该条件。若 $\mathbf W=c\mathbf C^{-1}$、$c>0$，估计相同，真实协方差为 $c\mathbf G^{-1}$。
+
+:::
+
+## 第28题：增加一列的阶数递归 LS {#ex48}
+
+观测 $\mathbf x=(1,2,2)^T$。先用常数列 $\mathbf H_1=\mathbf1$ 拟合，再增加 $\mathbf h=(0,1,2)^T$。
+
+1. 求旧参数、投影残差、新列的正交部分 $\mathbf z$。
+2. 不重新求二阶逆矩阵，用阶数递归公式求两个新参数。
+3. 验证投影矩阵更新与 RSS 的下降量。新列若属于原列空间会发生什么？
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+常数项估计为 $\widehat A_1=5/3$，投影为 $\mathbf P_1\mathbf x=(5/3)\mathbf1$，故旧残差为
+$$\mathbf r_1=\mathbf x-\mathbf P_1\mathbf x=(-2/3,1/3,1/3)^T,\qquad \|\mathbf r_1\|^2=2/3.$$
+新列均值为 $1$，所以 $\mathbf z=(\mathbf I-\mathbf P_1)\mathbf h=(-1,0,1)^T$。由
+$$\widehat\gamma=\frac{\mathbf z^T\mathbf x}{\mathbf z^T\mathbf z}=\frac12,$$
+旧常数系数更新为 $5/3-1\cdot1/2=7/6$。扩展解为 $\boxed{(7/6,1/2)^T}$，与批量直线拟合相同。
+
+因为 $\mathbf z$ 与常数列正交，
+$$\mathbf P_2=\frac{\mathbf1\mathbf1^T}3+\frac{\mathbf z\mathbf z^T}2
+=\frac16\begin{bmatrix}5&2&-1\\2&2&2\\-1&2&5\end{bmatrix},$$
+与第 25 题的批量投影一致。RSS 下降量为 $(\mathbf z^T\mathbf r_1)^2/(\mathbf z^T\mathbf z)=1/2$，新 RSS 为 $2/3-1/2=1/6$。若新列已在原列空间，则 $\mathbf z=0$，投影和 RSS 均不变，扩展后的系数无法唯一确定。
+
+:::
+
+## 第29题：增加一行的序贯 LS {#ex49}
+
+先用两条观测 $(n,x[n])=(0,1),(1,2)$ 拟合 $x[n]=A+Bn+w[n]$，再加入 $(2,2)$。
+
+1. 求旧参数估计与 $\mathbf B_2=(\mathbf H_2^T\mathbf H_2)^{-1}$。
+2. 用增益与创新更新参数和逆正规矩阵，验证与三样本批量解一致。
+3. 设新增观测为 $y=\mathbf h^T\boldsymbol\theta+\varepsilon$，$\varepsilon$ 与旧噪声独立且方差为 $v>0$。旧矩阵 $\mathbf B=(\mathbf H^T\mathbf C^{-1}\mathbf H)^{-1}$，其中 $\mathbf C$ 为旧噪声的正定协方差。写出加权递推，并解释用 $\mathbf B_0=\lambda^{-1}\mathbf I$（$\lambda>0$）初始化的含义。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+旧解为 $(1,1)^T$，$\mathbf B_2=\begin{bmatrix}1&-1\\-1&2\end{bmatrix}$。新增的设计行是 $\mathbf h^T=(1,2)$，故 $\mathbf B_2\mathbf h=(-1,3)^T$、$\mathbf h^T\mathbf B_2\mathbf h=5$。增益为 $\mathbf k=\mathbf B_2\mathbf h/(1+5)=(-1/6,1/2)^T$，创新为 $2-(1+2)=-1$。代入 $\widehat{\boldsymbol\theta}_3=\widehat{\boldsymbol\theta}_2-\mathbf k$ 和 $\mathbf B_3=\mathbf B_2-\mathbf k(\mathbf B_2\mathbf h)^T$ 得
+$$\boxed{\widehat{\boldsymbol\theta}_3=(7/6,1/2)^T},\qquad
+\boxed{\mathbf B_3=\begin{bmatrix}5/6&-1/2\\-1/2&1/2\end{bmatrix}}.$$
+更新前两样本刚好能精确拟合，不代表噪声方差为零；这里递推的是已指定目标下的 LS。
+
+独立新观测方差为 $v$ 时，
+$$\mathbf k=\frac{\mathbf B\mathbf h}{v+\mathbf h^T\mathbf B\mathbf h},\quad
+\widehat{\boldsymbol\theta}^+=\widehat{\boldsymbol\theta}+\mathbf k(y-\mathbf h^T\widehat{\boldsymbol\theta}),\quad
+\mathbf B^+=\mathbf B-\frac{\mathbf B\mathbf h\mathbf h^T\mathbf B}{v+\mathbf h^T\mathbf B\mathbf h}.$$
+有限的 $\lambda^{-1}\mathbf I$ 对应额外正则化/先验精度 $\lambda\mathbf I$；它与零信息不是同一初始化。无正则情形可先积累足够行得到满列秩设计。
+
+:::
+
+## 第30题：等式约束 LS 的闭式解及统计意义 {#ex32}
+
+设 $\mathbf H\in\mathbb R^{N\times p}$ 满列秩，$\mathbf A\in\mathbb R^{r\times p}$ 满行秩。求
+$$\min_\theta\|\mathbf x-\mathbf H\boldsymbol\theta\|^2\quad\text{s.t.}\quad\mathbf A\boldsymbol\theta=\mathbf b.$$
+
+1. 写出 KKT 方程，推导约束解，以无约束解 $\widehat{\boldsymbol\theta}_0$ 表示。
+2. 证明它是 $\mathbf G=\mathbf H^T\mathbf H$ 所定义距离下到约束集的投影，并直接验证约束。
+3. 设 $\mathbf x=\mathbf H\boldsymbol\theta+\mathbf w$，$\mathbb E\mathbf w=\mathbf0$，$\operatorname{Cov}(\mathbf w)=\sigma^2\mathbf I$。在真实约束成立时求误差协方差。若约束与真值不符，求偏差，并解释方差减小为何未必使 MSE 减小。
+4. 将目标改为使用已知正定权矩阵 $\mathbf W$ 的加权平方和，写出相应的约束解。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+令 $\mathbf G=\mathbf H^T\mathbf H$、$\widehat{\boldsymbol\theta}_0=\mathbf G^{-1}\mathbf H^T\mathbf x$。Lagrange 函数加 $\boldsymbol\lambda^T(\mathbf A\boldsymbol\theta-\mathbf b)$，驻点要求
+$$2\mathbf G\widehat{\boldsymbol\theta}_c-2\mathbf H^T\mathbf x+\mathbf A^T\boldsymbol\lambda=0,\qquad\mathbf A\widehat{\boldsymbol\theta}_c=\mathbf b.$$
+由 $\mathbf G\succ0$、$\mathbf A$ 满行秩，$\mathbf A\mathbf G^{-1}\mathbf A^T\succ0$，因此可消元。记
+$$\mathbf Q=\mathbf G^{-1}\mathbf A^T(\mathbf A\mathbf G^{-1}\mathbf A^T)^{-1},$$
+由驻点条件先得 $\widehat{\boldsymbol\theta}_c=\widehat{\boldsymbol\theta}_0-\tfrac12\mathbf G^{-1}\mathbf A^T\boldsymbol\lambda$。左乘 $\mathbf A$ 并令结果等于 $\mathbf b$，可解得 $\boldsymbol\lambda=2(\mathbf A\mathbf G^{-1}\mathbf A^T)^{-1}(\mathbf A\widehat{\boldsymbol\theta}_0-\mathbf b)$。代回即得
+$$\boxed{\widehat{\boldsymbol\theta}_c=\widehat{\boldsymbol\theta}_0-\mathbf Q(\mathbf A\widehat{\boldsymbol\theta}_0-\mathbf b)}.$$
+因为 $\mathbf A\mathbf Q=\mathbf I_r$，将约束解左乘 $\mathbf A$ 即得到 $\mathbf b$。
+
+利用正规方程消去交叉项，
+$$J(\boldsymbol\theta)=J(\widehat{\boldsymbol\theta}_0)+(\boldsymbol\theta-\widehat{\boldsymbol\theta}_0)^T\mathbf G(\boldsymbol\theta-\widehat{\boldsymbol\theta}_0),$$
+故约束解是该度量下的投影，而不一定是普通欧氏投影。
+
+设 $\mathbf T=\mathbf I-\mathbf Q\mathbf A$。无约束解无偏时，约束解的偏差为
+$$\boxed{\mathbb E\widehat{\boldsymbol\theta}_c-\boldsymbol\theta=-\mathbf Q(\mathbf A\boldsymbol\theta-\mathbf b)}.$$
+真实约束成立时偏差为零。无论约束真伪，协方差为
+$$\sigma^2\mathbf T\mathbf G^{-1}\mathbf T^T
+=\boxed{\sigma^2[\mathbf G^{-1}-\mathbf G^{-1}\mathbf A^T(\mathbf A\mathbf G^{-1}\mathbf A^T)^{-1}\mathbf A\mathbf G^{-1}]}.$$
+两个协方差之差 $\operatorname{Cov}(\widehat{\boldsymbol\theta}_0)-\operatorname{Cov}(\widehat{\boldsymbol\theta}_c)$ 半正定，秩为 $r$。因此各方向的方差均不增加。若约束错误，总 MSE 还要在协方差的迹上加 $\|\mathbf Q(\mathbf A\boldsymbol\theta-\mathbf b)\|^2$，它可能超过方差的降幅。真实约束缩小参数空间，比较 CRLB 时也应采用相应的参数空间。
+
+加权目标的推导完全相同，只需将 $\mathbf G$ 换成 $\mathbf G_W=\mathbf H^T\mathbf W\mathbf H$，将 $\widehat{\boldsymbol\theta}_0$ 换成 $\widehat{\boldsymbol\theta}_W=\mathbf G_W^{-1}\mathbf H^T\mathbf W\mathbf x$：
+$$\widehat{\boldsymbol\theta}_{c,W}=\widehat{\boldsymbol\theta}_W-\mathbf G_W^{-1}\mathbf A^T(\mathbf A\mathbf G_W^{-1}\mathbf A^T)^{-1}(\mathbf A\widehat{\boldsymbol\theta}_W-\mathbf b).$$
+
+:::
+
+## 第31题：非欧氏投影下的约束数值题 {#ex33}
+
+设
+$$\mathbf H=\operatorname{diag}(1,2),\qquad\mathbf x=(1,2)^T,\qquad\theta_1+\theta_2=1.$$
+
+1. 求无约束解和等式约束 LS 解，与把两个系数各减去 $1/2$ 的做法比较目标值。
+2. 在 $\mathbf x=\mathbf H\boldsymbol\theta+\mathbf w$、$\mathbb E\mathbf w=\mathbf0$、$\operatorname{Cov}(\mathbf w)=\sigma^2\mathbf I_2$ 且真实约束成立时，求约束估计的误差协方差及秩。
+3. 若另外重复写一条约束 $2\theta_1+2\theta_2=2$，解释为何某些逆矩阵会失效，如何处理。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+有 $\mathbf G=\operatorname{diag}(1,4)$、$\widehat{\boldsymbol\theta}_0=(1,1)^T$，而
+$$\mathbf Q=\frac{(1,1/4)^T}{1+1/4}=(4/5,1/5)^T.$$
+无约束解违反约束的量为 $1$，因此
+$$\boxed{\widehat{\boldsymbol\theta}_c=(1/5,4/5)^T}.$$
+此时目标为 $(4/5)^2+(2/5)^2=4/5$。普通欧氏投影为 $(1/2,1/2)^T$，目标为 $1/4+1=5/4$，更大。原因是第二个参数的残差代价权重为 $4$，应该改动更少。
+
+协方差为
+$$\boxed{\frac{\sigma^2}{5}\begin{bmatrix}1&-1\\-1&1\end{bmatrix}},$$
+秩为 $1$，系数和的误差为零、差的误差仍存在。
+
+重复约束使 $\mathbf A$ 不满行秩，$\mathbf A\mathbf G^{-1}\mathbf A^T$ 奇异。去掉重复行即可恢复同一个约束集与同一解；不能强行求逆，也不能把冗余约束解释成新增信息。
+
+:::
+
+## 第32题：不等式约束需要互补松弛 {#ex41}
+
+求
+$$\min_{\theta_1,\theta_2}(x_1-\theta_1)^2+(x_2-\theta_2)^2,
+\qquad\theta_1\ge0,\quad\theta_2\ge0.$$
+
+1. 写出 KKT 条件并求一般解。
+2. 取 $\mathbf x=(2,-1)^T$，给出解和乘子，并验证全部 KKT 条件。
+3. 解释为什么不能直接把两个不等式都当作等式 $\theta_1=\theta_2=0$；指出本题全局最优性与唯一性的理由。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+将约束写成 $-\theta_i\le0$，取
+$$L=\sum_i(x_i-\theta_i)^2-\sum_i\lambda_i\theta_i.$$
+KKT 条件为
+$$2(\theta_i-x_i)-\lambda_i=0,\quad\theta_i\ge0,\quad\lambda_i\ge0,\quad\lambda_i\theta_i=0.$$
+若 $x_i\ge0$，取 $\theta_i=x_i,\lambda_i=0$；若 $x_i<0$，取 $\theta_i=0,\lambda_i=-2x_i$。所以
+$$\boxed{\widehat\theta_i=\max(0,x_i)}.$$
+数值题得到 $\widehat\theta=(2,0)^T$、$\lambda=(0,2)^T$，逐项满足驻点、原始可行、对偶可行和互补松弛。只激活第二条约束；将两条全设等式会得到 $(0,0)^T$，目标为 $5$，比最优目标 $1$ 大。
+
+目标 Hessian 为 $2\mathbf I\succ0$，可行域为闭凸集，故最优解唯一且是全局最优。等式约束只需强制相等，不等式还需决定哪些约束激活，不能套同一闭式修正而跳过互补松弛。
+
+:::
+
+## 第33题：非线性 LS 的梯度、Hessian 与一次迭代 {#ex34}
+
+考虑 $s[n;\theta]=e^{n\theta}$，$n=0,1,2$，观测为 $(1,2,5)^T$。目标函数取 $J(\theta)=\sum_n(x[n]-s[n;\theta])^2$。LM 采用在 Gauss–Newton 正规矩阵上加 $\lambda\mathbf I$ 的约定。
+
+1. 写出残差、Jacobian、梯度与精确 Hessian。
+2. 从初值 $\theta_0=\log2$ 计算一次 Gauss–Newton 增量；再写出阻尼参数 $\lambda>0$ 时的 LM 增量，以及一般加权 NLS 的 LM 方程。
+3. 解释 Gauss–Newton 忽略了 Hessian 的哪一项，为什么不能宣称任意初值都收敛到全局最优。
+4. 用单观测模型 $x=1$、$s(\theta)=\theta^2$ 说明：在初值 $\theta_0=0$ 处，即使加入正阻尼，也未必能离开一个非最优驻点。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+令 $r_n=x[n]-e^{n\theta}$。信号的 Jacobian 为 $\mathbf J_s=(0,e^\theta,2e^{2\theta})^T$，残差的 Jacobian 为 $-\mathbf J_s$。对目标函数求导得
+$$J'(\theta)=-2\sum_nne^{n\theta}r_n,$$
+$$J''(\theta)=2\sum_nn^2e^{2n\theta}-2\sum_nr_nn^2e^{n\theta}.$$
+第一个和是 $2\mathbf J_s^T\mathbf J_s$，第二个和是残差加权的信号二阶导项。
+
+在 $\theta_0=\log2$，拟合为 $(1,2,4)^T$、残差为 $(0,0,1)^T$、Jacobian 为 $(0,2,8)^T$，因此
+$$\boxed{\Delta_{\mathrm{GN}}=\frac8{68}=\frac2{17}},\qquad\theta_1=\log2+\frac2{17}.$$
+LM 增量为 $\boxed{\Delta_{\mathrm{LM}}=8/(68+\lambda)}$。GN 只使用局部线性化，相当于忽略残差加权二阶项；一般 NLS 非凸、可能多驻点，需要检查下降并使用适当初值或步长。
+
+加权版本在当前迭代点使用
+$$(\mathbf J_k^T\mathbf W\mathbf J_k+\lambda\mathbf I)\Delta_k=\mathbf J_k^T\mathbf W\mathbf r_k,$$
+GN 对应去掉阻尼项；权重与目标一致，是否具有 MLE 解释还取决于实际噪声密度。
+
+最后一个模型的目标为 $(1-\theta^2)^2$，在 $0$ 处梯度为零但目标为 $1$；$\theta=\pm1$ 目标为零。初值零时信号导数 $2\theta_0=0$，GN 正规矩阵奇异，LM 给出 $\Delta=0/\lambda=0$。正阻尼可稳定线性求解，但不保证逃离所有非最优驻点。
+
+:::
+
+## 第34题：正弦信号重新参数化与未知频率剖面优化 {#ex35}
+
+设 $x[n]=A\cos(2\pi f_0n+\phi)+w[n]$，$A\ge0$，$N\ge2$，$f_0$ 为每个采样间隔内的周期数。前 3 问设 $f_0$ 已知，噪声为独立零均值高斯噪声，方差为 $\sigma^2$。
+
+1. 当设计矩阵两列分别取正的余弦、正弦时，正确写出线性参数及从线性参数恢复幅相的公式。
+2. 取 $N=4$、$f_0=1/4$、观测 $(3,-4,-3,4)^T$，求 LS 幅度和相位。
+3. 讨论零幅度、直流频率和 Nyquist 频率下的可辨识性。由无偏的线性系数估计恢复幅度后，是否仍保证无偏？
+4. **拓展**：频率未知时，写出先消去线性幅相参数、再优化频率的目标。说明实信号频率为什么需处理混叠/等价频率，不能把网格最大峰自动视为连续频率全局解。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+由和角公式，
+$$\alpha_1=A\cos\phi,\quad\alpha_2=-A\sin\phi,\quad
+\mathbf H_{n,:}=[\cos(2\pi f_0n),\sin(2\pi f_0n)].$$
+满列秩时 $\widehat{\boldsymbol\alpha}=(\mathbf H^T\mathbf H)^{-1}\mathbf H^T\mathbf x$，再取
+$$\boxed{\widehat A=\sqrt{\widehat{\boldsymbol\alpha}_1^2+\widehat{\boldsymbol\alpha}_2^2}},\qquad
+\boxed{\widehat\phi=\operatorname{atan2}(-\widehat{\boldsymbol\alpha}_2,\widehat{\boldsymbol\alpha}_1)}\pmod{2\pi}.$$
+数值题两列分别为 $(1,0,-1,0)^T$、$(0,1,0,-1)^T$，所以 $\widehat{\boldsymbol\alpha}=(3,-4)^T$，$\widehat A=5$，$\widehat\phi=\operatorname{atan2}(4,3)$。
+
+$A=0$ 时任意相位给出相同信号。$f_0=0$ 或 $1/2$ 时正弦列为零，只能识别 $A\cos\phi$。在非退化频率下，线性系数估计无偏。取真实 $A=0$，由于噪声方差为正，$\widehat{\boldsymbol\alpha}$ 几乎必然非零，故 $\mathbb E\|\widehat{\boldsymbol\alpha}\|>0=A$，直接说明幅度估计有偏。
+
+频率未知时，可令 $\widehat{\boldsymbol\alpha}(f)=\mathbf H(f)^+\mathbf x$。伪逆在直流和 Nyquist 频率处也能给出唯一的拟合向量。若最小值能取到，频率估计满足
+$$\widehat f\in\arg\min_f\|\mathbf x-\mathbf H(f)\widehat{\boldsymbol\alpha}(f)\|^2.$$
+实信号中 $f$ 与 $-f$（以及相差整数的频率）可通过调整相位产生同一序列，可把搜索限制在 $[0,1/2]$。剖面目标可能多峰，DFT 网格仅检查离散候选。连续搜索还需检查网格之间的极值及端点。题设的高斯白噪声保证 LS 解同时最大化似然。
+
+:::
+
+# 第9章 矩估计（Method of Moments）
+
+## 第35题：矩估计、MLE 与 UMVU 的比较 {#ex50}
+
+设 $X_1,\ldots,X_N$ 独立同分布于 $U(0,\theta)$，$\theta>0$，采用第 16 题中包含边界的密度版本。
+
+1. 由一阶矩求矩估计及其偏差、方差。
+2. 写出 MLE 和 UMVU，与矩估计比较 MSE 或方差。
+3. 解释矩估计为何一致，以及“矩估计简单”是否能推出其有效性。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+由 $\mathbb EX=\theta/2$，得 $\boxed{\widehat\theta_{\mathrm{MM}}=2\overline X}$。它无偏，方差为 $\theta^2/(3N)$。
+
+MLE 为 $M=\max_iX_i$，有偏差 $-\theta/(N+1)$，其 MSE 为
+$$\frac{N\theta^2}{(N+1)^2(N+2)}+\frac{\theta^2}{(N+1)^2}=\frac{2\theta^2}{(N+1)(N+2)}.$$
+UMVU 为 $(N+1)M/N$，方差为 $\theta^2/[N(N+2)]$。矩估计方差与 UMVU 方差之比为 $(N+2)/3$，$N>1$ 时严格更大。比较有偏 MLE 与矩估计要使用 MSE。两者之差为
+$$\mathrm{MSE}(\widehat\theta_{\mathrm{MM}})-\mathrm{MSE}(M)
+=\frac{(N-1)(N-2)\theta^2}{3N(N+1)(N+2)}.$$
+因此 $N=1,2$ 时二者 MSE 相同，$N\ge3$ 时 MLE 的 MSE 较小。
+
+大数定律给出 $\overline X\to\theta/2$，从而矩估计一致。但一致、无偏和有效是不同性质；该模型普通正则 CRLB 本来就不直接适用，简单构造并不能代替最优性证明。
+
+:::
+
+## 第36题：向量矩估计的 Delta 协方差 {#ex51}
+
+设实 i.i.d. 数据均值 $\mu$、方差 $v>0$，中心三阶、四阶矩为 $\mu_3,\mu_4$，四阶矩有限。
+
+1. 由前两原点矩构造 $(\widehat\mu,\widehat v)$。
+2. 使用样本矩的多元 CLT 与变换 Jacobian，推导估计的渐近协方差。
+3. 在高斯情形化简，说明渐近矩阵与有限样本分母 $N$ 的方差估计偏差是否矛盾。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+样本原点矩为 $\widehat m_1=\overline X$、$\widehat m_2=N^{-1}\sum_iX_i^2$，估计为 $(\widehat m_1,\widehat m_2-\widehat m_1^2)$。其变换 Jacobian 为
+$$\mathbf J=\begin{bmatrix}1&0\\-2\mu&1\end{bmatrix}.$$
+对样本原点矩向量应用多元 CLT。将单个样本对应的中心化原点矩向量左乘 Jacobian，得到
+$$\mathbf J\begin{bmatrix}X-\mu\\X^2-(v+\mu^2)\end{bmatrix}
+=\begin{bmatrix}X-\mu\\(X-\mu)^2-v\end{bmatrix}.$$
+其两个分量的方差分别为 $v$ 和 $\mu_4-v^2$，协方差为 $\mu_3$。展开 $\widehat v$ 时余项为 $-(\overline X-\mu)^2=O_p(N^{-1})$，乘以 $\sqrt N$ 后依概率趋于零。故
+$$\boxed{\sqrt N\begin{bmatrix}\widehat\mu-\mu\\\widehat v-v\end{bmatrix}
+\overset d\longrightarrow\mathcal N\left(0,\begin{bmatrix}v&\mu_3\\\mu_3&\mu_4-v^2\end{bmatrix}\right)}.$$
+高斯时 $\mu_3=0,\mu_4=3v^2$，渐近协方差为 $\operatorname{diag}(v,2v^2)/N$。但有限样本 $\mathbb E\widehat v=(N-1)v/N$，方差为 $2v^2(N-1)/N^2$；偏差为 $O(N^{-1})$，不影响这里 $\sqrt N$ 阶的极限分布。
+
+:::
+
+## 第37题：AR(1) 的相关矩估计 {#ex52}
+
+设实零均值平稳过程 $X[n]=aX[n-1]+e[n]$，$|a|<1$，创新与过去不相关、方差为 $q>0$。取 $N\ge2$。
+
+1. 从模型推导 $R_X[1]=aR_X[0]$ 和 $q=R_X[0](1-a^2)$。
+2. 使用共同分母 $N$ 定义 $\widehat R[0],\widehat R[1]$，写出 $(a,q)$ 的矩估计。对记录 $(1,1,1)$ 计算结果。
+3. 说明未知均值、零能量记录、有限样本归一化会造成什么问题。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+将模型乘 $X[n-1]$ 并取期望，创新与过去不相关使交叉项为零，故 $R[1]=aR[0]$。平方后取期望得 $R[0]=a^2R[0]+q$。
+
+定义
+$$\widehat R[0]=\frac1N\sum_{n=0}^{N-1}x[n]^2,\quad\widehat R[1]=\frac1N\sum_{n=1}^{N-1}x[n]x[n-1].$$
+在 $\widehat R[0]>0$ 时，$\widehat a=\widehat R[1]/\widehat R[0]$、$\widehat q=\widehat R[0](1-\widehat a^2)$。数值题为 $\widehat R[0]=1,\widehat R[1]=2/3$，故 $\boxed{\widehat a=2/3,\widehat q=5/9}$。
+
+对非零有限记录，利用 $2|uv|\le u^2+v^2$ 得
+$$2\left|\sum_{n=1}^{N-1}x[n]x[n-1]\right|\le 2\sum_{n=0}^{N-1}x[n]^2-x[0]^2-x[N-1]^2.$$
+若 $|\widehat R[1]|=\widehat R[0]$，则两端必须为零且相邻样本的绝对值处处相等，只可能是全零记录。因此非零记录满足 $|\widehat a|<1$。若把一阶相关的分母换成 $N-1$，本题数据会给出 $\widehat a=1,\widehat q=0$。未知均值时若先减去样本均值，本题的常数记录就变成全零记录，无法由该比值估计 $a$。
+
+:::
+
+# 第10章 贝叶斯思想（The Bayesian Philosophy）
+
+## 第38题：Beta 先验、后验均值与 MAP {#ex53}
+
+给定成功概率 $P=p$ 后，$X_1,\ldots,X_N$ 独立同分布于 $\mathrm{Bernoulli}(p)$，$K=\sum_iX_i$。设 $P$ 的先验为 $\mathrm{Beta}(a,b)$，$a,b>0$。第 3 问在闭区间 $[0,1]$ 上用连续延拓的后验密度求众数。
+
+1. 推导后验密度、平方损失 Bayes 估计及内点 MAP。
+2. 取 $a=b=2,N=4,K=\sum_iX_i=1$，求后验均值与 MAP，与 MLE 比较。
+3. 说明均匀先验下、所有观测都失败时 MAP 位于何处；为何不能总套内点公式？
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+令 $\alpha=a+K$、$\beta=b+N-K$。将似然 $p^K(1-p)^{N-K}$ 乘以先验密度，再利用 Beta 积分归一化，得到
+$$f_{P\mid\mathbf X}(p\mid\mathbf x)=\frac{p^{\alpha-1}(1-p)^{\beta-1}}{\mathrm B(\alpha,\beta)},\quad 0<p<1.$$
+这里 $\mathrm B(\alpha,\beta)=\int_0^1 t^{\alpha-1}(1-t)^{\beta-1}dt$。平方损失下取后验均值 $\mathrm B(\alpha+1,\beta)/\mathrm B(\alpha,\beta)$，即
+$$\boxed{\frac{a+K}{a+b+N}}.$$
+当 $\alpha,\beta>1$ 时，对数密度严格凹。令 $(\alpha-1)/p-(\beta-1)/(1-p)=0$，得到内点 MAP
+$$\boxed{\frac{a+K-1}{a+b+N-2}}.$$
+数值题后验为 $\mathrm{Beta}(3,5)$，均值 $3/8$、MAP $1/3$；MLE 为 $1/4$。
+
+均匀先验即 $a=b=1$，$K=0$ 时后验为 $\mathrm{Beta}(1,N+1)$，在闭支持 $[0,1]$ 上密度单调递减，众数在 $0$。若参数空间严格取开区间，则当 $p\downarrow0$ 时密度趋近上确界，区间内没有最大点。内点公式的推导条件与参数空间必须检查。
+
+:::
+
+## 第39题：带已知模板的标量高斯后验 {#ex36}
+
+设
+$$\mathbf x=A\mathbf h+\mathbf s+\mathbf w,\qquad A\sim\mathcal N(\mu_0,\tau_0^2),\qquad\mathbf w\sim\mathcal N(0,\mathbf C),$$
+其中先验与噪声独立，$\mathbf h\ne\mathbf0$、$\mathbf s$、$\mathbf C\succ0$ 已知，$\mu_0$ 和 $\tau_0^2>0$ 已知。
+
+1. 从 Bayes 公式配方，求后验均值和方差，并给出 MMSE 与 MAP。
+2. 取 $\mathbf h=(1,2)^T$、$\mathbf s=0$、$\mathbf C=\mathbf I_2$、先验 $\mathcal N(0,1)$、观测 $(1,3)^T$，计算上述结果，与无先验 MLE 比较。
+3. 分析 $\tau_0^2\to\infty$、$\tau_0^2\to0$ 两个极限，解释先验精度与观测精度的相加。
+4. 若先验改成 $[0,L]$ 上的正规均匀分布，$L>0$，求 MAP，并说明与无约束 MLE 的区别。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+令 $\mathbf y=\mathbf x-\mathbf s$，$q=\mathbf h^T\mathbf C^{-1}\mathbf h>0$、$z=\mathbf h^T\mathbf C^{-1}\mathbf y$。由 Bayes 公式，对数后验中与 $A$ 有关的项为
+$$-\frac12(qA^2-2zA)-\frac{(A-\mu_0)^2}{2\tau_0^2}.$$
+配方得
+$$\boxed{A\mid\mathbf x\sim\mathcal N(\mu_p,v_p)},\qquad
+\boxed{v_p=(q+\tau_0^{-2})^{-1}},\qquad
+\boxed{\mu_p=v_p(z+\mu_0/\tau_0^2)}.$$
+后验高斯，均值与众数相同，因此 MMSE = MAP = $\mu_p$，最小条件 MSE 为 $v_p$。
+
+数值题 $q=5,z=7$，故后验 $\mathcal N(7/6,1/6)$，MMSE 与 MAP 为 $7/6$；无先验 MLE 为 $z/q=7/5$。两者差别来自先验将结果向零收缩。
+
+当 $\tau_0^2\to\infty$，$\mu_p\to z/q$、$v_p\to1/q$；这是越来越分散的正规高斯先验的极限，并非实轴上存在可归一化均匀分布。$\tau_0^2\to0$ 时后验集中到已知 $\mu_0$。精度形式为“后验精度 = 观测精度 $q$ + 先验精度 $1/\tau_0^2$”。
+
+均匀先验在 $[0,L]$ 内为常数、区间外为零，MAP 是在该区间上最大化高斯似然：
+$$\boxed{\widehat A_{\mathrm{MAP}}=\min\{L,\max\{0,z/q\}\}}.$$
+只有当无约束 MLE $z/q$ 落在先验支撑内才与之相同；“先验均匀”不能用来忽略其支撑限制。
+
+:::
+
+## 第40题：向量高斯后验、岭回归与秩不足 {#ex40}
+
+设 $\mathbf x=\mathbf H\boldsymbol\theta+\mathbf w$，先验 $\boldsymbol\theta\sim\mathcal N(\mu_0,\mathbf C_0)$，噪声 $\mathbf w\sim\mathcal N(0,\mathbf C_w)$，二者独立，两个协方差均正定。
+
+1. 对后验二次型配方，推导后验均值、协方差及 MMSE/MAP。
+2. 写出等价的“先验均值加增益乘创新”形式及误差协方差形式。取 $\mu_0=0$、$\mathbf C_0=\tau^2\mathbf I$、$\mathbf C_w=\sigma^2\mathbf I$，解释与岭回归的关系。
+3. **拓展**。只观测 $x=\theta_1+\theta_2+w$，先验 $\boldsymbol\theta\sim\mathcal N(\mathbf0,\tau^2\mathbf I_2)$，$w\sim\mathcal N(0,\sigma^2)$ 与参数独立，$\tau^2>0$。求后验均值及协方差，说明观测能否辨识 $\theta_1-\theta_2$，并比较该差值的先验与后验方差。
+
+4. 对任意实联合高斯向量 $(\boldsymbol\theta,\mathbf x)$，用回归残差与观测的独立性证明条件均值、条件协方差公式。先考虑 $\mathbf C_{xx}\succ0$，再说明观测协方差奇异时怎样处理。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 展开负对数后验，保留依赖参数的项
+$$\frac12\boldsymbol\theta^T(\mathbf C_0^{-1}+\mathbf H^T\mathbf C_w^{-1}\mathbf H)\boldsymbol\theta
+-\boldsymbol\theta^T(\mathbf C_0^{-1}\mu_0+\mathbf H^T\mathbf C_w^{-1}\mathbf x).$$
+精度矩阵正定，故配方得到
+$$\boxed{\mathbf C_p=(\mathbf C_0^{-1}+\mathbf H^T\mathbf C_w^{-1}\mathbf H)^{-1}},$$
+$$\boxed{\mu_p=\mathbf C_p(\mathbf C_0^{-1}\mu_0+\mathbf H^T\mathbf C_w^{-1}\mathbf x)}.$$
+后验高斯，MAP = MMSE = $\mu_p$，总平方损失 Bayes 风险为 $\operatorname{tr}\mathbf C_p$。
+
+**（2）** 利用矩阵求逆引理，令 $\mathbf S=\mathbf H\mathbf C_0\mathbf H^T+\mathbf C_w$，则
+$$\mu_p=\mu_0+\mathbf C_0\mathbf H^T\mathbf S^{-1}(\mathbf x-\mathbf H\mu_0),$$
+$$\mathbf C_p=\mathbf C_0-\mathbf C_0\mathbf H^T\mathbf S^{-1}\mathbf H\mathbf C_0.$$
+各向同性零均值先验下，最大后验等价于最小化
+$$\|\mathbf x-\mathbf H\boldsymbol\theta\|^2+\lambda\|\boldsymbol\theta\|^2,\qquad\lambda=\sigma^2/\tau^2,$$
+即岭回归，解为 $(\mathbf H^T\mathbf H+\lambda\mathbf I)^{-1}\mathbf H^T\mathbf x$。
+
+**（3）** 只有一次标量观测时，$\mathbf H=(1,1)$，$\mathbf S=2\tau^2+\sigma^2$。由第 2 问得到
+$$\boxed{\mu_p=\frac{\tau^2x}{2\tau^2+\sigma^2}\begin{bmatrix}1\\1\end{bmatrix}},$$
+$$\boxed{\mathbf C_p=\tau^2\mathbf I_2-\frac{\tau^4}{2\tau^2+\sigma^2}\begin{bmatrix}1&1\\1&1\end{bmatrix}}.$$
+沿单位向量 $(1,1)^T/\sqrt2$ 的方差从 $\tau^2$ 降至 $\tau^2\sigma^2/(2\tau^2+\sigma^2)$。沿 $(1,-1)^T/\sqrt2$ 的方差仍为 $\tau^2$。因此未经归一化的差值 $\theta_1-\theta_2$ 的先验和后验方差均为 $2\tau^2$。给定参数时，似然只依赖两参数之和，观测无法辨识两者之差。
+
+**（4）** 设 $\mathbf K=\mathbf C_{\theta x}\mathbf C_{xx}^{-1}$，令 $\mathbf e=\boldsymbol\theta-\boldsymbol\mu_\theta-\mathbf K(\mathbf x-\boldsymbol\mu_x)$。直接计算
+$$\operatorname{Cov}(\mathbf e,\mathbf x)=\mathbf C_{\theta x}-\mathbf K\mathbf C_{xx}=\mathbf0.$$
+$\mathbf e$ 和 $\mathbf x$ 是联合高斯向量的仿射变换，因而联合高斯，再由零互协方差得到独立性。给定观测后，残差的分布与原来相同。由 $\boldsymbol\theta=\boldsymbol\mu_\theta+\mathbf K(\mathbf x-\boldsymbol\mu_x)+\mathbf e$ 得
+$$\begin{aligned}
+\mathbb E[\boldsymbol\theta\mid\mathbf x]&=\boldsymbol\mu_\theta+\mathbf K(\mathbf x-\boldsymbol\mu_x),\\
+\operatorname{Cov}(\boldsymbol\theta\mid\mathbf x)&=\operatorname{Cov}(\mathbf e)=\mathbf C_{\theta\theta}-\mathbf K\mathbf C_{x\theta}.
+\end{aligned}$$
+若 $\mathbf C_{xx}$ 奇异，沿零特征值方向的中心化观测几乎必然为零。只在正特征值对应的子空间应用上述推导，等价于把逆换为 Moore–Penrose 伪逆 $\mathbf C_{xx}^+$。所得条件分布在观测支撑上成立，允许退化。
+
+:::
+
+## 第41题：随机干扰边缘化与确定性干扰的区别 {#ex54}
+
+设 $x[n]=A+B+w[n]$，其中 $B\sim\mathcal N(0,\tau_B^2)$ 在同一条记录中保持不变，$w[n]$ 独立 $\mathcal N(0,\sigma^2)$。$B$ 与噪声独立。
+
+1. 将 $A$ 视为未知常量，积分掉 $B$，求 $\mathbf x\mid A$ 的分布，再求 $A$ 的 MVUE 及其方差。
+2. 再给 $A\sim\mathcal N(\mu_0,\tau_A^2)$，独立于其他量，求后验均值、方差。
+3. 分析 $N\to\infty$ 的后验方差。若 $B$ 改为未知确定常量、无先验或其他信息，$A$ 是否可单独辨识？
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+边缘化后
+$$\mathbf x\mid A\sim\mathcal N(A\mathbf1,\sigma^2\mathbf I+\tau_B^2\mathbf1\mathbf1^T).$$
+因为 $\mathbf C\mathbf1=(\sigma^2+N\tau_B^2)\mathbf1$，在 GLS 公式中该特征值相消，故 $\widehat A=\overline x$。高斯模型保证它是 MVUE。由 $\overline x=A+B+\overline w$ 得方差 $v_N=\tau_B^2+\sigma^2/N$。只有独立噪声的方差随 $N$ 增大而衰减。
+
+高斯先验下，
+$$\boxed{v_p=(\tau_A^{-2}+v_N^{-1})^{-1}},\qquad
+\boxed{\mu_p=v_p(\mu_0/\tau_A^2+\overline x/v_N)}.$$
+若 $\tau_A^2,\tau_B^2>0$，$N\to\infty$ 时 $v_p\to(\tau_A^{-2}+\tau_B^{-2})^{-1}>0$。独立测量噪声可被平均，共同随机偏置仍留下不确定性。
+
+若 $B$ 为另一未知确定常量，则观测均值只有 $A+B$，两个设计列相同、秩不足，不能单独辨识 $A$。积分随机干扰和对确定性干扰作最大化，是不同的统计问题。
+
+:::
+
+# 第11章 一般贝叶斯估计（General Bayesian Estimators）
+
+## 第42题：后验均值的最优性与经典偏差 {#ex37}
+
+1. 对有限二阶矩参数 $A$，证明平方损失下的最优估计为 $\mathbb E[A\mid\mathbf x]$，并证明误差与任意平方可积数据函数正交。
+2. 设 $A\sim\mathcal N(\mu_0,\tau^2)$、$\overline x\mid A\sim\mathcal N(A,v)$，其中观测噪声与参数独立，$v,\tau^2>0$。写出 $\widehat A=\gamma\overline x+(1-\gamma)\mu_0$ 的最佳 $\gamma$。
+3. 先固定真实 $A$，求该估计的偏差、方差与 MSE；再按先验平均求 Bayes 风险。解释它是否对每个固定 $A$ 都优于 $\overline x$。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 条件于数据，
+$$\mathbb E[(A-a)^2\mid\mathbf x]=\operatorname{Var}(A\mid\mathbf x)+(\mathbb E[A\mid\mathbf x]-a)^2.$$
+所以最优 $a$ 为后验均值，最小总 MSE 为 $\mathbb E\operatorname{Var}(A\mid\mathbf x)$。令 $e=A-\mathbb E[A\mid\mathbf x]$，有 $\mathbb E[e\mid\mathbf x]=0$；对平方可积 $g(\mathbf x)$，
+$$\mathbb E[e\,g(\mathbf x)]=\mathbb E[g(\mathbf x)\mathbb E(e\mid\mathbf x)]=0.$$
+
+**（2）** 写 $\overline x=A+\varepsilon$，则误差为 $\gamma\varepsilon+(1-\gamma)(\mu_0-A)$。两项不相关，联合平均风险为 $\gamma^2v+(1-\gamma)^2\tau^2$。导数为 $2\gamma v-2(1-\gamma)\tau^2$，二阶导为 $2(v+\tau^2)>0$，故 $\boxed{\gamma=\tau^2/(\tau^2+v)}$。高斯配方也给出相同的后验均值。
+
+**（3）** 固定 $A$ 时，
+$$b(A)=(1-\gamma)(\mu_0-A),\quad\operatorname{Var}(\widehat A\mid A)=\gamma^2v,$$
+$$\operatorname{MSE}_A=\gamma^2v+(1-\gamma)^2(A-\mu_0)^2.$$
+按先验平均，$\mathbb E(A-\mu_0)^2=\tau^2$，故
+$$\boxed{R_B=\gamma^2v+(1-\gamma)^2\tau^2=\frac{\tau^2v}{\tau^2+v}}.$$
+这是后验方差，也小于无先验均值估计的 Bayes 风险 $v$。但固定 $A$ 偏离先验均值足够远时，偏差平方可使其更差。具体而言，它优于均值的条件是
+$$(A-\mu_0)^2<\frac{v(1+\gamma)}{1-\gamma}.$$
+Bayes 最优性是按所给先验平均的最优，不是对每个固定参数值的 MSE 都最小；整体平均偏差可为零，也不等于经典意义对所有 $A$ 无偏。
+
+:::
+
+## 第43题：损失函数不同，Bayes 答案就不同 {#ex38}
+
+已知某次观测后的连续参数后验为
+$$p(\theta\mid\mathbf x)=\beta e^{-\beta\theta}\mathbf1_{[0,\infty)}(\theta),\qquad\beta>0.$$
+
+1. 分别求平方损失、绝对损失下的最优估计，以及连续 MAP，要求给出相应极小化或密度最大化依据。
+2. 解释为何连续参数不能用“估计值恰等于真值则损失零，否则损失一”的普通点式 0–1 损失直接推出 MAP。
+3. 改为离散后验 $P(\theta=0\mid\mathbf x)=0.2$、$P(\theta=1\mid\mathbf x)=0.5$、$P(\theta=3\mid\mathbf x)=0.3$。允许估计取任意实数，分别求平方、绝对和 0–1 损失下的最优估计。若只允许从 $\{0,1,3\}$ 选取答案，平方损失的结果如何变化？
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 平方损失下取后验均值，积分得 $\boxed{\widehat\theta_2=1/\beta}$。绝对损失的风险对不在原子处的候选 $a$ 的导数为 $2F(a)-1$，令其为零得到中位数
+$$1-e^{-\beta a}=1/2\quad\Longrightarrow\quad\boxed{\widehat\theta_1=\log2/\beta}.$$
+后验密度在 $[0,\infty)$ 单调递减，所以 $\boxed{\widehat\theta_{\mathrm{MAP}}=0}$。众数、中位数、均值并不相同。
+
+**（2）** 连续后验对每个单点概率为零，该点式损失对任意确定的候选值条件风险都是 $1$，没有区分能力。连续 MAP 定义为密度最大化，或在适当规则条件下从小邻域命中损失的极限理解。
+
+**（3）** 平方损失下取均值 $0\cdot0.2+1\cdot0.5+3\cdot0.3=\boxed{1.4}$。绝对损失下取中位数 $\boxed{1}$，因为在 $0$ 处的累积概率为 $0.2$，到 $1$ 已达 $0.7$。离散 0–1 损失的条件风险为 $1-P(\theta=a\mid\mathbf x)$，故取 $\boxed{1}$。若平方损失的候选值也限于 $\{0,1,3\}$，则由第 42 题的后验风险分解，应选离 $1.4$ 最近的候选值 $1$。
+
+:::
+
+## 第44题：MAP 的参数化依赖性（拓展） {#ex42}
+
+某次观测后的后验为
+$$p(\theta\mid\mathbf x)=\frac1{\theta\sqrt{2\pi}}\exp\left[-\frac{(\log\theta)^2}2\right],\qquad\theta>0.$$
+
+1. 求 $\theta$ 的 MAP、后验中位数与 MMSE。可令 $Y=\log\theta$ 使用标准正态矩母函数。
+2. 改以 $\eta=\log\theta$ 为参数，利用密度变换求 $\eta$ 的 MAP；将其映回 $\theta$ 后，与第1问的 MAP 比较。
+3. 解释这为何不与 MLE 不变性矛盾，并说明全实轴“均匀先验”需要注意什么。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+对数后验为常数减 $\log\theta+(\log\theta)^2/2$。对 $\theta$ 求导得 $-(1+\log\theta)/\theta$，密度两端趋零，所以唯一众数为
+$$\boxed{\widehat\theta_{\mathrm{MAP}}=e^{-1}}.$$
+因为 $Y=\log\theta\sim\mathcal N(0,1)$，中位数为 $e^0=\boxed{1}$，后验均值为 $\mathbb Ee^Y=\boxed{e^{1/2}}$，后者是平方损失下 MMSE。
+
+变换时 $d\theta/d\eta=e^\eta$，因此
+$$p_\eta(\eta\mid\mathbf x)=p_\theta(e^\eta\mid\mathbf x)e^\eta=\frac1{\sqrt{2\pi}}e^{-\eta^2/2}.$$
+故 $\widehat\eta_{\mathrm{MAP}}=0$，映回得 $\theta=1\ne e^{-1}$。参数空间上的密度因 Jacobian 改变，MAP 通常不具备不变性。
+
+MLE 最大化的是固定数据关于参数的似然 $p(\mathbf x;\theta)$，参数变换不需要对数据密度增加参数测度的 Jacobian；所以 MLE 的不变性与此无冲突。全实轴常数先验不能归一化，是非正规先验；若使用它，需要检查后验能否归一化，也不能宣称其在任意非线性参数变换后仍“均匀”。
+
+:::
+
+## 第45题：Bayes 平方风险界（补充） {#ex55}
+
+设 $A\sim\mathcal N(\mu_0,\tau^2)$，$x[n]\mid A$ 独立 $\mathcal N(A,\sigma^2)$。
+
+1. 对联合得分 $U_J=\partial_A\log p(\mathbf x,A)$，用分部积分证明 $\mathbb E[(\widehat A-A)U_J]=1$。说明所需边界条件。
+2. 推导任意平方可积数据估计量的 Bayes MSE 下界。
+3. 验证后验均值达到该界，并解释为何其对固定 $A$ 有偏不造成矛盾。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+将期望写成 $\iint(\widehat A(\mathbf x)-A)\partial_A p(\mathbf x,A)\,dA\,d\mathbf x$。要求能交换积分次序，且对几乎所有 $\mathbf x$ 有 $[(\widehat A(\mathbf x)-A)p(\mathbf x,A)]_{A=-\infty}^{A=+\infty}=0$。本题高斯密度的尾部保证边界项为零，平方可积性保证相应乘积可积。对 $A$ 分部积分时，$\partial_A(\widehat A(\mathbf x)-A)=-1$，故所得积分为 $\iint p(\mathbf x,A)\,dA\,d\mathbf x=1$。
+
+联合得分为 $U_J=\sum_n(x[n]-A)/\sigma^2-(A-\mu_0)/\tau^2$。给定 $A$ 时第一项均值为零，故两项交叉期望为零，$\mathbb E U_J^2=N/\sigma^2+1/\tau^2$。Cauchy–Schwarz 给出
+$$\boxed{\mathbb E(\widehat A-A)^2\ge\left(N/\sigma^2+1/\tau^2\right)^{-1}}.$$
+令 $v_p=(N/\sigma^2+1/\tau^2)^{-1}$。后验均值 $\widehat A=v_p(N\overline x/\sigma^2+\mu_0/\tau^2)$ 满足 $\widehat A-A=v_p U_J$，故取等。该界对先验和数据联合平均，允许固定 $A$ 下有偏。有限区间上的均匀先验在端点处的密度不趋于零，需重新处理边界项。
+
+:::
+
+# 第12章 线性贝叶斯估计（Linear Bayesian Estimators）
+
+## 第46题：仿射 LMMSE 与一般 MMSE 的差别 {#ex39}
+
+1. 对有限二阶矩随机向量 $\boldsymbol\theta,\mathbf x$，$\mathbf C_{xx}\succ0$，在所有仿射估计中推导 LMMSE 及误差协方差。说明非零均值时常数项的作用。
+2. 取 $A\sim U(-1,1)$、无噪声观测 $X=A^3$，求仿射 LMMSE 及最小 MSE。
+3. 求该例的后验均值与最小 MSE，并直接验证 LMMSE 误差与 $X$ 正交。给出 LMMSE 和 MMSE 相等的判据及一个充分条件。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 写成 $\widehat{\boldsymbol\theta}=\mathbf b+\mathbf K\mathbf x$。固定 $\mathbf K$，误差平方范数的期望包含偏差平方项 $\|\boldsymbol\mu_\theta-\mathbf b-\mathbf K\boldsymbol\mu_x\|^2$，故最佳截距为 $\mathbf b=\boldsymbol\mu_\theta-\mathbf K\boldsymbol\mu_x$。取此截距后，
+$$\mathbf C_e(\mathbf K)=\mathbf C_{\theta\theta}-\mathbf K\mathbf C_{x\theta}
+-\mathbf C_{\theta x}\mathbf K^T+\mathbf K\mathbf C_{xx}\mathbf K^T.$$
+令 $\mathbf K_\star$ 满足正交条件
+$$\mathbf C_{\theta x}-\mathbf K_\star\mathbf C_{xx}=0.$$
+将 $\mathbf K=\mathbf K_\star+\mathbf D$ 代回，交叉项消去，得到 $\mathbf C_e(\mathbf K)-\mathbf C_e(\mathbf K_\star)=\mathbf D\mathbf C_{xx}\mathbf D^T\succeq0$。故最优解为
+$$\boxed{\widehat{\boldsymbol\theta}_L=\boldsymbol\mu_\theta+\mathbf C_{\theta x}\mathbf C_{xx}^{-1}(\mathbf x-\boldsymbol\mu_x)},$$
+$$\boxed{\mathbf C_e=\mathbf C_{\theta\theta}-\mathbf C_{\theta x}\mathbf C_{xx}^{-1}\mathbf C_{x\theta}}.$$
+若严格禁止常数项却均值非零，则优化的类不同，不能直接照用中心化公式。
+
+**（2）** 本例均值都为零。利用 $\mathbb EA^{2m}=1/(2m+1)$，有
+$$\operatorname{Var}(A)=1/3,\quad\operatorname{Var}(X)=1/7,\quad\operatorname{Cov}(A,X)=1/5.$$
+所以
+$$\boxed{\widehat A_L=\tfrac75X},\qquad\boxed{\operatorname{MSE}_L=\tfrac13-\tfrac7{25}=\tfrac4{75}}.$$
+
+**（3）** $A$ 由实立方根唯一确定，因此 $\boxed{\widehat A_{\mathrm{MMSE}}=\sqrt[3]{X}}$，MSE 为零。LMMSE 的正交性可直接验算：
+$$\mathbb E[(A-\tfrac75A^3)A^3]=\frac15-\frac75\frac17=0.$$
+LMMSE 和 MMSE 估计相等的充要条件是后验均值几乎处处为观测的仿射函数。联合高斯是充分条件。本题的实立方根在观测支撑上为非线性函数，因此只要求误差与常数、$X$ 正交会留下正的均方误差。
+
+:::
+
+## 第47题：有限长 Wiener 估计与双边频域解 {#ex56}
+
+设实零均值宽平稳过程 $D[n]$ 的自相关为 $R_D[k]=(1/2)^{|k|}$，观测 $X[n]=D[n]+V[n]$。$V$ 是方差为 $1$ 的零均值白噪声，且对任意 $n,m$ 有 $\mathbb E[D[n]V[m]]=0$。目标为估计 $D[n]$。
+
+1. 只用 $X[n],X[n-1]$，求最佳线性估计系数及最小 MSE。
+2. 与只使用当前样本比较。
+3. 若可使用全部过去和未来观测，写出最佳双边滤波频率响应与误差谱；说明为何不能未经处理称之为因果滤波器。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+令 $\mathbf u=(X[n],X[n-1])^T$，$\widehat D[n]=\mathbf a^T\mathbf u$。最小化均方误差的正规方程要求 $\mathbb E[\mathbf u(D[n]-\mathbf a^T\mathbf u)]=\mathbf0$，故
+$$\mathbf R=\mathbb E[\mathbf u\mathbf u^T]=\begin{bmatrix}2&1/2\\1/2&2\end{bmatrix},\qquad
+\mathbf r=\mathbb E[\mathbf uD[n]]=(1,1/2)^T.$$
+解 $\mathbf R\mathbf a=\mathbf r$ 得 $\boxed{\mathbf a=(7/15,2/15)^T}$，误差为
+$$\boxed{1-\mathbf r^T\mathbf a=7/15}.$$
+只用当前样本的系数为 $1/2$，MSE 为 $1/2$，因此历史样本带来额外信息。
+
+目标谱为
+$$S_D(e^{j\Omega})=\frac{3/4}{5/4-\cos\Omega}.$$
+双边无因果约束解为
+$$\boxed{H=\frac{S_D}{S_D+1}},\qquad\boxed{S_e=\frac{S_D}{S_D+1}}.$$
+这里 $H=S_{DX}/S_X$，$S_e=S_D-|S_{DX}|^2/S_X$。由于噪声谱恰为 $1$，两个表达式在本题数值相同。$H=3/(9-4\cos\Omega)$ 是实偶且非常数的频率响应，故其冲激响应为偶序列且在负时刻有非零系数，需要未来的观测。施加因果约束后须重新求解。
+
+:::
+
+# 第13章 卡尔曼滤波（Kalman Filters）
+
+## 第48题：标量 Kalman 滤波的两次手算 {#ex57}
+
+设 $\theta_k=\theta_{k-1}+q_k$、$x_k=\theta_k+r_k$。初始状态 $\theta_0\sim\mathcal N(0,1)$，过程噪声 $q_k$ 和观测噪声 $r_k$ 均服从 $\mathcal N(0,1)$，所有时刻的噪声及初始状态相互独立。观测为 $x_1=2,x_2=1$。
+
+1. 逐次列出预测均值、预测方差、创新、增益、更新均值和更新方差。
+2. 解释若省略过程噪声方差会低估哪种不确定性。
+3. 取过程方差为零、状态固定，写出它与高斯先验序贯估计的联系。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+第一次预测为 $m_1^-=0,P_1^-=2$，创新 $2$、创新方差 $3$，增益 $2/3$。所以 $m_1^+=4/3,P_1^+=2/3$。
+
+第二次预测 $m_2^-=4/3,P_2^-=5/3$，创新 $-1/3$、创新方差 $8/3$，增益 $5/8$。因此
+$$\boxed{m_2^+=9/8,\qquad P_2^+=5/8}.$$
+过程噪声描述状态在两时刻间的新变化；省略它会错误地把上一时刻后验置信度原封不动传到下一时刻，预测方差偏小。
+
+当过程方差零，参数固定，先验 $\mathcal N(m_0,P_0)$、独立直接观测方差 $r$ 时
+$$P_N^{-1}=P_0^{-1}+N/r,\qquad m_N=P_N(P_0^{-1}m_0+r^{-1}\sum_kx_k).$$
+这就是高斯后验的精度累积；加入新过程噪声后不能继续只用固定参数的累计平均。
+
+:::
+
+## 第49题：向量 Kalman 增益与 Joseph 形式 {#ex58}
+
+某时刻状态由位置和速度组成，预测均值为 $(0,1)^T$，预测协方差为 $\mathbf P^-=\begin{bmatrix}2&1\\1&2\end{bmatrix}$。只观测位置，$\mathbf H=(1,0)$，本次观测噪声为零均值、方差为 $1$，且与预测误差独立。实际观测为 $3$。
+
+1. 求创新、Kalman 增益、更新均值和协方差。
+2. 用 Joseph 形式独立复算协方差。
+3. 解释为什么没有直接观测速度，速度估计仍更新。若预测位置与速度协方差为零，此次会怎样？
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+令 $\mathbf m^-=(0,1)^T$。创新为 $\nu=3-\mathbf H\mathbf m^-=3$，创新方差为 $S=\mathbf H\mathbf P^-\mathbf H^T+1=3$。由 $\mathbf K=\mathbf P^-\mathbf H^T/S$ 及 $\widehat{\boldsymbol\theta}^+=\mathbf m^-+\mathbf K\nu$，得
+$$\boxed{\mathbf K=(2/3,1/3)^T},\qquad\boxed{\widehat{\boldsymbol\theta}^+=(2,2)^T}.$$
+协方差为
+$$\boxed{\mathbf P^+=\begin{bmatrix}2/3&1/3\\1/3&5/3\end{bmatrix}}.$$
+令 $\mathbf M=\mathbf I-\mathbf K\mathbf H=\begin{bmatrix}1/3&0\\-1/3&1\end{bmatrix}$。因观测噪声方差为 $1$，Joseph 形式给出
+$$\mathbf P^+=\underbrace{\tfrac19\begin{bmatrix}2&1\\1&14\end{bmatrix}}_{\mathbf M\mathbf P^-\mathbf M^T}
++\underbrace{\tfrac19\begin{bmatrix}4&2\\2&1\end{bmatrix}}_{\mathbf K\mathbf K^T}
+=\tfrac13\begin{bmatrix}2&1\\1&5\end{bmatrix}.$$
+它与第 1 问一致，行列式为 $1$。
+
+位置误差与速度误差的预测协方差为 $1$，位置新信息因此也提供速度信息。若该协方差为零，此时速度增益为零，位置观测不在这一步直接修正速度。后续动力学仍可能重新建立二者关联。
+
+:::
+
+## 第50题：稳态 Riccati 方程与非零跟踪误差 {#ex59}
+
+沿用第 48 题的标量随机游走和独立噪声假设，改设过程噪声方差为 $q>0$、直接观测噪声方差为 $r>0$。
+
+1. 写出更新后方差递推，求非负稳态解。
+2. 取 $q=r=1$，求稳态更新方差、预测方差及增益。
+3. 比较 $q=0$，并解释一般向量时为何“模型时不变”不足以保证协方差收敛。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+递推为 $P_k=r(P_{k-1}+q)/(P_{k-1}+q+r)$。稳态满足 $P^2+qP-qr=0$，唯一非负根为
+$$\boxed{P=\frac{-q+\sqrt{q^2+4qr}}2}.$$
+对任意 $P\ge0$，递推函数 $F(P)=r(P+q)/(P+q+r)$ 满足 $0<F'(P)\le r^2/(q+r)^2<1$，故从任意非负初值都收敛到这个稳态解。$q=r=1$ 时，更新方差为 $(\sqrt5-1)/2$，预测方差为 $(\sqrt5+1)/2$，增益等于 $P/r=(\sqrt5-1)/2$。
+
+$q=0$、初始方差正且持续观测时，信息不断累积，$P_k\to0$。$q>0$ 时新状态噪声持续注入，稳态误差通常为正。向量时还要检查可检测性等条件；例如无任何观测的标量状态 $\theta_k=2\theta_{k-1}+q_k$，即使系数恒定，方差仍会发散。
+
+:::
+
+# 第14章 估计方法总结（Summary of Estimators）
+
+## 第51题：在同一个模型中辨别估计方法 {#ex60}
+
+设 $\mathbf x=\mathbf h A+\mathbf w$，$\mathbf h\ne\mathbf0$ 已知，$\mathbb E\mathbf w=\mathbf0$，已知 $\operatorname{Cov}(\mathbf w)=\mathbf C\succ0$。前两问中 $A$ 为未知实常数。
+
+1. 仅给这些二阶条件时，求 BLUE，并说明为何不能直接称为 MLE 或所有无偏估计中的最优。
+2. 再设噪声高斯，写出 MLE、MVUE 及其方差。
+3. 再给独立先验 $A\sim\mathcal N(0,\tau^2)$，求 MAP、MMSE、LMMSE，说明它们与前述结果的关系和偏差。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+记 $q=\mathbf h^T\mathbf C^{-1}\mathbf h$、$z=\mathbf h^T\mathbf C^{-1}\mathbf x$。二阶条件下 BLUE 为 $\widehat A=z/q$、方差 $1/q$；没有密度信息不能定义其最大似然性质，也不能仅凭 Gauss–Markov 证明在非线性无偏类中最优。
+
+若为高斯噪声，得分为 $z-qA=q(\widehat A-A)$，信息为 $q$。该式同时为 MLE 与达到 CRLB 的 MVUE。
+
+高斯先验下，后验方差为 $(q+\tau^{-2})^{-1}$，均值为
+$$\boxed{\widehat A_B=\frac{z}{q+\tau^{-2}}}.$$
+联合高斯使 MAP = MMSE = LMMSE。固定真参数时偏差为 $-\tau^{-2}A/(q+\tau^{-2})$，通常不为零。它优化的是先验平均平方风险；先验趋分散时才回到无先验 GLS。相同的线性形式不意味着使用了同一个最优性准则。
+
+:::
+
+# 第15章 复数数据与参数扩展（Extension for Complex Data and Parameters）
+
+## 第52题：Proper 复高斯噪声中的复幅度 {#ex61}
+
+设 $\mathbf x=A\mathbf h+\mathbf w$，已知 $\mathbf h\in\mathbb C^N$ 且 $\mathbf h\ne\mathbf0$，$A\in\mathbb C$ 未知。噪声 $\mathbf w\sim\mathcal{CN}(\mathbf0,\sigma^2\mathbf I_N)$ 为 proper 复高斯，约定 $\mathbb E|w_n|^2=\sigma^2$。
+
+1. 写出复高斯似然，求复幅度的 MLE，求复误差均方以及实部、虚部方差。
+2. 取 $\mathbf h=(1,j)^T$、$\mathbf x=(1+j,1+j)^T$，求估计值。
+3. 将 $A=a+jb$ 实化，给出 $(a,b)$ 的信息矩阵，解释因子 $2$。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+密度为 $(\pi\sigma^2)^{-N}\exp[-\|\mathbf x-A\mathbf h\|^2/\sigma^2]$。完成复平方或分别对实虚部求导，得
+$$\boxed{\widehat A=\frac{\mathbf h^H\mathbf x}{\mathbf h^H\mathbf h}},\qquad
+\boxed{\mathbb E|\widehat A-A|^2=\frac{\sigma^2}{\|\mathbf h\|^2}}.$$
+误差为 proper 复高斯，实虚部各有方差 $\sigma^2/(2\|\mathbf h\|^2)$。数值题 $\mathbf h^H\mathbf x=2$、$\|\mathbf h\|^2=2$，所以 $\widehat A=1$。
+
+对实参数 $(a,b)$，均值导数分别为 $\mathbf h,j\mathbf h$，信息为
+$$\boxed{\mathcal I_{a,b}=\frac{2\|\mathbf h\|^2}{\sigma^2}\mathbf I_2}.$$
+两实噪声分量各自方差是 $\sigma^2/2$，不是 $\sigma^2$。逆信息的两个对角元相加才得到复误差均方，因此不能把复协方差直接当成单个实分量的方差。
+
+:::
+
+## 第53题：复数据中的实参数及复噪声方差 {#ex62}
+
+在第52题模型中改限定 $A\in\mathbb R$。
+
+1. 求 MLE 与 CRLB，对比复幅度问题。
+2. 取 $\mathbf h=(1,j)^T$、$\mathbf x=(1+2j,3+4j)^T$，分别计算实幅度和复幅度估计。
+3. 另设 $w_n\overset{\mathrm{i.i.d.}}\sim\mathcal{CN}(0,v)$ proper，均值已知零而 $v>0$ 未知，求方差参数 $v$ 的 MLE、Fisher 信息和估计量方差，与实高斯方差参数的信息比较。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+对实 $A$ 求导，得分为 $2\operatorname{Re}[\mathbf h^H(\mathbf x-A\mathbf h)]/\sigma^2$，所以
+$$\boxed{\widehat A_R=\frac{\operatorname{Re}(\mathbf h^H\mathbf x)}{\|\mathbf h\|^2}},\qquad
+\boxed{\operatorname{CRLB}=\frac{\sigma^2}{2\|\mathbf h\|^2}}.$$
+数值题 $\mathbf h^H\mathbf x=5-j$，故实幅度估计为 $5/2$，复幅度估计为 $(5-j)/2$。参数空间改变，估计对象也随之改变。
+
+令 $S=\sum_n|w_n|^2$，对数似然为 $-N\log(\pi v)-S/v$，得分为 $(S-Nv)/v^2$。当 $S>0$ 时，得分在 $S/N$ 处由正变负。由 $\mathbb ES=Nv$，负二阶导的期望为 $N/v^2$。故几乎处处有
+$$\boxed{\widehat v=\frac1N\sum_n|w_n|^2},\quad\boxed{\mathcal I(v)=N/v^2},\quad\boxed{\operatorname{Var}(\widehat v)=v^2/N}.$$
+proper 复高斯下 $|w_n|^2$ 均值为 $v$、方差为 $v^2$，故估计无偏且有效。实高斯方差模型的信息为 $N/(2v^2)$，不能只把转置改成共轭转置而漏掉密度系数的差别。
+
+:::
+
+## 第54题：非 proper 观测为何需要同时用共轭 {#ex63}
+
+设实随机参数 $A\sim\mathcal N(0,1)$，观测 $X=A+W$，$W\sim\mathcal{CN}(0,v)$ proper，$v>0$，与参数独立。
+
+1. 求 $X$ 的通常协方差与伪协方差，说明它是否 proper。
+2. 允许复数输出，但估计限定为 $kX$，$k\in\mathbb C$。在损失 $|A-kX|^2$ 下求最优 $k$ 及 MSE。
+3. 允许同时利用 $X,X^*$，或把观测实化，求 MMSE 估计量及其最小均方误差，并与第2问比较。取 $v=2$ 给出数值。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+有 $\mathbb E|X|^2=1+v$，而 $\mathbb EX^2=\mathbb EA^2+\mathbb EW^2=1$，所以观测不 proper。
+
+在复线性类中，$k=\mathbb E[AX^*]/\mathbb E|X|^2=1/(1+v)$，MSE 为
+$$1-\frac1{1+v}=\frac v{1+v}.$$
+但 $\operatorname{Re}X=A+\operatorname{Re}W$，噪声方差为 $v/2$；虚部独立且不含参数信息。真正后验均值为
+$$\boxed{\widehat A=\frac{2\operatorname{Re}X}{2+v}=\frac{X+X^*}{2+v}},\qquad
+\boxed{\operatorname{MMSE}=\frac v{2+v}}.$$
+$v=2$ 时，复线性估计为 $X/3$，MSE 为 $2/3$。增广估计为 $(X+X^*)/4$，MSE 为 $1/2$。利用共轭可以消去只含噪声的虚部，单独乘一个复系数无法实现这一操作。
+
+:::
+
+# 附录A 随机过程与谱基础
+
+## 第55题：有限维分布、WSS 与退化高斯向量 {#ex01}
+
+设 $U\sim\mathcal N(0,a)$、$V\sim\mathcal N(0,b)$ 相互独立，$a,b>0$，定义
+$$X[n]=U+(-1)^nV,\qquad n\in\mathbb Z.$$
+
+1. 求均值、自相关与协方差，证明过程 WSS，并说明是否 SSS。
+2. 写出 $(X[0],X[1],X[2])^T$ 的均值和协方差，求协方差秩，解释是否存在普通三维概率密度。
+3. 解释固定 $n$、固定实验结果分别得到什么。任选两个不同时刻的样本，满足什么条件才能重建整条序列？为什么一般的连续时间过程还需额外的采样恢复条件？
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 均值为零。由于 $U,V$ 独立且零均值，
+$$\mathbb E[X[n+k]X[n]]=a+(-1)^{2n+k}b=a+b(-1)^k.$$
+因此 $R_X[k]=C_X[k]=a+b(-1)^k$，二阶矩为 $a+b$，不依赖起点，过程 WSS。所有有限维向量都是 $(U,V)$ 的线性变换，故为联合高斯；实高斯过程的均值和协方差决定有限维分布，因此也 SSS。
+
+**（2）** 均值为 $\mathbf0$，协方差为
+$$
+\begin{bmatrix}
+a+b&a-b&a+b\\a-b&a+b&a-b\\a+b&a-b&a+b
+\end{bmatrix}.
+$$
+它来自秩为 $2$ 的映射
+$$\begin{bmatrix}1&1\\1&-1\\1&1\end{bmatrix}\begin{bmatrix}U\\V\end{bmatrix},$$
+所以秩为 $2$。由于 $X[2]=X[0]$，分布集中在平面上，没有相对于三维 Lebesgue 测度的普通密度；它仍是合法的退化高斯分布。
+
+**（3）** 固定 $n$ 得随机变量，固定 $(U,V)$ 的实验结果得一条确定序列。本例由
+$$U=\frac{X[0]+X[1]}2,\qquad V=\frac{X[0]-X[1]}2$$
+即可重建全部样本。一般地，任取一偶一奇两个下标即可恢复 $U,V$。若两下标同奇偶，则两个样本完全相同，只有一个方程。对于一般连续时间信号，仅有连续性不足以从等间隔采样值唯一重建。例如在 $t=kT_s$ 采样，零信号和 $\sin(2\pi t/T_s)$ 都产生全零样本。唯一恢复还需对信号类及采样方式作限制，如带限并满足相应的采样定理。
+
+:::
+
+## 第56题：白性、严平稳与独立性的区别 {#ex02}
+
+考虑下列实随机过程，并说明事件独立性与二阶统计量的关系。
+
+1. $Y[n]$ 各时刻相互独立；偶数时刻服从 $\mathcal N(0,1)$，奇数时刻等概率取 $\pm1$。推导其均值和相关，说明它为何 WSS、为何不是 SSS。再举一个 SSS 但非 WSS 的例子，指出缺失条件。
+2. 设 $Z[n]\overset{\mathrm{i.i.d.}}\sim\mathcal N(0,1)$，令 $W[n]=Z[n]Z[n-1]$。证明 $W$ 是零均值白序列，但相邻样本不独立。可计算 $\mathbb E[W[n]^2W[n+1]^2]$。
+3. 给出由不相关推出独立所需的一种充分条件，并解释“每个样本边缘上是高斯”是否足够。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 所有时刻均值零、方差 $1$；不同时间独立，故
+$$R_Y[k]=\delta[k].$$
+它 WSS，但偶数时刻连续分布、奇数时刻离散分布，一维边缘分布已不具有平移不变性，所以不是 SSS。反方向可取独立同分布的标准 Cauchy 序列：它 SSS，但没有有限二阶矩，所以不是 WSS。SSS 加有限二阶矩才保证 WSS。
+
+**（2）** $\mathbb EW[n]=0$，$\mathbb E[W[n]^2]=1$。$k=\pm1$ 时乘积中仍有只出现一次的独立零均值 $Z$，期望为零；$|k|>1$ 时涉及不相交的独立 $Z$。所以 $R_W[k]=\delta[k]$。
+
+但
+$$\mathbb E[W[n]^2W[n+1]^2]=\mathbb E[Z[n-1]^2Z[n]^4Z[n+1]^2]=3,$$
+而 $\mathbb E[W[n]^2]\mathbb E[W[n+1]^2]=1$，若独立二者应相等，故相邻样本不独立。本例还是 SSS，因为对 i.i.d. 序列作了相同的平移不变变换。
+
+**（3）** 实随机变量联合高斯时，不相关可推出独立。作为反例，令 $G\sim\mathcal N(0,1)$，$S$ 为独立于 $G$ 的等概率正负号，取 $X=G,\ Y=SG$。两者边缘均为标准正态，$\mathbb E[XY]=\mathbb E[S]\mathbb E[G^2]=0$，但 $|X|=|Y|$ 几乎必然成立。例如事件 $|X|\le1$ 与 $|Y|\le1$ 几乎处处相同，且其概率严格介于 $0$ 和 $1$ 之间，故二者不独立。
+
+:::
+
+## 第57题：联合宽平稳与互相关性质 {#ex03}
+
+设 $U$ 零均值、方差为 $1$，$X[n]=U$、$Y[n]=(-1)^nU$。
+
+1. 分别求 $X,Y$ 的自相关，证明它们各自 WSS。
+2. 计算 $\mathbb E[X[n+k]Y[n]]$，说明二者是否 JWSS。
+3. 对一般 JWSS 复过程，证明 $R_{XY}[k]=R_{YX}^*[-k]$ 与 $|R_{XY}[k]|^2\le R_X[0]R_Y[0]$，并说明互相关是否必须是偶函数。
+4. 对自相关进一步证明共轭对称性、$|R_X[k]|\le R_X[0]$ 以及任意有限相关矩阵的半正定性。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** $\mu_X=\mu_Y=0$，$R_X[k]=1$、$R_Y[k]=(-1)^k$，均只依赖时差，所以各自 WSS。
+
+**（2）** $\mathbb E[X[n+k]Y[n]]=(-1)^n$，仍依赖起点 $n$，所以不是 JWSS。
+
+**（3）** 根据定义并平移起点，
+$$R_{YX}^*[-k]=\mathbb E[Y^*[n-k]X[n]]=\mathbb E[X[m+k]Y^*[m]]=R_{XY}[k].$$
+对 $X[n+k]$ 与 $Y[n]$ 使用 Cauchy–Schwarz 不等式，得到 $|R_{XY}[k]|^2\le\mathbb E|X[n+k]|^2\,\mathbb E|Y[n]|^2=R_X[0]R_Y[0]$。例如令 $X$ 为零均值、单位方差实白噪声，$Y[n]=X[n-1]$，则 $R_{XY}[k]=\delta[k+1]$，它在 $k=-1$ 和 $k=1$ 处取值不同。实过程的自相关一定为偶函数。复过程的自相关一般只保证共轭对称，在自相关取实值时也具有偶对称性。
+
+**（4）** 令 $Y=X$ 即得 $R_X[-k]=R_X^*[k]$ 和模界。任取时刻 $n_i$ 与复系数 $c_i$，
+$$\sum_{i,j}c_i^*c_jR_X[n_i-n_j]=\mathbb E\left|\sum_ic_i^*X[n_i]\right|^2\ge0.$$
+所以相关矩阵 Hermitian 半正定。共轭对称与原点模最大只是必要性质，不能单凭这两点确认任意函数都能作为自相关。
+
+:::
+
+## 第58题：均值遍历与相关遍历并非同一条件 {#ex04}
+
+1. 对 WSS 过程，推导 $\overline X_N=N^{-1}\sum_{n=0}^{N-1}X[n]$ 的均方误差公式，并说明 $\sum_k|C_X[k]|<\infty$ 为何足以保证均方均值遍历。
+2. 令 $X[n]=\mu+U+W[n]$，其中 $U$ 零均值、方差 $a>0$，$W$ 为方差 $v$ 的零均值白噪声，与 $U$ 独立。计算 $\operatorname{Var}(\overline X_N)$。
+3. 令 $X[n]=R\varepsilon[n]$，$P(R=1)=P(R=2)=1/2$，$\varepsilon[n]$ 为独立等概率正负号，且独立于 $R$。证明其均值均方遍历，但零时延时间相关不收敛到总体相关。
+4. **连续时间补充**：若 WSS 过程协方差为 $C_X(\tau)=ve^{-\lambda|\tau|}$，$\lambda>0$，求 $\overline X_T=(2T)^{-1}\int_{-T}^TX(t)dt$ 的方差并研究其极限。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 由于 $\mathbb E\overline X_N=\mu$，
+$$
+\mathbb E|\overline X_N-\mu|^2
+=\frac1{N^2}\sum_{n,m=0}^{N-1}C_X[n-m]
+=\frac1N\sum_{k=-(N-1)}^{N-1}\left(1-\frac{|k|}{N}\right)C_X[k].
+$$
+若绝对和为有限常数 $M$，该式的绝对值不超过 $M/N\to0$。均方收敛还由 Chebyshev 不等式推出依概率收敛，即 $P(|\overline X_N-\mu|>\epsilon)\to0$。
+
+**（2）** $\overline X_N=\mu+U+\overline W_N$，所以方差为 $a+v/N\to a$，不均值遍历。一个实验中保持不变的随机偏置不会因增加采样而平均掉。
+
+**（3）** 该过程零均值，$R_X[k]=(5/2)\delta[k]$，所以 $\operatorname{Var}(\overline X_N)=5/(2N)\to0$。但对每条轨道，
+$$\frac1N\sum_nX[n]^2=R^2,$$
+它始终为 $1$ 或 $4$，而总体 $R_X[0]=5/2$，故零时延相关不遍历。均值遍历不能自动推出相关遍历。
+
+**（4）** 展开时间平均的双积分，按时差合并得到
+$$\operatorname{Var}(\overline X_T)=\frac1{2T}\int_{-2T}^{2T}\left(1-\frac{|\tau|}{2T}\right)C_X(\tau)d\tau.$$
+代入并积分：
+$$\boxed{\operatorname{Var}(\overline X_T)=\frac v{\lambda T}-\frac{v(1-e^{-2\lambda T})}{2\lambda^2T^2}\longrightarrow0}.$$
+本题的协方差在原点连续，过程均方连续，有限区间上的均方积分存在。由方差趋零且时间平均无偏可得均方均值遍历。
+
+:::
+
+## 第59题：实高斯、复高斯与条件退化分布 {#ex05}
+
+第 1 问考虑一般的实联合高斯随机变量 $X,Y$。第 2、3 问取相互独立的 $U,V\sim\mathcal N(0,1)$。
+
+1. 用联合特征函数证明，若 $X,Y$ 联合高斯且 $\operatorname{Cov}(X,Y)=0$，则 $X,Y$ 独立。证明应包括联合协方差矩阵奇异的情形。
+2. 取 $Z_1=U+jV$、$Z_2=\sqrt2U$，求均值、$\mathbb E|Z_i|^2$ 和伪协方差 $\mathbb E[Z_i^2]$。解释为何一般复高斯分布不能只用通常协方差描述。
+3. 令 $Y=U$。求 $P(Y\le y\mid U=u)$，并说明为什么不能对 $(U,Y)$ 直接使用含逆协方差和行列式的普通二维高斯密度。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 记两变量均值为 $\mu_X,\mu_Y$，方差为 $v_X,v_Y$，协方差为 $c$。因 $tX+sY$ 服从一维高斯分布（允许方差为零），联合特征函数为
+$$\varphi(t,s)=\exp\left(j(t\mu_X+s\mu_Y)-\tfrac12(t^2v_X+2tsc+s^2v_Y)\right).$$
+当协方差 $c=0$，它分解为边缘特征函数的乘积，因此独立。
+
+**（2）** 二者均值零、通常方差都为 $2$，但
+$$\mathbb EZ_1^2=\mathbb E(U^2-V^2+2jUV)=0,\qquad\mathbb EZ_2^2=2.$$
+$Z_1$ 是 proper 复高斯，$Z_2$ 集中在实轴上。相同通常协方差并不决定一般复高斯分布，伪协方差记录了实虚部之间额外的二阶结构。
+
+**（3）** 条件于 $U=u$ 后 $Y=u$ 是确定值，所以
+$$P(Y\le y\mid U=u)=\mathbf1_{\{u\le y\}}.$$
+联合协方差为 $\begin{bmatrix}1&1\\1&1\end{bmatrix}$，奇异，概率集中在 $y=u$ 的直线上。条件分布是点质量，不能把 Dirac 冲激当作普通二维密度任意作商。
+
+:::
+
+## 第60题：由指数相关求离散功率谱 {#ex06}
+
+设实 WSS 过程均值为 $\mu$，中心化协方差为
+$$C_X[k]=v\alpha^{|k|},\qquad v>0,\quad|\alpha|<1.$$
+
+1. 推导中心化过程的 PSD，验证其非负。
+2. 写出原过程的完整相关函数与谱，指出均值贡献。
+3. 通过谱积分或逆变换求总功率，并证明该过程均方均值遍历。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 将正负时延分别作几何级数求和，
+$$
+S_{X-\mu}(e^{j\Omega})
+=v\left(1+\frac{\alpha e^{-j\Omega}}{1-\alpha e^{-j\Omega}}+\frac{\alpha e^{j\Omega}}{1-\alpha e^{j\Omega}}\right)
+=\boxed{\frac{v(1-\alpha^2)}{1-2\alpha\cos\Omega+\alpha^2}}.
+$$
+分母为 $|1-\alpha e^{-j\Omega}|^2>0$，分子也为正。
+
+**（2）** $R_X[k]=\mu^2+v\alpha^{|k|}$，完整谱为
+$$S_X(e^{j\Omega})=S_{X-\mu}(e^{j\Omega})+2\pi\mu^2\sum_{m\in\mathbb Z}\delta(\Omega-2\pi m).$$
+均值产生直流谱线，不能把完整相关谱和协方差谱混为一谈。
+
+**（3）** 由逆变换在 $k=0$ 取值，中心化谱面积除以 $2\pi$ 为 $v$，加上直流功率得 $R_X[0]=v+\mu^2$。又
+$$\sum_k|C_X[k]|=v\frac{1+|\alpha|}{1-|\alpha|}<\infty,$$
+故由第58题可知均值均方遍历。
+
+:::
+
+## 第61题：谱线位置与 Wiener–Khinchin 的符号约定 {#ex07}
+
+设复过程 $X(t)=Ze^{j\omega_0t}$，其中 $\mathbb EZ=0$、$\mathbb E|Z|^2=P$。
+
+1. 按本题集约定求 $R_X(\tau)$ 和 PSD，并指出谱线位置。
+2. 若改用 $R'_X(\tau)=\mathbb E[X(t)X^*(t+\tau)]$，应怎样调整傅里叶变换核才能保持相同 PSD？
+3. 对一般 WSS 过程，从 $X_T(\omega)=\int_{-T}^TX(t)e^{-j\omega t}\,dt$ 展开 $\mathbb E|X_T|^2/(2T)$，说明三角权函数的来源。在什么条件下可以得到普通积分形式的 Wiener–Khinchin 公式？
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）**
+$$R_X(\tau)=Pe^{j\omega_0\tau},\qquad\boxed{S_X(\omega)=2\pi P\delta(\omega-\omega_0)}.$$
+谱线位于 $\omega_0$，复信号自谱不必是偶函数。
+
+**（2）** $R'_X(\tau)=R_X(-\tau)=Pe^{-j\omega_0\tau}$。对应 PSD 应写成 $\int R'_X(\tau)e^{+j\omega\tau}\,d\tau$。若仍用负指数核，谱线会被错误翻到 $-\omega_0$。
+
+**（3）** 展开得到
+$$\frac1{2T}\int_{-T}^T\int_{-T}^TR_X(t-s)e^{-j\omega(t-s)}\,dt\,ds.$$
+令 $\tau=t-s$，保留 $s$ 作为另一积分变量，Jacobian 的绝对值为 $1$。当 $|\tau|\le2T$ 时，$s$ 须同时落在 $[-T,T]$ 与 $[-T-\tau,T-\tau]$ 内，交集长度为 $2T-|\tau|$。因此上式化为
+$$\int_{-2T}^{2T}\left(1-\frac{|\tau|}{2T}\right)R_X(\tau)e^{-j\omega\tau}\,d\tau.$$
+若 $R_X$ 绝对可积，可用支配收敛得到 $S_X=\int R_Xe^{-j\omega\tau}d\tau$。本题的谱线过程相关不绝对可积，应以广义函数或谱测度解释，不能要求 PSD 是普通连续函数。
+
+:::
+
+## 第62题：带限白噪声及均匀采样 {#ex08}
+
+设实零均值宽平稳高斯过程的双边角频率 PSD 如下，其中 $N_0>0$。采用归一化定义 $\operatorname{sinc}(u)=\sin(\pi u)/(\pi u)$，并令 $\operatorname{sinc}(0)=1$。
+$$S_W(\omega)=\begin{cases}N_0/2,&|\omega|\le2\pi B,\\0,&\text{其他},\end{cases}\qquad B>0.$$
+
+1. 用逆变换求相关函数和总功率。
+2. 按 $T_s=1/(2B)$ 采样，求离散 PSD，证明不同采样点独立。
+3. 改为 $T_s=1/(4B)$，计算相邻样本相关，说明是否仍白。
+4. 若将连续谱的常数带宽扩展至无穷，为什么不能继续把它视为单点方差有限的普通随机过程？
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）**
+$$R_W(\tau)=\frac1{2\pi}\int_{-2\pi B}^{2\pi B}\frac{N_0}2e^{j\omega\tau}d\omega
+=N_0B\operatorname{sinc}(2B\tau).$$
+取 $\tau=0$ 得总功率 $N_0B$。
+
+**（2）** $R_s[k]=N_0B\operatorname{sinc}(k)=N_0B\delta[k]$，所以 $S_s(e^{j\Omega})=N_0B$。样本为实联合高斯且不相关，因此独立。
+
+**（3）** $R_s[1]=N_0B\operatorname{sinc}(1/2)=2N_0B/\pi\ne0$，不是白序列。任意均匀采样不自动产生离散白噪声。
+
+**（4）** 全带宽谱面积 $\int(N_0/2)d\omega$ 发散，单点有限二阶矩条件不成立。理想连续白噪声以广义随机过程建模，相关为 $(N_0/2)\delta(\tau)$；不能把 $\delta(0)$ 当成有限方差数值。
+
+:::
+
+## 第63题：通过 LTI 系统后的谱与互谱 {#ex09}
+
+设实 WSS 输入 $X[n]=\mu+W[n]$，其中 $W$ 为方差 $v$ 的零均值白噪声。系统为
+$$Y[n]=X[n]+aX[n-1],\qquad a\in\mathbb R.$$
+
+1. 求 $\mu_Y$、中心化输出的 PSD、自相关和方差。
+2. 令 $\widetilde X=X-\mu$、$\widetilde Y=Y-\mu_Y$。按统一约定求 $S_{\widetilde Y\widetilde X}$ 与 $S_{\widetilde X\widetilde Y}$，说明两者的共轭关系。
+3. 写出 $Y$ 的完整自相关及其均值谱线，并从一般卷积解释 $S_Y=|H|^2S_X$。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** $H(e^{j\Omega})=1+ae^{-j\Omega}$，均值 $\mu_Y=(1+a)\mu$。设 $\widetilde Y=Y-\mu_Y$，有
+$$S_{\widetilde Y}=v(1+a^2+2a\cos\Omega),$$
+$$R_{\widetilde Y}[k]=v\big((1+a^2)\delta[k]+a\delta[k-1]+a\delta[k+1]\big).$$
+方差为 $v(1+a^2)$。
+
+**（2）** 对中心化变量，
+$$S_{\widetilde Y\widetilde X}=H S_W=v(1+ae^{-j\Omega}),\qquad S_{\widetilde X\widetilde Y}=v(1+ae^{j\Omega})=S_{\widetilde Y\widetilde X}^*.$$
+例如 $R_{\widetilde Y\widetilde X}[k]=v\delta[k]+av\delta[k-1]$。若要求原始过程的互相关，还要加上 $\mu_Y\mu=(1+a)\mu^2$。
+
+**（3）** $R_Y[k]=R_{\widetilde Y}[k]+(1+a)^2\mu^2$，完整谱为
+$$S_Y(e^{j\Omega})=v(1+a^2+2a\cos\Omega)+2\pi(1+a)^2\mu^2\sum_{m\in\mathbb Z}\delta(\Omega-2\pi m).$$
+对一般绝对可和的冲激响应 $h$，代入 $Y[n]=\sum_l h[l]X[n-l]$，得到
+$$R_Y[k]=\sum_{l,m}h[l]h^*[m]R_X[k-l+m].$$
+对 $k$ 作傅里叶变换，时移产生 $e^{-j\Omega l}e^{j\Omega m}$，故两重求和分别给出 $H$ 和 $H^*$，从而 $S_Y=|H|^2S_X$。含谱线时按谱测度理解。
+
+:::
+
+# 附录B 数学工具
+
+## 第64题：矩阵求导、Gram 矩阵与数值稳定性 {#ex10}
+
+1. 从分量求导证明 $\nabla_{\mathbf z}(\mathbf z^T\mathbf A\mathbf z)=(\mathbf A+\mathbf A^T)\mathbf z$，并推导对称正定权矩阵下 WLS 的梯度和 Hessian。
+2. 证明 $\mathbf H^T\mathbf C^{-1}\mathbf H\succ0$ 当且仅当 $\mathbf H$ 满列秩，其中 $\mathbf C\succ0$。说明“对角元均正”和“行列式为正”为何分别不足以保证一般对称矩阵正定，给出反例。
+3. 解释求解 LS 时为什么通常优先用 QR/SVD，而不是显式计算 $(\mathbf H^T\mathbf H)^{-1}$。可从二范数条件数说明。
+
+::: {.callout-note collapse="true" title="参考解答"}
+
+**（1）** 第 $k$ 个偏导为 $\sum_jA_{kj}z_j+\sum_iA_{ik}z_i$，合并即所需梯度。对
+$$J_W=(\mathbf x-\mathbf H\boldsymbol\theta)^T\mathbf W(\mathbf x-\mathbf H\boldsymbol\theta),\quad\mathbf W=\mathbf W^T\succ0,$$
+得到
+$$\nabla J_W=-2\mathbf H^T\mathbf W(\mathbf x-\mathbf H\boldsymbol\theta),\qquad\nabla^2J_W=2\mathbf H^T\mathbf W\mathbf H.$$
+
+**（2）** 对任意非零 $\mathbf z$，
+$$\mathbf z^T\mathbf H^T\mathbf C^{-1}\mathbf H\mathbf z=\|\mathbf C^{-1/2}\mathbf H\mathbf z\|^2.$$
+它严格为正等价于 $\ker\mathbf H=\{0\}$，也即满列秩。对角元均正的反例为 $\begin{bmatrix}1&2\\2&1\end{bmatrix}$，特征值为 $3,-1$；行列式为正的反例为 $\operatorname{diag}(-1,-1)$。半正定矩阵则允许零特征值，其可逆性一旦成立即可推出正定。
+
+**（3）** 满列秩时 $\kappa_2(\mathbf H^T\mathbf H)=\kappa_2(\mathbf H)^2$，形成正规矩阵会放大病态性。QR 可直接解三角系统，SVD 还可识别小奇异值并计算伪逆。闭式逆矩阵适于理论表达，不意味着实现必须显式求逆。
+
+:::
+
+# 前版42题与本版题号对照
+
+| 前版题号 | 本版题号 | 前版题号 | 本版题号 |
+| --- | --- | --- | --- |
+| 1 | [55](#ex01) | 22 | [14](#ex22) |
+| 2 | [56](#ex02) | 23 | [15](#ex23) |
+| 3 | [57](#ex03) | 24 | [16](#ex24) |
+| 4 | [58](#ex04) | 25 | [19](#ex25) |
+| 5 | [59](#ex05) | 26 | [20](#ex26) |
+| 6 | [60](#ex06) | 27 | [21](#ex27) |
+| 7 | [61](#ex07) | 28 | [22](#ex28) |
+| 8 | [62](#ex08) | 29 | [25](#ex29) |
+| 9 | [63](#ex09) | 30 | [26](#ex30) |
+| 10 | [64](#ex10) | 31 | [27](#ex31) |
+| 11 | [3](#ex11) | 32 | [30](#ex32) |
+| 12 | [4](#ex12) | 33 | [31](#ex33) |
+| 13 | [5](#ex13) | 34 | [33](#ex34) |
+| 14 | [6](#ex14) | 35 | [34](#ex35) |
+| 15 | [7](#ex15) | 36 | [39](#ex36) |
+| 16 | [10](#ex16) | 37 | [42](#ex37) |
+| 17 | [11](#ex17) | 38 | [43](#ex38) |
+| 18 | [12](#ex18) | 39 | [46](#ex39) |
+| 19 | [13](#ex19) | 40 | [40](#ex40) |
+| 20 | [17](#ex20) | 41 | [32](#ex41) |
+| 21 | [18](#ex21) | 42 | [44](#ex42) |
+
+# 渲染说明
+
+使用 `quarto render ex.qmd --to html` 生成带折叠解答的页面。导出为其他格式时，解答可能直接展开。

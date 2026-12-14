@@ -1,0 +1,623 @@
+---
+title: "随机信号分析"
+format:
+  html:
+    code-fold: false
+---
+
+
+# ？
+
+多维随机变量 $X(t,\omega)$，是函数族。$\omega$ 决定波形
+
+采样 $P:t_0 ,t_1,\dots,t_n$ 当 $n\to \infty$ 时对 $n$ 个随机变量分析等同对整个随机信号分析
+
+$\mu_X(t) := \mathbb{E}[X(t)]$
+
+
+
+## 宽平稳（WSS）
+**宽平稳**（Wide-Sense Stationary, 简称 **WSS**），又称**弱平稳**（Weak-Sense Stationary）或**二阶平稳**（Second-Order Stationary），是随机过程理论与统计信号处理中对随机过程统计特性时间不变性的一种二阶矩层面的约束。
+
+---
+
+### 数学定义
+
+设 $\{X(t), t \in T\}$ 为实值或复值随机过程（$T$ 可以是连续时间 $\mathbb{R}$ 或离散时间 $\mathbb{Z}$）。若 $X(t)$ 满足以下三个条件，则称其为**宽平稳过程**：
+
+1. **二阶矩有限**：对任意 $t \in T$，均有
+
+$$\int_{\Omega} X^2(t, \omega) \, dP(\omega) = \mathbb{E}\left[\vert{}X(t)\vert{}^2\right] < \infty$$
+
+
+2. **均值为常数**：均值函数与时间 $t$ 无关，即
+
+$$\mu_X(t) = \mathbb{E}[X(t)] = \mu \quad (\text{常数})$$
+
+
+3. **自协方差（或自相关）仅与时间差相关**：对任意 $t_1, t_2 \in T$，自协方差函数仅取决于时间间隔 $\tau = t_2 - t_1$，而与参考时间起点无关：
+
+$$C_X(t_1, t_2) = \mathbb{E}\left[(X(t_1) - \mu)(X(t_2) - \mu)^*\right] = C_X(\tau)$$
+
+
+
+同理，其自相关函数也满足：
+
+$$R_X(t, t+\tau) = \mathbb{E}\left[X(t) X^*(t+\tau)\right] = R_X(\tau)$$
+
+
+
+*(注：式中 $*$ 表示复共轭，若为实随机过程则直接为乘积。)*
+
+---
+
+### 基本性质
+
+对于宽平稳过程，其自相关函数 $R_X(\tau)$ 具备以下性质：
+
+* **共轭对称性**：$R_X(-\tau) = R_X^*(\tau)$；对于实过程，$R_X(-\tau) = R_X(\tau)$ 为偶函数。
+* **原点极值性**：$\vert{}R_X(\tau)\vert{} \le R_X(0) = \mathbb{E}\left[\vert{}X(t)\vert{}^2\right]$，即原点处取到平均总功率。（自己和自己最相关）
+* **非负定性**：对任意复常数序列 $\{a_i\}$ 及时间点 $\{t_i\}$，二次型 $\sum_{j} \sum_{k} a_j a_k^* R_X(t_j - t_k) \ge 0$ 恒成立。
+
+---
+
+#### 宽平稳（WSS）与严平稳（SSS）的对比
+
+* **严平稳（Strict-Sense Stationary, SSS）**：要求过程的**任意有限维联合概率分布族**在时间平移下保持不变，即对任意整数 $n$、时间点 $t_1, \dots, t_n$ 和平移量 $\tau$，联合累积分布函数满足：
+
+$$F_{t_1, \dots, t_n}(x_1, \dots, x_n) = F_{t_1+\tau, \dots, t_n+\tau}(x_1, \dots, x_n)$$
+
+
+
+两者之间的关系如下：
+
+1. **严平稳不一定蕴含宽平稳**：
+严平稳只约束概率分布的时间不变性，不保证矩的存在性。如果一个严平稳过程的一阶矩或二阶矩发散（例如独立同分布的柯西分布序列），则它不是宽平稳的。只有当严平稳过程同时满足二阶矩有限时，它才一定是宽平稳过程。
+2. **宽平稳一般不蕴含严平稳**：
+宽平稳仅约束一阶矩与二阶矩，无法约束三阶及更高阶的联合矩或非线性变换后的统计特性。
+3. **高斯过程的等价性**：
+若 $X(t)$ 为联合高斯过程，由于多元正态分布完全由其一阶均值和二阶协方差矩阵唯一确定，此时 **宽平稳与严平稳互为充要条件**。
+
+### 联合宽平稳 JWSS
+
+**联合宽平稳**（Jointly Wide-Sense Stationary, 简称 **JWSS**）是将宽平稳性从单个随机过程扩展到**两个（或多个）随机过程交互系统**时的概念。它要求参与过程不仅各自保持二阶平稳，且它们之间的二阶互统计关联在时间平移下也保持不变。
+
+---
+
+#### 数学定义
+
+设 $\{X(t), t \in T\}$ 和 $\{Y(t), t \in T\}$ 为定义在同一概率空间上的两个实值或复值随机过程。若它们满足以下条件，则称 $X(t)$ 与 $Y(t)$ 是**联合宽平稳**的：
+
+1. **各自均为宽平稳（WSS）**：
+* 二阶矩有限：$\mathbb{E}\left[\vert{}X(t)\vert{}^2\right] < \infty, \quad \mathbb{E}\left[\vert{}Y(t)\vert{}^2\right] < \infty$
+* 均值为常数：
+
+$$\mu_X(t) = \mathbb{E}[X(t)] = \mu_X, \quad \mu_Y(t) = \mathbb{E}[Y(t)] = \mu_Y$$
+
+
+* 各自的自相关函数仅与时间差 $\tau$ 有关：
+
+$$R_X(t, t+\tau) = R_X(\tau), \quad R_Y(t, t+\tau) = R_Y(\tau)$$
+
+
+
+
+2. **互相关（或互协方差）仅与时间差相关**：
+对任意时刻 $t_1, t_2$，定义互相关函数 $R_{XY}(t_1, t_2) = \mathbb{E}\left[X(t_1) Y^*(t_2)\right]$。要求其仅取决于时差 $\tau = t_2 - t_1$：
+
+$$R_{XY}(t, t+\tau) = \mathbb{E}\left[X(t) Y^*(t+\tau)\right] = R_{XY}(\tau)$$
+
+
+
+同理，其互协方差函数也仅依赖于 $\tau$：
+
+$$C_{XY}(t, t+\tau) = \mathbb{E}\left[(X(t) - \mu_X)(Y(t+\tau) - \mu_Y)^*\right] = C_{XY}(\tau) = R_{XY}(\tau) - \mu_X \mu_Y^*$$
+
+
+
+*(注：式中 $*$ 表示复共轭；对于实过程，直接取乘积。)*
+
+---
+
+#### 核心代数性质
+
+对于联合宽平稳过程，其互相关函数 $R_{XY}(\tau)$ 具有以下性质：
+
+* **共轭互换反转性**：
+
+$$R_{XY}(\tau) = R_{YX}^*(-\tau)$$
+
+
+
+*(对于实过程，满足 $R_{XY}(\tau) = R_{YX}(-\tau)$。注意：$R_{XY}(\tau)$ 本身一般不是偶函数，只有自身互换并反转时间轴时才对称。)*
+* **互相关边界约束**（由柯西-施瓦茨不等式导出）：
+
+$$\vert{}R_{XY}(\tau)\vert{}^2 \le R_X(0) R_Y(0)$$
+
+
+
+即两过程在任意时延下的互相关模长，受限于二者各自平均总功率的几何平均值。
+
+
+## 遍历性
+
+遍历性（Ergodicity，工程与随机过程中常译为各态历经性）是指：一个随机过程的单条样本轨道在时间轴上的长期平均特性，在某种收敛意义下等于该过程在同一时刻所有可能状态的统计平均（集总平均）特性。
+
+若一个过程具备遍历性，研究者便无需观测该过程在大量独立重复实验下的整体样本集合，只需对单次实验采集足够长的单条时间序列，即可推断出其统计特征。
+
+统计平均 = 时间平均 （大数定律） $\lim_{n \to \infty} P(|\frac{1}{n}\sum x - \mathbb{E}[x] | < \epsilon)=0$ 
+
+统计平均（集总平均）
+
+$$\mathbb{E}[g(X(t))] = \int x g(x) f_X(x) dx$$
+
+时间平均
+
+$$\langle g(X(t)) \rangle = \lim\limits_{T\to\infty} \frac{1}{2T}\int_{-T}^T g(X(t)) dt$$
+
+## 高斯过程
+
+如果一个随机过程 $f(x)$ 的任意有限个时间或空间点取值构成的组合，都服从多元正态分布（多元高斯分布），那么这个随机过程就被称为高斯过程.可以将其直观地理解为：“函数的概率分布”。普通的高斯分布是对一个向量或随机变量建模，而高斯过程是对整个函数空间进行建模
+
+$$f(x) \sim \mathcal{GP}(m(x), k(x, x'))$$
+
+高斯过程完全由两个数学函数共同确定：
+
+* 均值函数 $m(t) = \mathbb{E}[X(t)]$：定义了函数在任意输入 $x$ 处的期望值，在缺乏先验信息时通常被简化为零常数（即 $m(x) = 0$）。
+* 协方差函数（核函数） $k(t, t') = \mathbb{E}\left[(X(t) - m(t))(X(t') - m(t'))^*\right]$：定义了不同输入点 $x$ 与 $x'$ 对应的输出值之间的相关性，直接决定了生成函数的平滑度、变化剧烈程度和周期性等先验性质（例如常用的平方指数核 / RBF 核）。
+
+## 功率谱
+
+$$S_X(\omega) = \lim_{T \to \infty} \frac{1}{2T} \mathbb{E}\left[ \left\vert{} \int_{-T}^{T} X(t) e^{-j\omega t} dt \right\vert{}^2 \right]$$
+
+### 维纳-辛钦定理（Wiener-Khinchin Theorem，相关函数变换法）
+
+对于连续时间宽平稳（WSS）随机过程，其功率谱密度与其自相关函数 $R_X(\tau) = \mathbb{E}[X(t)X^*(t+\tau)]$ 互为一对傅里叶变换对：
+
+$$S_X(\omega) = \mathcal{F}\left\{ R_X(\tau) \right\} = \int_{-\infty}^{\infty} R_X(\tau) e^{-j\omega \tau} d\tau$$
+
+其逆变换形式为：
+
+$$R_X(\tau) = \mathcal{F}^{-1}\left\{ S_X(\omega) \right\} = \frac{1}{2\pi} \int_{-\infty}^{\infty} S_X(\omega) e^{j\omega \tau} d\omega$$
+
+## 白噪声
+
+白噪声三条件：
+
+1. 宽平稳
+2. $\mu_X = 0$
+3. $S_X(\omega) = Const \eq R_X(\tau) = Const \cdot \delta(\tau)$ 条件强
+
+带限白噪声：
+
+1. 功率谱密度仅在有限频段是常数，在此之外突变为0
+2. 
+$$S_X(\omega) = \begin{cases} \frac{N_0}{2}, & \vert{}\omega\vert{} \le \omega_B \\ 0, & \vert{}\omega\vert{} > \omega_B \end{cases}$$
+3. $$R_X(\tau) = \frac{1}{2\pi} \int_{-\omega_B}^{\omega_B} \frac{N_0}{2} e^{j\omega \tau} d\omega = \frac{N_0}{4\pi} \left[ \frac{e^{j\omega_B \tau} - e^{-j\omega_B \tau}}{j\tau} \right] = N_0 B \frac{\sin(\omega_B \tau)}{\omega_B \tau} = N_0 B \operatorname{sinc}(2B\tau)$$
+
+离散白噪声 **对带限白噪声均匀采样**
+
+离散白噪声直接定义在离散时间序列空间 $\mathbb{Z}$ 上，是数字信号处理、时间序列分析（ARMA 模型）与离散卡尔曼滤波的基础输入。
+
+1. 数学定义离散序列 $W[n]$ 满足均值为常数（通常为 0），其自相关序列满足克罗内克 $\delta$ 函数：$$R_W[m] = \mathbb{E}[W[n]W[n+m]] = \sigma^2 \delta[m] = \begin{cases} \sigma^2, & m = 0 \\ 0, & m \ne 0 \end{cases}$$其中 $\sigma^2 = \mathrm{Var}(W[n])$ 为单点样本的方差。
+2. 功率谱密度（DTFT）根据离散时间维纳-辛钦定理，其离散时间傅里叶变换（DTFT）为：$$S_W(e^{j\omega}) = \sum_{m=-\infty}^{\infty} R_W[m] e^{-j\omega m} = \sigma^2, \quad \omega \in [-\pi, \pi]$$其谱密度在归一化频率主周期 $[-\pi, \pi]$ 内处处等于常数 $\sigma^2$。
+3. 总功率通过逆变换计算平均功率：$$P_{\text{avg}} = R_W[0] = \frac{1}{2\pi} \int_{-\pi}^{\pi} S_W(e^{j\omega}) d\omega = \sigma^2 < \infty$$离散白噪声在数学上完全良定，其总功率恒为有限值 $\sigma^2$，完全避免了连续时间理想白噪声的无穷大发散问题。
+
+## 最小方差无偏估计 C-R不等式
+
+*trivial*
+
+### 理论基础
+
+1. **正则条件（得分函数的期望为零）**
+
+$$\mathbb{E}\left[ \frac{\partial \ln p(x;\theta)}{\partial \theta} \right] = 0$$
+
+
+* **说明**：这是 CRLB 成立的核心正则条件（Regularity Condition）之一，要求概率密度函数 $p(x;\theta)$ 的支撑集（Support）不依赖于参数 $\theta$，从而允许积分与求导交换次序：
+
+$$\mathbb{E}\left[ \frac{\partial \ln p(x;\theta)}{\partial \theta} \right] = \int \frac{1}{p(x;\theta)} \frac{\partial p(x;\theta)}{\partial \theta} p(x;\theta) dx = \frac{\partial}{\partial \theta} \int p(x;\theta) dx = \frac{\partial}{\partial \theta}(1) = 0$$
+
+
+2. **参数 $\theta$ 的无偏估计方差下界（基础 CRLB）**
+
+$$\mathbb{E}[\hat{\theta}] = \theta \implies \text{Var}(\hat{\theta}) \geq \frac{1}{I(\theta)}$$
+
+
+* **说明**：其中 $I(\theta)$ 为费雪信息量（Fisher Information），定义为：
+
+$$I(\theta) = \mathbb{E}\left[ \left( \frac{\partial \ln p(x;\theta)}{\partial \theta} \right)^2 \right] = -\mathbb{E}\left[ \frac{\partial^2 \ln p(x;\theta)}{\partial \theta^2} \right]$$
+
+
+3. **CRLB 等号成立的充要条件（达到有效估计）**
+
+$$
+\frac{\partial \ln p(x;\theta)}{\partial \theta} = I(\theta)\left(g(x) - \theta\right)
+$$
+
+
+* **说明**：该式源于柯西-施瓦茨不等式（Cauchy-Schwarz Inequality）取等号的线性相关条件。若存在满足该式的函数 $g(x)$，则 $\hat{\theta} = g(x)$ 即为 $\theta$ 的**有效估计量（Efficient Estimator）**，同时也是最小方差无偏估计（MVUE）。注意这里的比例系数在满足正则条件与无偏性时恰好等于费雪信息量 $I(\theta)$。
+
+
+4. **参数函数 $\alpha = g(\theta)$ 的 CRLB 推广形式**
+
+$$\alpha = g(\theta), \quad \mathbb{E}[\hat{\alpha}] = g(\theta) \implies \text{Var}(\hat{\alpha}) \geq \frac{\left(g'(\theta)\right)^2}{I(\theta)}$$
+
+
+* **说明**：其中 $g'(\theta) = \frac{dg(\theta)}{d\theta}$。同理，该推广形式取等号（即 $\hat{\alpha}$ 达到 CRLB）的充要条件为：
+
+$$\frac{\partial \ln p(x;\theta)}{\partial \theta} = k(\theta)\left(\hat{\alpha}(x) - g(\theta)\right)$$
+
+
+
+其中比例系数为 $k(\theta) = \frac{I(\theta)}{g'(\theta)}$。
+
+---
+
+### 非线性变换与Delta方法
+
+**计算的对象**：
+
+估算 $A^2$ 的估计量方差假设已通过 $N$ 次独立同分布采样得到了对未知参数 $A$ 的无偏估计 $\hat{A}$，且满足正态分布：
+
+$$
+\hat{A} \sim \mathcal{N}\left(A, \frac{\sigma^2}{N}\right)
+$$
+
+此时若需要估计参数 $A$ 的平方值（如信号功率/能量 $P = A^2$），最直观的估计量是直接取 $\widehat{A^2} = \hat{A}^2$。使用 Delta 方法（Delta Method，即一阶泰勒展开） 近似计算非线性变换 $f(\hat{A}) = \hat{A}^2$ 的方差：对 $f(\hat{A})$ 在均值 $A$ 处做泰勒展开：
+
+$$
+f(\hat{A}) \approx f(A) + f'(A)(\hat{A} - A) = A^2 + 2A(\hat{A} - A)
+$$
+
+计算估计量 $\hat{A}^2$ 的近似方差：
+
+$$
+\text{Var}(\hat{A}^2) \approx \left[ f'(A) \right]^2 \cdot \text{Var}(\hat{A}) = (2A)^2 \cdot \frac{\sigma^2}{N} = \frac{4\sigma^2 A^2}{N}
+$$
+
+因此：
+
+$$
+\text{Var}(\hat{A}^2) \approx \frac{4\sigma^2 A^2}{N}\
+$$
+
+---
+
+### 实例分析
+
+#### 1. 概率密度与对数似然函数
+
+对于观测模型 $x[n] = A + Bn + w[n]$，其中 $w[n] \sim \mathcal{N}(0, \sigma^2)$ 且相互独立，单点概率密度函数与联合对数似然函数为：
+
+* **单点 PDF**：
+
+$$p(x[n]; \theta) = \frac{1}{\sqrt{2\pi}\sigma} \exp\left( -\frac{(x[n] - A - Bn)^2}{2\sigma^2} \right)$$
+
+
+* **联合对数似然函数 $\ln p(\mathbf{x}; \boldsymbol{\theta})$**（$\boldsymbol{\theta} = [A, B]^T$）：
+
+$$\ln p(\mathbf{x}; \boldsymbol{\theta}) = -\frac{N}{2}\ln(2\pi\sigma^2) - \frac{1}{2\sigma^2} \sum_{n=0}^{N-1} (x[n] - A - Bn)^2$$
+
+
+#### 2. 一阶与二阶偏导数
+
+* **一阶偏导数（得分函数）**：
+
+$$\frac{\partial \ln p(\mathbf{x}; \boldsymbol{\theta})}{\partial A} = \frac{1}{\sigma^2} \sum_{n=0}^{N-1} (x[n] - A - Bn)$$
+
+
+$$\frac{\partial \ln p(\mathbf{x}; \boldsymbol{\theta})}{\partial B} = \frac{1}{\sigma^2} \sum_{n=0}^{N-1} n(x[n] - A - Bn)$$
+
+
+* **二阶偏导数（海森矩阵元素）**：
+
+$$\frac{\partial^2 \ln p(\mathbf{x}; \boldsymbol{\theta})}{\partial A^2} = -\frac{N}{\sigma^2}$$
+
+$$\frac{\partial^2 \ln p(\mathbf{x}; \boldsymbol{\theta})}{\partial A \partial B} = -\frac{1}{\sigma^2} \sum_{n=0}^{N-1} n = -\frac{N(N-1)}{2\sigma^2}$$
+
+
+$$\frac{\partial^2 \ln p(\mathbf{x}; \boldsymbol{\theta})}{\partial B^2} = -\frac{1}{\sigma^2} \sum_{n=0}^{N-1} n^2 = -\frac{N(N-1)(2N-1)}{6\sigma^2}$$
+
+
+#### 3. 费雪信息矩阵 $I(\theta)$ 及其逆矩阵
+
+根据定义 $I(\boldsymbol{\theta}) = -\mathbb{E}[\text{Hessian}]$（注意矩阵本身各项应为正值）：
+
+$$I(\theta) = \frac{1}{\sigma^2} \begin{bmatrix} N & \frac{N(N-1)}{2} \\  \frac{N(N-1)}{2} & \frac{N(N-1)(2N-1)}{6} \end{bmatrix}$$
+
+计算其行列式 $\det(I(\theta)) = \frac{N^2(N^2-1)}{12\sigma^4}$，求逆得到：
+
+$$I(\theta)^{-1} = \frac{\sigma^2}{N(N^2-1)} \begin{bmatrix} \frac{2(2N-1)}{3} & -2 \\  -2 & \frac{12}{N} \end{bmatrix}$$
+
+
+更直观的对角线元素展开形式为：
+
+
+$$I(\theta)^{-1} = \begin{bmatrix} \frac{2(2N-1)\sigma^2}{N(N+1)} & -\frac{6\sigma^2}{N(N+1)} \\  -\frac{6\sigma^2}{N(N+1)} & \frac{12\sigma^2}{N(N^2-1)} \end{bmatrix}$$
+
+#### 4. 克拉美-罗下界（CRLB）
+
+* **参数 $A$ 的方差下界**：
+
+$$\text{Var}(\hat{A}) \geq [I(\theta)^{-1}]_{11} = \frac{2(2N-1)\sigma^2}{N(N+1)}$$
+
+
+* **参数 $B$ 的方差下界**：
+
+$$\text{Var}(\hat{B}) \geq [I(\theta)^{-1}]_{22} = \frac{12\sigma^2}{N(N^2-1)}$$
+
+#### 5. 敏感度与分辨率分析
+
+1. **方差对噪声水平 $\sigma^2$ 的敏感度**：
+* $\text{Var}(\hat{A})$ 和 $\text{Var}(\hat{B})$ 均与噪声方差 $\sigma^2$ 成**正比**。噪声每增大一倍，参数估计的最小方差也随之成倍增加，说明抗噪声干扰能力直接受限于前端信噪比。
+
+
+2. **方差对采样长度 $N$ 的敏感度**：
+* **截距 $A$**：随着采样点数 $N$ 增加，$\text{Var}(\hat{A}) \propto \mathcal{O}(N^{-1})$。
+* **斜率 $B$**：随着采样点数 $N$ 增加，$\text{Var}(\hat{B}) \propto \mathcal{O}(N^{-3})$。斜率对 $N$ 的增长极其敏感，这意味着增加观测时长或采样点数能够极大幅度地压低斜率估计误差。
+
+
+3. **参数耦合与分辨率**：
+* 矩阵非对角线元素不为零（$I(\theta)_{12} \neq 0$），表明截距 $A$ 与线性趋势斜率 $B$ 的估计存在**耦合**。
+* 这种耦合导致单独估计 $A$ 时的方差下界（$\frac{2(2N-1)\sigma^2}{N(N+1)}$）高于已知 $B$ 时的理论下界（$\frac{\sigma^2}{N}$）。非对角项的大小决定了将 $A$ 与 $B$ 的变化趋势进行物理分离（分辨率）的极限能力——当 $N$ 越大时，耦合影响相对减弱，系统对两个参数的联合分辨能力显著提高。
+
+## ???
+
+### eg
+
+**经典线性观测模型（Classical Linear Model）下的最小方差无偏估计（MVUE）推导**，以及相关的**矩阵求导与正定矩阵性质**。
+
+---
+
+#### 一、 线性观测模型 (Linear Observation Model)
+
+1. 引例：高斯白噪声中的线性拟合
+
+考虑观测信号模型：
+
+
+$$x[n] = A + Bn + w[n], \quad n = 0, 1, \dots, N-1$$
+
+* **待估参数向量**：$\vec{\theta} = [A, B]^T \in \mathbb{R}^{2 \times 1}$（注：原笔记误写为 $\vec{H}=[A,B]^T$）。
+* **观测矩阵（已知确定性矩阵）**：
+
+$$\mathbf{H} = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ \vdots & \vdots \\ 1 & N-1 \end{bmatrix} \in \mathbb{R}^{N \times 2}$$
+
+
+
+2. 一般线性模型向量表示
+
+对于更一般的情形（$N$ 个观测样本，$p$ 个待估参数，满足 $N \ge p$）：
+
+
+$$\vec{x} = \mathbf{H}\vec{\theta} + \vec{w}$$
+
+* $\vec{x} \in \mathbb{R}^{N \times 1}$：观测数据向量
+* $\mathbf{H} \in \mathbb{R}^{N \times p}$：已知的满列秩观测矩阵（Observation Matrix），$\operatorname{rank}(\mathbf{H}) = p$
+* $\vec{\theta} \in \mathbb{R}^{p \times 1}$：未知待估参数向量
+* $\vec{w} \sim \mathcal{N}(\vec{0}, \sigma^2 \mathbf{I}_N)$：均值为零、方差为 $\sigma^2$ 的高斯白噪声（WGN）向量
+
+---
+
+#### 二、 似然函数与 MVUE 推导
+
+1. 概率密度函数（似然函数）
+
+由于 $\vec{w} = \vec{x} - \mathbf{H}\vec{\theta} \sim \mathcal{N}(\vec{0}, \sigma^2 \mathbf{I}_N)$，观测向量 $\vec{x}$ 关于参数 $\vec{\theta}$ 的似然函数为：
+
+
+$$p(\vec{x}; \vec{\theta}) = \frac{1}{(\sqrt{2\pi}\sigma)^N} \exp\left[ -\frac{(\vec{x} - \mathbf{H}\vec{\theta})^T(\vec{x} - \mathbf{H}\vec{\theta})}{2\sigma^2} \right]$$
+
+2. 对数似然函数及其梯度推导
+
+先取自然对数（注：原笔记将 $\ln p(\vec{x};\vec{\theta})$ 的展开式与求导结果直接连等，此处予以拆分并补齐遗漏的转置符号 $\vec{\theta}^T$）：
+
+
+$$\ln p(\vec{x}; \vec{\theta}) = -N \ln(\sqrt{2\pi}\sigma) - \frac{1}{2\sigma^2} \left( \vec{x}^T\vec{x} - \vec{x}^T\mathbf{H}\vec{\theta} - \vec{\theta}^T\mathbf{H}^T\vec{x} + \vec{\theta}^T\mathbf{H}^T\mathbf{H}\vec{\theta} \right)$$
+
+由于标量 $\vec{x}^T\mathbf{H}\vec{\theta} = (\vec{x}^T\mathbf{H}\vec{\theta})^T = \vec{\theta}^T\mathbf{H}^T\vec{x}$，上式二次型可合并为：
+
+
+$$\ln p(\vec{x}; \vec{\theta}) = -N \ln(\sqrt{2\pi}\sigma) - \frac{1}{2\sigma^2} \left( \vec{x}^T\vec{x} - 2(\mathbf{H}^T\vec{x})^T\vec{\theta} + \vec{\theta}^T(\mathbf{H}^T\mathbf{H})\vec{\theta} \right)$$
+
+对参数向量 $\vec{\theta}$ 求偏导（利用后文矩阵求导公式）：
+
+
+$$\begin{aligned} \frac{\partial \ln p(\vec{x}; \vec{\theta})}{\partial \vec{\theta}} &= \vec{0} - \frac{1}{2\sigma^2} \left( \vec{0} - 2\mathbf{H}^T\vec{x} + 2\mathbf{H}^T\mathbf{H}\vec{\theta} \right) \\ &= \frac{1}{\sigma^2} \left( \mathbf{H}^T\vec{x} - \mathbf{H}^T\mathbf{H}\vec{\theta} \right) \end{aligned}$$
+
+当 $\mathbf{H}^T\mathbf{H}$ 可逆时，提取公因式 $\frac{\mathbf{H}^T\mathbf{H}}{\sigma^2}$，配凑出 **Cramér-Rao 下界（CRLB）定理的标准形式** $\frac{\partial \ln p(\vec{x}; \vec{\theta})}{\partial \vec{\theta}} = \mathbf{I}(\vec{\theta}) \left( \hat{\vec{\theta}} - \vec{\theta} \right)$：
+
+
+$$\frac{\partial \ln p(\vec{x}; \vec{\theta})}{\partial \vec{\theta}} = \underbrace{\frac{\mathbf{H}^T\mathbf{H}}{\sigma^2}}_{\mathbf{I}(\vec{\theta})} \left[ \underbrace{(\mathbf{H}^T\mathbf{H})^{-1}\mathbf{H}^T\vec{x}}_{\hat{\vec{\theta}}} - \vec{\theta} \right]$$
+
+3. 核心定理结论
+
+> **定理（高斯白噪声下线性模型的 MVUE）**：
+> 对于线性模型 $\vec{x} = \mathbf{H}\vec{\theta} + \vec{w}$，其中 $\vec{w} \sim \mathcal{N}(\vec{0}, \sigma^2 \mathbf{I}_N)$ 且 $\mathbf{H} \in \mathbb{R}^{N \times p}$ 满列秩（$\operatorname{rank}(\mathbf{H}) = p, N \ge p$），参数 $\vec{\theta}$ 的**最小方差无偏估计量（MVUE）**（同时也是有效估计量与最大似然估计量 MLE）为：
+> 
+> $$\hat{\vec{\theta}} = (\mathbf{H}^T\mathbf{H})^{-1}\mathbf{H}^T\vec{x}$$
+> 
+> 
+> 
+> 其估计误差的协方差矩阵达到 CRLB，即 $\mathbf{C}_{\hat{\vec{\theta}}} = \mathbf{I}^{-1}(\vec{\theta})$：
+> 
+> $$\mathbf{C}_{\hat{\vec{\theta}}} = \sigma^2 (\mathbf{H}^T\mathbf{H})^{-1}$$
+> 
+> 
+结论：
+
+$$
+\hat{\theta} \sim \mathcal{N}(\vec{\theta},\sigma^2(H^TH)^{-1})
+$$
+
+**对于二次，三次拟合的模型，结论保持**
+
+---
+
+#### 三、 补充数学基础：矩阵求导与正定性
+
+常用向量/二次型求导法则
+
+设 $\vec{x}, \vec{b} \in \mathbb{R}^{p \times 1}$，$\mathbf{A} \in \mathbb{R}^{p \times p}$：
+
+1. **线性项求导**：
+
+$$\frac{\partial (\vec{b}^T\vec{x})}{\partial \vec{x}} = \frac{\partial (\vec{x}^T\vec{b})}{\partial \vec{x}} = \vec{b}$$
+
+
+2. **二次型求导**：
+
+$$\frac{\partial (\vec{x}^T\mathbf{A}\vec{x})}{\partial \vec{x}} = (\mathbf{A} + \mathbf{A}^T)\vec{x}$$
+
+
+* **特例**：当 $\mathbf{A}$ 为实对称矩阵（$\mathbf{A}^T = \mathbf{A}$，如 $\mathbf{A} = \mathbf{H}^T\mathbf{H}$）时，有：
+
+$$\frac{\partial (\vec{x}^T\mathbf{A}\vec{x})}{\partial \vec{x}} = 2\mathbf{A}\vec{x}$$
+
+---
+
+**实对称矩阵的正定（PD）与半正定（PSD）辨析**
+
+
+| 性质维度 | 半正定矩阵 (Positive Semidefinite, $\mathbf{A} \succeq 0$) | 严格正定矩阵 (Positive Definite, $\mathbf{A} \succ 0$) |
+| --- | --- | --- |
+| **二次型定义** | 对任意 $\vec{x} \neq \vec{0}$，有 $\vec{x}^T\mathbf{A}\vec{x} \ge 0$ | 对任意 $\vec{x} \neq \vec{0}$，严格有 $\vec{x}^T\mathbf{A}\vec{x} \gt 0$ |
+| **特征值 ($\lambda_i$)** | 所有特征值非负：$\lambda_i \ge 0$ | 所有特征值严格大于零：$\lambda_i \gt 0$ |
+| **正交相似对角化** | $\mathbf{A} = \mathbf{P}\operatorname{diag}\{\lambda_1, \dots, \lambda_p\}\mathbf{P}^T$（$\mathbf{P}$ 为正交矩阵） | 同左，且对角元全为正数 |
+| **行列式与可逆性** | $\det(\mathbf{A}) = \prod \lambda_i \ge 0$（**不一定可逆**） | $\det(\mathbf{A}) = \prod \lambda_i \gt 0$（**必可逆**，$\det(\mathbf{A}) \neq 0$） |
+| **主对角线元素** | $[\mathbf{A}]_{ii} = \vec{e}_i^T\mathbf{A}\vec{e}_i \ge 0$ | $[\mathbf{A}]_{ii} = \vec{e}_i^T\mathbf{A}\vec{e}_i \gt 0$（必要非充分条件） |
+| **矩阵分解 ($C^TC$)** | 存在矩阵 $\mathbf{C}$ 使得 $\mathbf{A} = \mathbf{C}^T\mathbf{C}$ | 存在**可逆方阵** $\mathbf{C}$（$\det(\mathbf{C}) \neq 0$）使得 $\mathbf{A} = \mathbf{C}^T\mathbf{C}$ |
+
+---
+
+$\mathbf{H}^T\mathbf{H}$ 的可逆性等价链
+
+对于任意实矩阵 $\mathbf{H} \in \mathbb{R}^{N \times p}$，格拉姆矩阵（Gram Matrix）$\mathbf{H}^T\mathbf{H}$ 天然是**半正定**的，因为：
+
+
+$$\vec{x}^T(\mathbf{H}^T\mathbf{H})\vec{x} = (\mathbf{H}\vec{x})^T(\mathbf{H}\vec{x}) = \Vert{}\mathbf{H}\vec{x}\Vert{}_2^2 \ge 0$$
+
+它进一步成为严格正定（即可逆）的充要条件链为：
+
+
+$$\mathbf{H}^T\mathbf{H} \text{ 严格正定 } (\succ 0) \iff \mathbf{H}^T\mathbf{H} \text{ 可逆} \iff \operatorname{rank}(\mathbf{H}^T\mathbf{H}) = \operatorname{rank}(\mathbf{H}) = p \quad (\text{要求 } N \ge p)$$
+
+
+*(推导核心：$\Vert{}\mathbf{H}\vec{x}\Vert{}_2^2 = 0 \iff \mathbf{H}\vec{x} = \vec{0}$。只有当 $\mathbf{H}$ 满列秩即 $\operatorname{rank}(\mathbf{H}) = p$ 时，零空间 $\mathcal{N}(\mathbf{H}) = \{\vec{0}\}$，从而保证对任意 $\vec{x} \neq \vec{0}$ 恒有 $\vec{x}^T\mathbf{H}^T\mathbf{H}\vec{x} \gt 0$。)*
+
+---
+
+### Fourier Transfer
+
+$x[n]=\sum_k (a_k \cos k \frac{2\pi}{N}n+b_k \sin k \frac{2 \pi}{N} n)+w[n]$
+
+$$
+[x[1],\dots,x[n]]^T=\vec{H} [a_1,a_2,\dots,a_M,b_1,\dots,b_M]^T + \vec{w}
+$$
+
+$\vec{H}=(\vec{h}_1,\dots,\vec{h}_M,\vec{h'}_1,\dots, \vec{h'}_M$, 
+
+$$
+\vec{h}_i^T\vec{h}_j=\sum_n \cos i \frac{2 \pi}{N}n \cos j\frac{2\pi}{N}n=\frac{1}{2}\sum (\cos (i+j)\frac{2\pi}{N}n=\cos (i-j)\frac{2\pi}{N}n)
+$$
+
+$$
+\sum \cos (i+j)\frac{2\pi}{N}n=Re(\frac{1-e^{}}{1-e^{}})=0, \sum cos(i-j)\frac{2\pi}{N}n=Re(\frac{1-e^{}}{1-e^{}})=\frac{N}{2}
+$$
+
+the same for $\vec{h'}$
+
+### 一般形式
+
+$\vec{x}=\vec{H}\vec{\theta}+\vec{s}+\vec{w}$, $\vec{s}$ 是确定信号，$\vec{w} \sim \mathcal{N}(0,C)$ 高斯非白噪声
+
+### eg example
+
+1
+$x[n]=A+w[n], w \sim \mathcal{N}(0,C)$
+
+$$
+\vec{x}=\mathbb{1} A+ \vec{w} = (H^TC^{-1}H)^{-1}H^TC^{-1}\vec{x}=
+$$
+
+$C_A=\frac{1}{\mathbb{1}^TC^{-1}\mathbb{1}}$
+
+$\hat{A}=(\mathbb{1}^T\mathbb{1})^{-1} \mathbb{1} ...= \frac{1}{N} \sum_{n=0}^{N-1} (x[n]-r^n)$
+
+2 不存在有效估计量，MVUE存在，
+
+$x[n]=A+w[n]$
+
+$S_1=\{x[0],\dots,x[n]\},S_2=\{x[0]+x[1],x[1]+x[2],\dots,x[n-2]+x[n-1]\},S_3=\{\sum_n x[n]\}$
+
+退化的高斯分布
+
+联合分布，退化的联合分布 $F(y|x)=P\{Y \leq y| X=x\}={1(x\leq y),0(others)},X=Y$ ，求导出来奇异函数 $\delta$
+
+$$
+\frac{p(x;A)\delta(T_0-T(x))}{p(T(x)=T_0);A}=\frac{\frac{1}{(\sqrt{2\pi}\sigma)^N} e^{} \delta(T_0-T(x))}{\frac{1}{(\sqrt{2\pi}\sigma)^N} e^{}}=
+$$
+
+与A无关，是充分统计量
+
+fisher 定理
+若pdf可以进行分解 $p(x;\theta)=g(T(x),\theta)h(x)$ ,则 $T(x)$ 是充分统计量
+
+## RBLS定理
+
+
+## BLUE
+
+$\hat{\theta}=\sum a_n x[n]$ $Var(\hat{\theta})=a^TC_xa$ $s\in \{s|a^Ts=1\}$ $\mathbb{E}(\theta)=\theta$
+show that $a_{opt}$ unique
+
+
+# セッション２
+
+## MLE
+
+
+## 最小二乘
+
+
+つつく
+
+constrain : $\theta s[n]=s[n;\theta]$
+such that $min J(\theta}=\sum_n (x[n]-s[n])^2= (\vec{x}-\vec{s})^T(\vec{x}-\vec{s})$
+$\vec{s}=H\theta$ linear
+$\frac{\partial J(\vec{\theta})}{\partial \theta}$
+
+$A\vec{\theta}=\vec{b}, A=[a_1^T,a_2,...,a_n]^T$
+
+$$
+J_c(\theta)= \sum (x[n]-s[n])^2 + \sum_{i=1}^n \lambda_i(a_i \theta -b_i)
+$$
+
+let $\vec{\lambda}=[\lambda_1,...,\lambda_r]$
+
+$J_c=(\vec{x}-\vec{s})^T(\vec{x}-\vec{s})+\vec{\lambda}^T(A\theta-b)$
+
+$\frac{\partial J_c(\vec{\theta})}{\partial \theta}=-2H^T\vec{x}+2H^TH\vec{\theta}+A^T\lambda=0 \iff \hat{\theta_c}=(H^TH)^{-1}H^T\vec{x}-(H^TH)^{-1}A^T\frac{\lambda}{2} $
+
+then we have
+
+$\hat{\theta_c}=(H^TH)^{-1}-(H^TH)^{-1}A^T(A(H^TH)^{-1}A^T)^{-1}(A\vec{\theta}-b)$
+
+if s not linear, i.e. $s(\theta)\neq H\theta$
+
+still div to $J(\theta)$
+
+$\frac{\vec{s}}{\vec{\theta}}$ Jacobi Matrix
+
+we have $\frac{\vec{s}}{\vec{\theta}}^T(\vec{x}-\vec{s(\theta)})=0$ then we do the MLE
+
+for some situatuon we can find $h$ for $\theta =h(\alpha)$ such that $H h$ linear
+
+$s[n;\theta]=A\cos(2\pi f_0n+\varphi)$ and let $\alpha_1=A\cos \varphi \alpha_2=A\sin \varphi$
+$\hat{\theta}=(\hat{A},\hat{\varphi})$
+
+
+## 贝叶斯估计
+
+
