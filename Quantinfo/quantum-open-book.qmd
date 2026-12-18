@@ -1,0 +1,360 @@
+---
+title: "量子信息学｜开卷考试速查"
+lang: zh
+number-sections: false
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: false
+---
+
+**目标 50 分 · 共 14 题。** 拿到卷子先看分值。第一轮做能立即判断的选择题、能直接代入的计算题和熟悉的线路题，争取把有把握的题面分累计到 **60 分以上**，留出失误余量。第二轮补未完成的推导。卡住时先写出可检验的中间结果，如特征方程、未归一化测后态或线路中间态。每题分值未知，不能按答对一半题数推算得分。
+
+| 卷面顺序 | 看到的关键词 | 直接翻到 |
+|---|---|---|
+| 一　概念选择 × 5 | 相位、正交、纯态、测量、资源 | [五组辨析](#concept) |
+| 二　线代计算 × 4 | 内积、外积、换基 / 本征值、对角化 | [2.1](#vec) / [2.2](#eig) |
+|  | 张量积、Hadamard / 迹、对易、指数、极分解 | [2.3](#tensor) / [2.4](#expo) |
+| 三　基本假设计算 × 2 | 概率、测后态、方差、POVM / 密度矩阵、偏迹、纠缠 | [3.1](#measure) / [3.2](#rho) |
+| 四　基本线路简答 × 2 | 读图、证明等价 / Bell、传态、超密编码 | [4.1](#gate) / [4.2](#bell) |
+| 五　复杂线路简答 × 1 | Deutsch、QFT、相位估计、Shor、Grover | [5.1](#oracle) / [5.2](#qft) / [5.3](#qpe) / [5.4](#shor) / [5.5](#grover) |
+
+**考前先练** 2.1–2.4 的四个例题和 3.1–3.2 的两个例题，再遮住 4.1 的答案复述两道证明。小节按解法分组，实际出题组合未知。**★** 标出课件末页作业涉及的题型，页码按 PDF 文件计。
+
+**统一记号**　$|0\rangle=(1,0)^T,\ |1\rangle=(0,1)^T$，$|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2$。左位为高位，基序为 $00,01,10,11$。$\dagger$ 表示共轭转置，$\oplus$ 表示异或，$\log$ 以 2 为底。
+
+## 一　基本概念｜选择题 × 5 {#concept}
+
+| 判断对象 | 可以直接用的结论 | 易错说法与反例 |
+|---|---|---|
+| ① 态与相位 | $n$ 比特空间维数 $2^n$，振幅模平方和为 1。整体相位不影响概率 | ${\vert}+\rangle,{\vert}-\rangle$ 在 $Z$ 基都各半，在 $X$ 基可完全区分。相同的计算基分布不能确定量子态 |
+| ② 算子 | 厄米矩阵本征值实，酉矩阵保内积且本征值模为 1。两者都正规 | 酉门未必厄米，如 $S=\operatorname{diag}(1,i)$。$P^2=P$ 还需 $P^\dagger=P$ 才是正交投影 |
+| ③ 测量 | 单份已知候选纯态可无失败、无误地识别，当且仅当两两正交。理想投影测量立即重测结果不变 | 非正交态可允许“不确定”。POVM 元素只确定概率，无法唯一指定测后态 |
+| ④ 纯态与纠缠 | 合法密度矩阵半正定、迹为 1。整体纯态有混合的约化态就一定纠缠 | Bell 态整体纯、单边 $I/2$。一般混态的局部混合不能推出纠缠，如 $(I/2)\otimes(I/2)$ |
+| ⑤ 信息与计算 | 未知任意态不可完美克隆。一次测量只读到一个结果。封闭系统酉演化可逆 | CNOT 能复制计算基态，却把 ${\vert}+0\rangle$ 变为 Bell 态。量子并行不能一次读出全部函数值 |
+
+**四条假设**　纯态用单位向量表示，封闭演化用酉矩阵，测量用完备的测量算子，复合空间用张量积。独立制备时才可直接把两态相乘。
+
+**符号自查**　$|0\rangle$ 是单位向量，零向量不能代表量子态。$|x\rangle$ 与 $e^{i\gamma}|x\rangle$ 表示同一纯态，但受控门中的相位会影响控制位的干涉。
+
+**常见数字**　传态用 1 对纠缠和 2 个经典比特传 1 个量子比特的态。超密编码用 1 对纠缠和 1 个发送的量子比特传 2 个经典比特。两者均需要通信。$P\subseteq BPP\subseteq BQP\subseteq PSPACE$，尚不能断言 $NP\subseteq BQP$。
+
+## 二　线性代数｜计算题 × 4
+
+### 2.1　内积、外积、正交化、换基 {#vec}
+
+**第一步把左矢写出来。** 若 $u=(a,b)^T,\ v=(c,d)^T$，则
+
+$$
+\langle u|=(a^*,b^*),\quad
+\langle u|v\rangle=a^*c+b^*d,\quad
+|u\rangle\langle v|=\begin{pmatrix}ac^*&ad^*\\bc^*&bd^*\end{pmatrix}.
+$$
+
+**例 1**　$u=(1,i)^T,\ v=(1,-i)^T$。两者范数都是 $\sqrt2$，$\langle u|v\rangle=1+(-i)(-i)=0$。令 $e=u/\sqrt2$，则
+
+$$
+P_e=|e\rangle\langle e|=\frac12\begin{pmatrix}1&-i\\ i&1\end{pmatrix},
+\qquad P_eu=u,\quad P_ev=0.
+$$
+
+- **正交化**　先取 $e_1=u/\|u\|$，再算 $w=v-e_1\langle e_1|v\rangle$，$e_2=w/\|w\|$。若 $w=0$ 则舍去。多列时减掉所有已有方向的投影。
+- **换基**　新正交归一基按列拼成 $W$，新坐标 $W^\dagger v$，新矩阵 $W^\dagger A W$。已知 $A|j\rangle$ 时，把它依次填进第 $j$ 列。
+- **★ 外积写矩阵**　$|j\rangle\langle k|$ 只有第 $j$ 行、第 $k$ 列是 1。反过来 $A=\sum_{jk}A_{jk}|j\rangle\langle k|$。令 $E_{jk}=|j\rangle\langle k|$，则 $E_{jk}E_{lm}=\delta_{kl}E_{jm}$。
+
+### 2.2　★ Pauli 矩阵、本征分解、算子判别 {#eig}
+
+| 算子与外积 | 矩阵 | $+1$ 本征态 | $-1$ 本征态 |
+|---|---|---|---|
+| $X=E_{01}+E_{10}$ | $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ | ${\vert}+\rangle$ | ${\vert}-\rangle$ |
+| $Y=-iE_{01}+iE_{10}$ | $\begin{pmatrix}0&-i\\i&0\end{pmatrix}$ | $({\vert}0\rangle+i{\vert}1\rangle)/\sqrt2$ | $({\vert}0\rangle-i{\vert}1\rangle)/\sqrt2$ |
+| $Z=E_{00}-E_{11}$ | $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ | ${\vert}0\rangle$ | ${\vert}1\rangle$ |
+| $H=(X+Z)/\sqrt2$ | $\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ | $(c,s)^T$ | $(s,-c)^T$ |
+
+这里 $c=\cos(\pi/8),\ s=\sin(\pi/8)$。表中四个算子均厄米且酉，平方为 $I$。对每行取两本征态为列，$W^\dagger A W=\operatorname{diag}(1,-1)$。
+
+**例 2**　求 $A=\begin{pmatrix}2&-i\\i&2\end{pmatrix}$ 的谱分解。
+
+1. $\det(A-\lambda I)=(2-\lambda)^2-1=0$，得 $\lambda=3,1$。
+2. 由首行 $(2-\lambda)x-iy=0$，分别得 $y=ix,-ix$。归一化后 $u_\pm=(1,\pm i)^T/\sqrt2$。
+3. $A=3|u_+\rangle\langle u_+|+|u_-\rangle\langle u_-|$。若求 $\sqrt A$，只把系数 $3,1$ 换为 $\sqrt3,1$。验算 $\operatorname{tr}A=4,\ \det A=3$。
+
+**通用捷径**　二阶矩阵解 $\lambda^2-(\operatorname{tr}A)\lambda+\det A=0$。正规矩阵可酉对角化，故 $f(A)=\sum_\lambda f(\lambda)P_\lambda$。简并时 $P_\lambda$ 要加总该空间全部正交归一本征矢的投影。
+
+| 题目问 | 写出以下检验 |
+|---|---|
+| 厄米、酉、正规 | 分别验 $A^\dagger=A$、$A^\dagger A=I$（方阵）、$AA^\dagger=A^\dagger A$ |
+| 半正定、正定 | 先验厄米，再验特征值全 $\ge0$ 或全 $>0$。二阶厄米半正定等价于两个对角元和行列式都非负 |
+| 正交投影、同时对角化 | $P^\dagger=P=P^2$。两个厄米矩阵可同时酉对角化当且仅当 $AB=BA$ |
+
+### 2.3　★ 张量积、局部门、Hadamard 展开 {#tensor}
+
+$$
+\binom ab\otimes\binom cd=(ac,ad,bc,bd)^T,\quad
+\begin{pmatrix}a&b\\c&d\end{pmatrix}\otimes B=
+\begin{pmatrix}aB&bB\\cB&dB\end{pmatrix}.
+$$
+
+第一位作用 $A$ 写 $A\otimes I$，第二位写 $I\otimes A$。$(A\otimes B)(C\otimes D)=AC\otimes BD$。取伴随对各因子分别做，同一条线上的乘积则要倒序。
+
+**例 3**　写 $H^{\otimes2}$ 并求其作用在 $|10\rangle$ 上的结果。按块填矩阵，取第三列。
+
+$$
+H^{\otimes2}=\frac12
+\begin{pmatrix}
+1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1
+\end{pmatrix},
+\quad
+H^{\otimes2}|10\rangle=\frac{|00\rangle+|01\rangle-|10\rangle-|11\rangle}{2}.
+$$
+
+**推广到 $n$ 位**　由 $H|x_j\rangle=(|0\rangle+(-1)^{x_j}|1\rangle)/\sqrt2$，展开各位乘积。选取 $|z\rangle$ 时负号指数相加，得到
+
+$$
+H^{\otimes n}=2^{-n/2}\sum_{x,z}(-1)^{x\cdot z}|z\rangle\langle x|,
+\qquad x\cdot z=\sum_jx_jz_j\bmod 2.
+$$
+
+### 2.4　★ 对易、指数、迹与极分解 {#expo}
+
+**乘法先看次序**　$XY=iZ,\ YZ=iX,\ ZX=iY$，反序变负。$[A,B]=AB-BA$，$\{A,B\}=AB+BA$。例如 $[X,Y]=2iZ,\ \{X,Y\}=0$。
+
+**例 4**　求 $e^{it(3X+4Z)}$。先平方，利用 $XZ+ZX=0$ 得 $(3X+4Z)^2=25I$。令 $P=(3X+4Z)/5$，因 $P^2=I$，指数级数按奇偶次拆开得
+
+$$
+e^{it(3X+4Z)}=\cos(5t)I+i\sin(5t)P
+=\begin{pmatrix}c+4is/5&3is/5\\3is/5&c-4is/5\end{pmatrix},
+\quad c=\cos(5t),\quad s=\sin(5t).
+$$
+
+同理，实单位向量 $\boldsymbol n$ 给出 $P=\boldsymbol n\cdot(X,Y,Z)$，$P^2=I$。**若题给的是投影 $Q^2=Q$**，则改用 $e^{tQ}=I+(e^t-1)Q$。一般不能把 $e^{A+B}$ 拆成 $e^Ae^B$，对易时可以。
+
+**迹**　$\operatorname{tr}(|u\rangle\langle v|)=\langle v|u\rangle$，$\operatorname{tr}(ABC)=\operatorname{tr}(BCA)$，只可循环。$\operatorname{tr}(A\otimes B)=\operatorname{tr}A\,\operatorname{tr}B$。算子内积为 $\operatorname{tr}(A^\dagger B)$。
+
+**备用 · 作业 2.50**　右极分解 $A=UJ$，$J=\sqrt{A^\dagger A}$。左极分解 $A=KU$，$K=\sqrt{AA^\dagger}$。可逆时 $U=AJ^{-1}$。课件给的矩阵可直接验算
+
+$$
+A=\begin{pmatrix}1&0\\1&1\end{pmatrix},\quad
+J=\frac1{\sqrt5}\begin{pmatrix}3&1\\1&2\end{pmatrix},\quad
+U=\frac1{\sqrt5}\begin{pmatrix}2&-1\\1&2\end{pmatrix},\quad
+K=\frac1{\sqrt5}\begin{pmatrix}2&1\\1&3\end{pmatrix}.
+$$
+
+二阶半正定 $B\ne0$ 可用 $\sqrt B=(B+\sqrt{\det B}\,I)/\sqrt{\operatorname{tr}B+2\sqrt{\det B}}$。若求 SVD，取 $A^\dagger A$ 的正交归一本征向量 $v_i$，$s_i=\sqrt{\lambda_i}$，正奇异值对应 $w_i=Av_i/s_i$，补齐基后 $A=W\Sigma V^\dagger$。奇异方阵可取 $U=WV^\dagger$。
+
+## 三　量子力学基本假设｜计算题 × 2
+
+### 3.1　★ 求概率、测后态、均值和方差 {#measure}
+
+**先看题给什么。** 给可观测量 $A$，先做谱分解 $A=\sum_a aP_a$，结果是 $a$，取 $M_a=P_a$。给正交归一测量基 $|b_j\rangle$，取 $M_j=|b_j\rangle\langle b_j|$。给一般测量算子，先验 $\sum_mM_m^\dagger M_m=I$。
+
+| 所求 | 纯态 ${\vert}\psi\rangle$ | 密度矩阵 $\rho$ |
+|---|---|---|
+| 先算未归一化结果 | $v_m=M_m{\vert}\psi\rangle$ | $B_m=M_m\rho M_m^\dagger$ |
+| 概率 | $p_m=v_m^\dagger v_m$ | $p_m=\operatorname{tr}B_m$ |
+| 已知结果且 $p_m>0$ | $v_m/\sqrt{p_m}$ | $B_m/p_m$ |
+| 忘记结果 | $\sum_m v_mv_m^\dagger$ | $\sum_m B_m$ |
+
+**例 5**　$|\psi\rangle=(\sqrt3|0\rangle+i|1\rangle)/2$，测 $Y$。从 2.2 取 $|y_\pm\rangle=(|0\rangle\pm i|1\rangle)/\sqrt2$，左矢中的 $i$ 要变号。
+
+$$
+\langle y_\pm|\psi\rangle=\frac{\sqrt3\pm1}{2\sqrt2},
+\quad p_\pm=\frac{2\pm\sqrt3}{4},
+\quad \langle Y\rangle=p_+-p_-=\frac{\sqrt3}{2}.
+$$
+
+测得 $\pm1$ 后为 $|y_\pm\rangle$，相差整体相位等价。$Y^2=I$，故方差 $1-3/4=1/4$，标准差 $1/2$。再测 $Z$ 时两结果各半，先得 $Y=+1$ 再得 $Z=+1$ 的联合概率为 $p_+/2$。
+
+- **换成 $X$ 基**　对 $\alpha|0\rangle+\beta|1\rangle$，$p_\pm=|\alpha\pm\beta|^2/2$。测 $Y$ 基则为 $|\alpha\mp i\beta|^2/2$。先加振幅再取模平方。
+- **一般统计量**　$\langle A\rangle=\sum_a a\,p_a=\operatorname{tr}(\rho A)$，$\operatorname{Var}(A)=\langle A^2\rangle-\langle A\rangle^2$，$\Delta A=\sqrt{\operatorname{Var}(A)}$。不确定性关系为 $\Delta A\Delta B\ge|\langle[A,B]\rangle|/2$。
+- **★ 沿方向测量**　实单位向量 $\boldsymbol n$，$A=\boldsymbol n\cdot\boldsymbol\sigma$，$\boldsymbol\sigma=(X,Y,Z)$。$A^2=I$ 且迹为 0，故两个本征值分别为 $+1,-1$。$P_\pm=(I\pm A)/2$，代入即得 $P_\pm^2=P_\pm,\ AP_\pm=\pm P_\pm$。
+- **先演化后测量**　先求 $U|\psi\rangle$ 或 $U\rho U^\dagger$。时间无关的哈密顿量 $\mathcal H$ 对应 $U=e^{-i\mathcal Ht/\hbar}$，按 2.4 计算。连续两次测量的联合算子按先右后左写成 $M_mL_l$。
+
+**★ 出现“构造测量区分两态”时**
+
+1. 两态正交，取各自投影，维数有余则加补投影。若能完美区分，则每个结果 $m$ 至少排除一个输入，因此 $\langle u|v\rangle=\sum_m\langle u|M_m^\dagger M_m|v\rangle=0$。非正交就矛盾。
+2. 允许“不确定”时，对两个不同的单比特纯态取 $E_u=\tfrac12|v^\perp\rangle\langle v^\perp|,\ E_v=\tfrac12|u^\perp\rangle\langle u^\perp|$，$E_?=I-E_u-E_v$。各前项至多 $I/2$，故余项半正定。$E_u$ 对 $v$ 概率为 0，测到它即可判 $u$。两态各自的成功率为 $(1-|\langle u|v\rangle|^2)/2$。
+3. 这也给出非投影测量，因为 $E_u^2=E_u/2$。题给 POVM 元素 $E_m$ 时用 $p_m=\operatorname{tr}(\rho E_m)$。若要求构造一套测量算子，可取 $M_m=\sqrt{E_m}$。
+
+### 3.2　★ 密度矩阵、Bloch 向量、偏迹与纠缠 {#rho}
+
+**分清输入。** 给系综时算 $\rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|$，给叠加态时先写整个列向量再乘共轭转置。检验顺序为厄米、迹 1、半正定。合法态满足 $1/d\le\operatorname{tr}\rho^2\le1$，等于 1 当且仅当纯态。
+
+**快速例子**　等概率混合 $|0\rangle,|1\rangle$ 得 $I/2$，等概率混合 $|+\rangle,|-\rangle$ 也得 $I/2$。同一密度矩阵对应的制备方式可以不同。
+
+**例 6**　$|\psi\rangle=(|00\rangle+i|01\rangle+|11\rangle)/\sqrt3$。题问测第一位、求两边约化态、判纠缠。
+
+1. 第一位为 0 的概率为 $2/3$，联合测后态为 $(|00\rangle+i|01\rangle)/\sqrt2$。第一位为 1 的概率为 $1/3$，测后为 $|11\rangle$。
+2. 按第一位分行、第二位分列填系数矩阵 $C$。由 $(\rho_A)_{ik}=\sum_j C_{ij}C_{kj}^*$，同理求 $\rho_B$。
+
+$$
+C=\frac1{\sqrt3}\begin{pmatrix}1&i\\0&1\end{pmatrix},\quad
+\rho_A=CC^\dagger=\frac13\begin{pmatrix}2&i\\-i&1\end{pmatrix},\quad
+\rho_B=C^T C^*=\frac13\begin{pmatrix}1&-i\\i&2\end{pmatrix}.
+$$
+
+3. $\det C=1/3\ne0$，故整体纯态纠缠。交叉检查 $\operatorname{tr}\rho_A^2=1-2\det\rho_A=7/9<1$。核对符号时单算右上角 $(\rho_B)_{01}=C_{00}C_{01}^*+C_{10}C_{11}^*=-i/3$。
+
+**直接给 $4\times4$ 密度矩阵时**，按第一位分成四个 $2\times2$ 块。留第一位就对各块取迹，留第二位就加两个对角块。
+
+$$
+\rho_{AB}=\begin{pmatrix}B_{00}&B_{01}\\B_{10}&B_{11}\end{pmatrix}
+\ \Longrightarrow\
+\rho_A=\begin{pmatrix}\operatorname{tr}B_{00}&\operatorname{tr}B_{01}\\
+\operatorname{tr}B_{10}&\operatorname{tr}B_{11}\end{pmatrix},
+\quad \rho_B=B_{00}+B_{11}.
+$$
+
+**★ Bloch 球作业 2.72**　比对 $\rho=(I+\boldsymbol r\cdot\boldsymbol\sigma)/2$ 的矩阵元，直接读出
+
+$$
+\rho=\begin{pmatrix}a&z\\z^*&1-a\end{pmatrix}
+\ \Longrightarrow\
+\boldsymbol r=(2\operatorname{Re}z,-2\operatorname{Im}z,2a-1),\qquad
+p_\pm=\frac{1\pm\boldsymbol r\cdot\boldsymbol n}{2}.
+$$
+
+由 3.1 得本征值 $(1\pm\|\boldsymbol r\|)/2$，故合法当且仅当 $\|\boldsymbol r\|\le1$，纯度 $(1+\|\boldsymbol r\|^2)/2$。$I/2$ 对应球心，纯态在球面。把 $\cos(\theta/2)|0\rangle+e^{i\phi}\sin(\theta/2)|1\rangle$ 代入得 $(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$。例 6 中 $\rho_A$ 的向量为 $(0,-2/3,1/3)$。
+
+**★ 判纯态可分**　$a|00\rangle+b|01\rangle+c|10\rangle+d|11\rangle$ 可分当且仅当 $ad-bc=0$，因为乘积态系数矩阵秩为 1。$|\Phi^+\rangle$ 的 $ad-bc=1/2$，故不可分。一般混态不能套此判据。
+
+## 四　基本量子线路｜简答题 × 2
+
+### 4.1　读图、化简、证明两条线路等价 {#gate}
+
+**答题顺序**　先标控制位、目标位和初态。沿图从左到右逐步写态，先 $A$ 后 $B$ 的总矩阵是 $BA$。要证两线路相等，验遍计算基输入再用线性性推广。仅验证 $|00\rangle$ 不够，各输入若带不同相位也不能忽略。
+
+| 图中元素 | 直接写下的作用 |
+|---|---|
+| $X,Y,Z,H$ | 见 2.2。$X$ 交换振幅，$Z$ 给 1 分量变号，$Y{\vert}a\rangle=i(-1)^a{\vert}1-a\rangle$，$H$ 将两振幅变成和、差再除 $\sqrt2$ |
+| $S,T,R_j$ | 均给 1 分量乘相位，依次为 $i,e^{i\pi/4},e^{2\pi i/2^j}$。$T^2=S,\ S^2=Z$ |
+| 实心控制点、空心控制点 | 分别在控制位为 1、0 时施门。上控下靶时 $C(U)=E_{00}\otimes I+E_{11}\otimes U$ |
+| CNOT、Toffoli | ${\vert}a,b\rangle\mapsto{\vert}a,b\oplus a\rangle$，${\vert}a,b,c\rangle\mapsto{\vert}a,b,c\oplus ab\rangle$。取 $c=0$ 可算 AND |
+| SWAP | 依次做 CNOT $1\to2,\ 2\to1,\ 1\to2$，得到 $(a,b)\to(a,a\oplus b)\to(b,a\oplus b)\to(b,a)$ |
+
+**★ 证明 4.7　为何 $XR_y(\theta)X=R_y(-\theta)$？**　$XY=-YX$ 且 $X^2=I$，所以 $XYX=-Y$。代入 $R_y(\theta)=\cos(\theta/2)I-i\sin(\theta/2)Y$，夹上两个 $X$ 只改变正弦项符号，即得结论。
+
+**★ 证明 4.18　为何受控 $Z$ 可交换控制与目标？**　上控下靶作用为 $|ab\rangle\mapsto(-1)^{ab}|ab\rangle$，反向为 $(-1)^{ba}|ab\rangle$。两者都只给 $|11\rangle$ 变号，矩阵都是 $\operatorname{diag}(1,1,1,-1)$。CNOT 方向不同，反转可在门前后各施 $H\otimes H$。
+
+**遇到门分解**　$HXH=Z,\ HZH=X,\ HYH=-Y$。任意单比特酉门可写 $U=e^{i\alpha}R_z(\beta)R_y(\gamma)R_z(\delta)$，其中 $R_j(\eta)=e^{-i\eta\sigma_j/2}$（$j=x,y,z$）。若已给 $U=e^{i\alpha}AXBXC,\ ABC=I$，目标线依次放 $C$、CNOT、$B$、CNOT、$A$。控制为 0 时合成 $I$，为 1 时合成 $e^{-i\alpha}U$，控制线再补 $\operatorname{diag}(1,e^{i\alpha})$。
+
+**若要直接搭建受控门**　上式的 $A,B,C$ 可取 $A=R_z(\beta)R_y(\gamma/2)$，$B=R_y(-\gamma/2)R_z(-(\beta+\delta)/2)$，$C=R_z((\delta-\beta)/2)$。
+
+**遇到原理题**　任意单比特门加 CNOT 精确通用，$H,T,\mathrm{CNOT}$ 忽略整体相位后近似通用。逆线路按倒序逐门取伴随。中途测量若只用于经典控制，可保留量子记录作相干控制，末尾再测。丢弃某系统与测后忘记结果，对其余系统的统计相同。
+
+### 4.2　Bell 制备、隐形传态、超密编码 {#bell}
+
+**制备与读出**　先对第一位施 $H$，再 $\mathrm{CNOT}_{1\to2}$，输入 $|ab\rangle$ 得
+
+$$
+|\beta_{ab}\rangle=\frac{|0,b\rangle+(-1)^a|1,1\oplus b\rangle}{\sqrt2}.
+$$
+
+编号 $00,01,10,11$ 依次是 $\Phi^+,\Psi^+,\Phi^-,\Psi^-$。$\Phi$ 表示两位相同，$\Psi$ 表示不同。解码按相反顺序，先 CNOT 后 $H_1$，测得 $ab$。
+
+**隐形传态怎么答**　初态 $|\psi\rangle_1|\Phi^+\rangle_{23}$，Alice 对 1、2 做上述解码，Bob 持第 3 位。测量前的态为
+
+$$
+\frac12\bigl(|00\rangle|\psi\rangle+|01\rangle X|\psi\rangle+
+|10\rangle Z|\psi\rangle+|11\rangle XZ|\psi\rangle\bigr).
+$$
+
+Alice 的四种结果各占 $1/4$。她发送 $m_1m_2$，Bob 先按 $m_2$ 做 $X$，再按 $m_1$ 做 $Z$。纠正矩阵依次为 $I,X,Z,ZX$。原态已被测量，Bob 收消息前的约化态为 $I/2$，故无法超光速通信。
+
+**超密编码怎么答**　共享 $\Phi^+$，按 0104 的消息顺序，Alice 对消息 $00,01,10,11$ 分别施 $I,Z,X,ZX$，发送自己的一位，Bob 做 Bell 解码。消息 $uv$ 的原始读数为 $vu$，交换顺序即可。消息 $01$ 对应 $\Phi^-$，Bell 编号为 $10$。
+
+**不可克隆证明**　若同一酉门可克隆两态，保内积给出 $s=s^2$，其中 $s=\langle u|v\rangle$。取 $0<|s|<1$ 即矛盾。
+
+## 五　复杂量子线路｜简答题 × 1
+
+**认图后写四点**　任务与输入 → 关键门如何改变振幅或相位 → 测哪个寄存器、如何解释读数 → 查询次数或成功条件。先看下表识别图形。若题目把多重控制门或传态列入复杂线路，回查 4.1、4.2。
+
+| 线路特征 | 对应问题 | 结尾应写什么 |
+|---|---|---|
+| $H$、$U_f$、$H$，末位由 ${\vert}1\rangle$ 出发 | 5.1 Deutsch–Jozsa | 全零判常数，须有承诺 |
+| 阶梯状 $H$ 与受控相位，末尾交换 | 5.2 QFT | 正负号、归一化、位序 |
+| 受控 $U^{2^j}$ 接逆 QFT | 5.3 相位估计 | $m/2^t$ 为归一化相位 |
+| 模幂寄存器、逆 QFT、连分数 | 5.4 求阶 | 约分分母须验证 |
+| 反复标记、扩散，或对 $G$ 估相位 | 5.5 搜索、计数 | 测候选或由角度算解数 |
+
+### 5.1　可逆黑箱、相位反冲与 Deutsch–Jozsa {#oracle}
+
+$U_f|x,y\rangle=|x,y\oplus f(x)\rangle$。目标位 $|-\rangle$ 是 $X$ 的 $-1$ 本征态，所以 $U_f|x,-\rangle=(-1)^{f(x)}|x,-\rangle$。若误用 $|+\rangle$，输出不含 $f$ 的信息。可逆计算产生的辅助数据应在写出答案后逆计算清除，以免干扰后续干涉。
+
+从 $|0^n\rangle|1\rangle$ 出发，全部施 $H$，调用一次 $U_f$，对前 $n$ 位再施 $H$。全零振幅为 $2^{-n}\sum_x(-1)^{f(x)}$。在常数或平衡的承诺下，全零振幅在常数情形为 $\pm1$，平衡情形为 0。量子查询 1 次，经典确定性最坏 $2^{n-1}+1$ 次。$n=1$ 即 Deutsch，读数为 $f(0)\oplus f(1)$。
+
+### 5.2　★ 三比特 QFT 的定义、矩阵与画图 {#qft}
+
+$$
+F_N|j\rangle=\frac1{\sqrt N}\sum_{k=0}^{N-1}e^{2\pi ijk/N}|k\rangle,\qquad
+(F_8)_{kj}=\omega^{kj\bmod8}/\sqrt8,\quad\omega=e^{i\pi/4}.
+$$
+
+**以下填的是指数**，答题时把表中每个 $a$ 写成 $\omega^a$，其中 0 写成 1，整体乘 $1/\sqrt8$。第 $k$ 行从 0 起每次加 $k$ 再模 8。
+
+$$
+\begin{pmatrix}
+0&0&0&0&0&0&0&0\\
+0&1&2&3&4&5&6&7\\
+0&2&4&6&0&2&4&6\\
+0&3&6&1&4&7&2&5\\
+0&4&0&4&0&4&0&4\\
+0&5&2&7&4&1&6&3\\
+0&6&4&2&0&6&4&2\\
+0&7&6&5&4&3&2&1
+\end{pmatrix}
+$$
+
+**画图时按列从左到右抄**，同列控制点与门之间画竖线，最后一列两个叉相连。$R_2=S,\ R_3=T$。
+
+| 线路 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| 第 1 位（高） | $H$ | $R_2$ | $R_3$ | | | | $\times$ |
+| 第 2 位 | | $\bullet$ | | $H$ | $R_2$ | | |
+| 第 3 位（低） | | | $\bullet$ | | $\bullet$ | $H$ | $\times$ |
+
+末尾交换使输出恢复标准位序。逆 QFT 倒序且相位门取伴随。$n$ 位精确 QFT 有 $n$ 个 $H$、$n(n-1)/2$ 个受控相位和 $\lfloor n/2\rfloor$ 个交换门，规模 $O(n^2)$，不能一次读出全部振幅。
+
+### 5.3　★ 相位估计 QPE 与本征空间测量 {#qpe}
+
+设 $U|u\rangle=e^{2\pi i\varphi}|u\rangle$，$Q=2^t$。首寄存器 $|0^t\rangle$ 施 $H^{\otimes t}$，每位控制相应权重的幂。对 $j=\sum_{l=0}^{t-1}j_l2^l$，各门连乘为 $\prod_l U^{j_l2^l}=U^j$。这一步对任意目标态成立。输入本征态时得到
+
+$$
+\frac1{\sqrt Q}\sum_{j=0}^{Q-1}e^{2\pi ij\varphi}|j\rangle|u\rangle.
+$$
+
+首寄存器逆 QFT，测得 $m$，估计 $\varphi\approx m/Q$。若 $Q\varphi$ 为整数则必得该整数，如 $t=3,\varphi=5/8$ 得 $101$。共 $t$ 个受控幂，若逐次重复受控 $U$ 则需 $2^t-1$ 次。误差至多 $2^{-\ell}$、失败概率至多 $\varepsilon$ 的充分选择为 $t=\ell+\lceil\log(2+1/(2\varepsilon))\rceil$，相位按模 1 计。
+
+**★ 只有 $\pm1$ 本征值时**　辅助位 $|0\rangle$ 依次经 $H$、受控 $U$、$H$。联合态为 $|0\rangle(I+U)|\psi\rangle/2+|1\rangle(I-U)|\psi\rangle/2$。测得 0 或 1 分别投影到正、负本征空间，概率取对应分量范数平方。
+
+### 5.4　★ 求阶与 Shor 算法 {#shor}
+
+对互素的 $a,N$，阶 $r$ 是使 $a^r\equiv1\pmod N$ 的最小正整数。模乘 $U_a|y\rangle=|ay\bmod N\rangle$ 在 $0\le y<N$ 上是置换，其余基态保持不变。用 QPE 估计本征相位 $s/r$。
+
+**★ 为何目标寄存器可从 $|1\rangle$ 开始？**　令 $|u_s\rangle=r^{-1/2}\sum_{j=0}^{r-1}e^{-2\pi isj/r}|a^j\bmod N\rangle$。将下式左边展开，$j$ 项系数为 $r^{-1}\sum_s e^{2\pi is(k-j)/r}$，只有 $j\equiv k\pmod r$ 时为 1，其余为 0。因此
+
+$$
+\frac1{\sqrt r}\sum_{s=0}^{r-1}e^{2\pi isk/r}|u_s\rangle=|a^k\bmod N\rangle.
+$$
+
+取 $k=0$ 即得各本征态的等幅叠加。把测量值 $m/2^t$ 作连分数展开，约分后分母可能只是真阶的因子。若得到真阶且 $r$ 偶、$z=a^{r/2}\not\equiv-1\pmod N$，则 $z^2\equiv1$ 且 $z\not\equiv1$，故可由 $\gcd(z\pm1,N)$ 得非平凡因子。例 $N=15,a=7,r=4$，$z=4$，得 3 和 5。
+
+### 5.5　Grover 搜索与量子计数 {#grover}
+
+$N$ 项中有 $M$ 个解。先制备均匀态 $|s\rangle$，每轮先用 $O$ 给解变号，再用 $D=2|s\rangle\langle s|-I$ 将各振幅 $a_x$ 变为 $2\bar a-a_x$，其中 $\bar a$ 是变号后的振幅均值。两次反射使状态向解方向旋转。
+
+$$
+G=DO,\qquad \sin^2(\theta/2)=M/N,\qquad
+p_k=\sin^2((2k+1)\theta/2).
+$$
+
+$0<M\le N/2$ 时取最接近 $\pi/(2\theta)-1/2$ 的非负整数，$M\ll N$ 时约为 $(\pi/4)\sqrt{N/M}$。过多迭代未必更好。例 $N=4$ 且唯一解为 $11$，标记后振幅 $(1,1,1,-1)/2$，均值 $1/4$，扩散后为 $(0,0,0,1)$。
+
+**计数**　对 $G$ 做 QPE，两个相位为 $\theta/(2\pi)$ 和 $1-\theta/(2\pi)$，均给出 $M=N\sin^2(\pi\varphi)$。若扩容则用实际空间大小。受控 $-G$ 会使相位平移 $1/2$，须先扣除。无结构单解搜索下界为 $\Omega(\sqrt N)$，所以 Grover 在查询次数上达到最优量级。
+
+---
+
+**交卷前核对**　bra 取共轭了吗？本征向量归一化了吗？概率和为 1 吗？态矢除 $\sqrt p$、密度矩阵除 $p$ 了吗？控制位和门序对吗？QPE 的归一化相位换成弧度时乘 $2\pi$ 了吗？
+
+**作业回查**　2.1–2.2 见 0101 第 24 页，2.3–2.4 见 0102 第 23 页。3.1–3.2 见 0103、0104 各第 21 页和 0105 第 22 页。4.1 见 0201 第 25 页。5.2–5.4 依次见 0202 第 23 页、0203 第 21 页、0204 第 23 页。

@@ -7,6 +7,7 @@ project:
     - finmath/Untitled-2.qmd
     - miwavremos/Untitled-2.qmd
     - Quantinfo/Untitled-2.qmd
+    - Quantinfo/quantum-open-book.qmd
     - stasig/ssnote.qmd
     - stasig/ssnote-rev.qmd
     - stasig/ex.qmd
@@ -33,8 +34,12 @@ website:
         text: 金融数学
       - href: miwavremos/Untitled-2.qmd
         text: 微波遥感
-      - href: Quantinfo/Untitled-2.qmd
-        text: 量子信息学
+      - text: 量子信息学
+        menu:
+          - href: Quantinfo/Untitled-2.qmd
+            text: 笔记
+          - href: Quantinfo/quantum-open-book.qmd
+            text: 开卷速查
       - text: 随机信号分析
         menu:
           - href: stasig/ssnote.qmd

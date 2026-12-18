@@ -5,6 +5,7 @@ format:
     code-fold: false
 ---
 
+开卷考试速查见 [量子信息学｜开卷考试速查](quantum-open-book.qmd)。
 
 # 0
 

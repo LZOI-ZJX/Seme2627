@@ -22,7 +22,7 @@ title: "2026–2027 学期笔记"
 
 ### [量子信息学](Quantinfo/Untitled-2.qmd)
 
-量子信息学笔记。
+量子信息学笔记。[开卷考试速查](Quantinfo/quantum-open-book.qmd)。
 
 ### [随机信号分析](stasig/ssnote.qmd)
 
