@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hans" xml:lang="zh-Hans"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>量子信息学｜开卷考试速查 – Seme2627</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-867f1156a90d6e4f4ac7cfad94621199.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="网站">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Seme2627</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="展开或折叠导航栏" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">首页</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">微分几何</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../difgeo/Notes.html">
+ <span class="dropdown-text">笔记</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../difgeo/homework.html">
+ <span class="dropdown-text">作业</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../finmath/Untitled-2.html"> 
+<span class="menu-text">金融数学</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../miwavremos/Untitled-2.html"> 
+<span class="menu-text">微波遥感</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">量子信息学</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--1">    
+        <li>
+    <a class="dropdown-item" href="../Quantinfo/Untitled-2.html">
+ <span class="dropdown-text">笔记</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Quantinfo/quantum-open-book.html">
+ <span class="dropdown-text">开卷速查</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--2" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">随机信号分析</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--2">    
+        <li>
+    <a class="dropdown-item" href="../stasig/ssnote.html">
+ <span class="dropdown-text">笔记</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../stasig/ssnote-rev.html">
+ <span class="dropdown-text">统计信号处理笔记-rev</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../stasig/ex.html">
+ <span class="dropdown-text">练习题集</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="搜索"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">该页面内容</h2>
+   
+  <ul>
+  <li><a href="#concept" id="toc-concept" class="nav-link active" data-scroll-target="#concept">一　基本概念｜选择题 × 5</a></li>
+  <li><a href="#二-线性代数计算题-4" id="toc-二-线性代数计算题-4" class="nav-link" data-scroll-target="#二-线性代数计算题-4">二　线性代数｜计算题 × 4</a>
+  <ul class="collapse">
+  <li><a href="#vec" id="toc-vec" class="nav-link" data-scroll-target="#vec">2.1　内积、外积、正交化、换基</a></li>
+  <li><a href="#eig" id="toc-eig" class="nav-link" data-scroll-target="#eig">2.2　★ Pauli 矩阵、本征分解、算子判别</a></li>
+  <li><a href="#tensor" id="toc-tensor" class="nav-link" data-scroll-target="#tensor">2.3　★ 张量积、局部门、Hadamard 展开</a></li>
+  <li><a href="#expo" id="toc-expo" class="nav-link" data-scroll-target="#expo">2.4　★ 对易、指数、迹与极分解</a></li>
+  </ul></li>
+  <li><a href="#三-量子力学基本假设计算题-2" id="toc-三-量子力学基本假设计算题-2" class="nav-link" data-scroll-target="#三-量子力学基本假设计算题-2">三　量子力学基本假设｜计算题 × 2</a>
+  <ul class="collapse">
+  <li><a href="#measure" id="toc-measure" class="nav-link" data-scroll-target="#measure">3.1　★ 求概率、测后态、均值和方差</a></li>
+  <li><a href="#rho" id="toc-rho" class="nav-link" data-scroll-target="#rho">3.2　★ 密度矩阵、Bloch 向量、偏迹与纠缠</a></li>
+  </ul></li>
+  <li><a href="#四-基本量子线路简答题-2" id="toc-四-基本量子线路简答题-2" class="nav-link" data-scroll-target="#四-基本量子线路简答题-2">四　基本量子线路｜简答题 × 2</a>
+  <ul class="collapse">
+  <li><a href="#gate" id="toc-gate" class="nav-link" data-scroll-target="#gate">4.1　读图、化简、证明两条线路等价</a></li>
+  <li><a href="#bell" id="toc-bell" class="nav-link" data-scroll-target="#bell">4.2　Bell 制备、隐形传态、超密编码</a></li>
+  </ul></li>
+  <li><a href="#五-复杂量子线路简答题-1" id="toc-五-复杂量子线路简答题-1" class="nav-link" data-scroll-target="#五-复杂量子线路简答题-1">五　复杂量子线路｜简答题 × 1</a>
+  <ul class="collapse">
+  <li><a href="#oracle" id="toc-oracle" class="nav-link" data-scroll-target="#oracle">5.1　可逆黑箱、相位反冲与 Deutsch–Jozsa</a></li>
+  <li><a href="#qft" id="toc-qft" class="nav-link" data-scroll-target="#qft">5.2　★ 三比特 QFT 的定义、矩阵与画图</a></li>
+  <li><a href="#qpe" id="toc-qpe" class="nav-link" data-scroll-target="#qpe">5.3　★ 相位估计 QPE 与本征空间测量</a></li>
+  <li><a href="#shor" id="toc-shor" class="nav-link" data-scroll-target="#shor">5.4　★ 求阶与 Shor 算法</a></li>
+  <li><a href="#grover" id="toc-grover" class="nav-link" data-scroll-target="#grover">5.5　Grover 搜索与量子计数</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">量子信息学｜开卷考试速查</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>目标 50 分 · 共 14 题。</strong> 拿到卷子先看分值。第一轮做能立即判断的选择题、能直接代入的计算题和熟悉的线路题，争取把有把握的题面分累计到 <strong>60 分以上</strong>，留出失误余量。第二轮补未完成的推导。卡住时先写出可检验的中间结果，如特征方程、未归一化测后态或线路中间态。每题分值未知，不能按答对一半题数推算得分。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>卷面顺序</th>
+<th>看到的关键词</th>
+<th>直接翻到</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>一　概念选择 × 5</td>
+<td>相位、正交、纯态、测量、资源</td>
+<td><a href="#concept">五组辨析</a></td>
+</tr>
+<tr class="even">
+<td>二　线代计算 × 4</td>
+<td>内积、外积、换基 / 本征值、对角化</td>
+<td><a href="#vec">2.1</a> / <a href="#eig">2.2</a></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>张量积、Hadamard / 迹、对易、指数、极分解</td>
+<td><a href="#tensor">2.3</a> / <a href="#expo">2.4</a></td>
+</tr>
+<tr class="even">
+<td>三　基本假设计算 × 2</td>
+<td>概率、测后态、方差、POVM / 密度矩阵、偏迹、纠缠</td>
+<td><a href="#measure">3.1</a> / <a href="#rho">3.2</a></td>
+</tr>
+<tr class="odd">
+<td>四　基本线路简答 × 2</td>
+<td>读图、证明等价 / Bell、传态、超密编码</td>
+<td><a href="#gate">4.1</a> / <a href="#bell">4.2</a></td>
+</tr>
+<tr class="even">
+<td>五　复杂线路简答 × 1</td>
+<td>Deutsch、QFT、相位估计、Shor、Grover</td>
+<td><a href="#oracle">5.1</a> / <a href="#qft">5.2</a> / <a href="#qpe">5.3</a> / <a href="#shor">5.4</a> / <a href="#grover">5.5</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>考前先练</strong> 2.1–2.4 的四个例题和 3.1–3.2 的两个例题，再遮住 4.1 的答案复述两道证明。小节按解法分组，实际出题组合未知。<strong>★</strong> 标出课件末页作业涉及的题型，页码按 PDF 文件计。</p>
+<p><strong>统一记号</strong>　<span class="math inline">\(|0\rangle=(1,0)^T,\ |1\rangle=(0,1)^T\)</span>，<span class="math inline">\(|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2\)</span>。左位为高位，基序为 <span class="math inline">\(00,01,10,11\)</span>。<span class="math inline">\(\dagger\)</span> 表示共轭转置，<span class="math inline">\(\oplus\)</span> 表示异或，<span class="math inline">\(\log\)</span> 以 2 为底。</p>
+<section id="concept" class="level2">
+<h2 class="anchored" data-anchor-id="concept">一　基本概念｜选择题 × 5</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>判断对象</th>
+<th>可以直接用的结论</th>
+<th>易错说法与反例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>① 态与相位</td>
+<td><span class="math inline">\(n\)</span> 比特空间维数 <span class="math inline">\(2^n\)</span>，振幅模平方和为 1。整体相位不影响概率</td>
+<td><span class="math inline">\({\vert}+\rangle,{\vert}-\rangle\)</span> 在 <span class="math inline">\(Z\)</span> 基都各半，在 <span class="math inline">\(X\)</span> 基可完全区分。相同的计算基分布不能确定量子态</td>
+</tr>
+<tr class="even">
+<td>② 算子</td>
+<td>厄米矩阵本征值实，酉矩阵保内积且本征值模为 1。两者都正规</td>
+<td>酉门未必厄米，如 <span class="math inline">\(S=\operatorname{diag}(1,i)\)</span>。<span class="math inline">\(P^2=P\)</span> 还需 <span class="math inline">\(P^\dagger=P\)</span> 才是正交投影</td>
+</tr>
+<tr class="odd">
+<td>③ 测量</td>
+<td>单份已知候选纯态可无失败、无误地识别，当且仅当两两正交。理想投影测量立即重测结果不变</td>
+<td>非正交态可允许“不确定”。POVM 元素只确定概率，无法唯一指定测后态</td>
+</tr>
+<tr class="even">
+<td>④ 纯态与纠缠</td>
+<td>合法密度矩阵半正定、迹为 1。整体纯态有混合的约化态就一定纠缠</td>
+<td>Bell 态整体纯、单边 <span class="math inline">\(I/2\)</span>。一般混态的局部混合不能推出纠缠，如 <span class="math inline">\((I/2)\otimes(I/2)\)</span></td>
+</tr>
+<tr class="odd">
+<td>⑤ 信息与计算</td>
+<td>未知任意态不可完美克隆。一次测量只读到一个结果。封闭系统酉演化可逆</td>
+<td>CNOT 能复制计算基态，却把 <span class="math inline">\({\vert}+0\rangle\)</span> 变为 Bell 态。量子并行不能一次读出全部函数值</td>
+</tr>
+</tbody>
+</table>
+<p><strong>四条假设</strong>　纯态用单位向量表示，封闭演化用酉矩阵，测量用完备的测量算子，复合空间用张量积。独立制备时才可直接把两态相乘。</p>
+<p><strong>符号自查</strong>　<span class="math inline">\(|0\rangle\)</span> 是单位向量，零向量不能代表量子态。<span class="math inline">\(|x\rangle\)</span> 与 <span class="math inline">\(e^{i\gamma}|x\rangle\)</span> 表示同一纯态，但受控门中的相位会影响控制位的干涉。</p>
+<p><strong>常见数字</strong>　传态用 1 对纠缠和 2 个经典比特传 1 个量子比特的态。超密编码用 1 对纠缠和 1 个发送的量子比特传 2 个经典比特。两者均需要通信。<span class="math inline">\(P\subseteq BPP\subseteq BQP\subseteq PSPACE\)</span>，尚不能断言 <span class="math inline">\(NP\subseteq BQP\)</span>。</p>
+</section>
+<section id="二-线性代数计算题-4" class="level2">
+<h2 class="anchored" data-anchor-id="二-线性代数计算题-4">二　线性代数｜计算题 × 4</h2>
+<section id="vec" class="level3">
+<h3 class="anchored" data-anchor-id="vec">2.1　内积、外积、正交化、换基</h3>
+<p><strong>第一步把左矢写出来。</strong> 若 <span class="math inline">\(u=(a,b)^T,\ v=(c,d)^T\)</span>，则</p>
+<p><span class="math display">\[
+\langle u|=(a^*,b^*),\quad
+\langle u|v\rangle=a^*c+b^*d,\quad
+|u\rangle\langle v|=\begin{pmatrix}ac^*&amp;ad^*\\bc^*&amp;bd^*\end{pmatrix}.
+\]</span></p>
+<p><strong>例 1</strong>　<span class="math inline">\(u=(1,i)^T,\ v=(1,-i)^T\)</span>。两者范数都是 <span class="math inline">\(\sqrt2\)</span>，<span class="math inline">\(\langle u|v\rangle=1+(-i)(-i)=0\)</span>。令 <span class="math inline">\(e=u/\sqrt2\)</span>，则</p>
+<p><span class="math display">\[
+P_e=|e\rangle\langle e|=\frac12\begin{pmatrix}1&amp;-i\\ i&amp;1\end{pmatrix},
+\qquad P_eu=u,\quad P_ev=0.
+\]</span></p>
+<ul>
+<li><strong>正交化</strong>　先取 <span class="math inline">\(e_1=u/\|u\|\)</span>，再算 <span class="math inline">\(w=v-e_1\langle e_1|v\rangle\)</span>，<span class="math inline">\(e_2=w/\|w\|\)</span>。若 <span class="math inline">\(w=0\)</span> 则舍去。多列时减掉所有已有方向的投影。</li>
+<li><strong>换基</strong>　新正交归一基按列拼成 <span class="math inline">\(W\)</span>，新坐标 <span class="math inline">\(W^\dagger v\)</span>，新矩阵 <span class="math inline">\(W^\dagger A W\)</span>。已知 <span class="math inline">\(A|j\rangle\)</span> 时，把它依次填进第 <span class="math inline">\(j\)</span> 列。</li>
+<li><strong>★ 外积写矩阵</strong>　<span class="math inline">\(|j\rangle\langle k|\)</span> 只有第 <span class="math inline">\(j\)</span> 行、第 <span class="math inline">\(k\)</span> 列是 1。反过来 <span class="math inline">\(A=\sum_{jk}A_{jk}|j\rangle\langle k|\)</span>。令 <span class="math inline">\(E_{jk}=|j\rangle\langle k|\)</span>，则 <span class="math inline">\(E_{jk}E_{lm}=\delta_{kl}E_{jm}\)</span>。</li>
+</ul>
+</section>
+<section id="eig" class="level3">
+<h3 class="anchored" data-anchor-id="eig">2.2　★ Pauli 矩阵、本征分解、算子判别</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>算子与外积</th>
+<th>矩阵</th>
+<th><span class="math inline">\(+1\)</span> 本征态</th>
+<th><span class="math inline">\(-1\)</span> 本征态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(X=E_{01}+E_{10}\)</span></td>
+<td><span class="math inline">\(\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\)</span></td>
+<td><span class="math inline">\({\vert}+\rangle\)</span></td>
+<td><span class="math inline">\({\vert}-\rangle\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(Y=-iE_{01}+iE_{10}\)</span></td>
+<td><span class="math inline">\(\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}\)</span></td>
+<td><span class="math inline">\(({\vert}0\rangle+i{\vert}1\rangle)/\sqrt2\)</span></td>
+<td><span class="math inline">\(({\vert}0\rangle-i{\vert}1\rangle)/\sqrt2\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(Z=E_{00}-E_{11}\)</span></td>
+<td><span class="math inline">\(\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}\)</span></td>
+<td><span class="math inline">\({\vert}0\rangle\)</span></td>
+<td><span class="math inline">\({\vert}1\rangle\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(H=(X+Z)/\sqrt2\)</span></td>
+<td><span class="math inline">\(\frac1{\sqrt2}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}\)</span></td>
+<td><span class="math inline">\((c,s)^T\)</span></td>
+<td><span class="math inline">\((s,-c)^T\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>这里 <span class="math inline">\(c=\cos(\pi/8),\ s=\sin(\pi/8)\)</span>。表中四个算子均厄米且酉，平方为 <span class="math inline">\(I\)</span>。对每行取两本征态为列，<span class="math inline">\(W^\dagger A W=\operatorname{diag}(1,-1)\)</span>。</p>
+<p><strong>例 2</strong>　求 <span class="math inline">\(A=\begin{pmatrix}2&amp;-i\\i&amp;2\end{pmatrix}\)</span> 的谱分解。</p>
+<ol type="1">
+<li><span class="math inline">\(\det(A-\lambda I)=(2-\lambda)^2-1=0\)</span>，得 <span class="math inline">\(\lambda=3,1\)</span>。</li>
+<li>由首行 <span class="math inline">\((2-\lambda)x-iy=0\)</span>，分别得 <span class="math inline">\(y=ix,-ix\)</span>。归一化后 <span class="math inline">\(u_\pm=(1,\pm i)^T/\sqrt2\)</span>。</li>
+<li><span class="math inline">\(A=3|u_+\rangle\langle u_+|+|u_-\rangle\langle u_-|\)</span>。若求 <span class="math inline">\(\sqrt A\)</span>，只把系数 <span class="math inline">\(3,1\)</span> 换为 <span class="math inline">\(\sqrt3,1\)</span>。验算 <span class="math inline">\(\operatorname{tr}A=4,\ \det A=3\)</span>。</li>
+</ol>
+<p><strong>通用捷径</strong>　二阶矩阵解 <span class="math inline">\(\lambda^2-(\operatorname{tr}A)\lambda+\det A=0\)</span>。正规矩阵可酉对角化，故 <span class="math inline">\(f(A)=\sum_\lambda f(\lambda)P_\lambda\)</span>。简并时 <span class="math inline">\(P_\lambda\)</span> 要加总该空间全部正交归一本征矢的投影。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>题目问</th>
+<th>写出以下检验</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>厄米、酉、正规</td>
+<td>分别验 <span class="math inline">\(A^\dagger=A\)</span>、<span class="math inline">\(A^\dagger A=I\)</span>（方阵）、<span class="math inline">\(AA^\dagger=A^\dagger A\)</span></td>
+</tr>
+<tr class="even">
+<td>半正定、正定</td>
+<td>先验厄米，再验特征值全 <span class="math inline">\(\ge0\)</span> 或全 <span class="math inline">\(&gt;0\)</span>。二阶厄米半正定等价于两个对角元和行列式都非负</td>
+</tr>
+<tr class="odd">
+<td>正交投影、同时对角化</td>
+<td><span class="math inline">\(P^\dagger=P=P^2\)</span>。两个厄米矩阵可同时酉对角化当且仅当 <span class="math inline">\(AB=BA\)</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tensor" class="level3">
+<h3 class="anchored" data-anchor-id="tensor">2.3　★ 张量积、局部门、Hadamard 展开</h3>
+<p><span class="math display">\[
+\binom ab\otimes\binom cd=(ac,ad,bc,bd)^T,\quad
+\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\otimes B=
+\begin{pmatrix}aB&amp;bB\\cB&amp;dB\end{pmatrix}.
+\]</span></p>
+<p>第一位作用 <span class="math inline">\(A\)</span> 写 <span class="math inline">\(A\otimes I\)</span>，第二位写 <span class="math inline">\(I\otimes A\)</span>。<span class="math inline">\((A\otimes B)(C\otimes D)=AC\otimes BD\)</span>。取伴随对各因子分别做，同一条线上的乘积则要倒序。</p>
+<p><strong>例 3</strong>　写 <span class="math inline">\(H^{\otimes2}\)</span> 并求其作用在 <span class="math inline">\(|10\rangle\)</span> 上的结果。按块填矩阵，取第三列。</p>
+<p><span class="math display">\[
+H^{\otimes2}=\frac12
+\begin{pmatrix}
+1&amp;1&amp;1&amp;1\\1&amp;-1&amp;1&amp;-1\\1&amp;1&amp;-1&amp;-1\\1&amp;-1&amp;-1&amp;1
+\end{pmatrix},
+\quad
+H^{\otimes2}|10\rangle=\frac{|00\rangle+|01\rangle-|10\rangle-|11\rangle}{2}.
+\]</span></p>
+<p><strong>推广到 <span class="math inline">\(n\)</span> 位</strong>　由 <span class="math inline">\(H|x_j\rangle=(|0\rangle+(-1)^{x_j}|1\rangle)/\sqrt2\)</span>，展开各位乘积。选取 <span class="math inline">\(|z\rangle\)</span> 时负号指数相加，得到</p>
+<p><span class="math display">\[
+H^{\otimes n}=2^{-n/2}\sum_{x,z}(-1)^{x\cdot z}|z\rangle\langle x|,
+\qquad x\cdot z=\sum_jx_jz_j\bmod 2.
+\]</span></p>
+</section>
+<section id="expo" class="level3">
+<h3 class="anchored" data-anchor-id="expo">2.4　★ 对易、指数、迹与极分解</h3>
+<p><strong>乘法先看次序</strong>　<span class="math inline">\(XY=iZ,\ YZ=iX,\ ZX=iY\)</span>，反序变负。<span class="math inline">\([A,B]=AB-BA\)</span>，<span class="math inline">\(\{A,B\}=AB+BA\)</span>。例如 <span class="math inline">\([X,Y]=2iZ,\ \{X,Y\}=0\)</span>。</p>
+<p><strong>例 4</strong>　求 <span class="math inline">\(e^{it(3X+4Z)}\)</span>。先平方，利用 <span class="math inline">\(XZ+ZX=0\)</span> 得 <span class="math inline">\((3X+4Z)^2=25I\)</span>。令 <span class="math inline">\(P=(3X+4Z)/5\)</span>，因 <span class="math inline">\(P^2=I\)</span>，指数级数按奇偶次拆开得</p>
+<p><span class="math display">\[
+e^{it(3X+4Z)}=\cos(5t)I+i\sin(5t)P
+=\begin{pmatrix}c+4is/5&amp;3is/5\\3is/5&amp;c-4is/5\end{pmatrix},
+\quad c=\cos(5t),\quad s=\sin(5t).
+\]</span></p>
+<p>同理，实单位向量 <span class="math inline">\(\boldsymbol n\)</span> 给出 <span class="math inline">\(P=\boldsymbol n\cdot(X,Y,Z)\)</span>，<span class="math inline">\(P^2=I\)</span>。<strong>若题给的是投影 <span class="math inline">\(Q^2=Q\)</span></strong>，则改用 <span class="math inline">\(e^{tQ}=I+(e^t-1)Q\)</span>。一般不能把 <span class="math inline">\(e^{A+B}\)</span> 拆成 <span class="math inline">\(e^Ae^B\)</span>，对易时可以。</p>
+<p><strong>迹</strong>　<span class="math inline">\(\operatorname{tr}(|u\rangle\langle v|)=\langle v|u\rangle\)</span>，<span class="math inline">\(\operatorname{tr}(ABC)=\operatorname{tr}(BCA)\)</span>，只可循环。<span class="math inline">\(\operatorname{tr}(A\otimes B)=\operatorname{tr}A\,\operatorname{tr}B\)</span>。算子内积为 <span class="math inline">\(\operatorname{tr}(A^\dagger B)\)</span>。</p>
+<p><strong>备用 · 作业 2.50</strong>　右极分解 <span class="math inline">\(A=UJ\)</span>，<span class="math inline">\(J=\sqrt{A^\dagger A}\)</span>。左极分解 <span class="math inline">\(A=KU\)</span>，<span class="math inline">\(K=\sqrt{AA^\dagger}\)</span>。可逆时 <span class="math inline">\(U=AJ^{-1}\)</span>。课件给的矩阵可直接验算</p>
+<p><span class="math display">\[
+A=\begin{pmatrix}1&amp;0\\1&amp;1\end{pmatrix},\quad
+J=\frac1{\sqrt5}\begin{pmatrix}3&amp;1\\1&amp;2\end{pmatrix},\quad
+U=\frac1{\sqrt5}\begin{pmatrix}2&amp;-1\\1&amp;2\end{pmatrix},\quad
+K=\frac1{\sqrt5}\begin{pmatrix}2&amp;1\\1&amp;3\end{pmatrix}.
+\]</span></p>
+<p>二阶半正定 <span class="math inline">\(B\ne0\)</span> 可用 <span class="math inline">\(\sqrt B=(B+\sqrt{\det B}\,I)/\sqrt{\operatorname{tr}B+2\sqrt{\det B}}\)</span>。若求 SVD，取 <span class="math inline">\(A^\dagger A\)</span> 的正交归一本征向量 <span class="math inline">\(v_i\)</span>，<span class="math inline">\(s_i=\sqrt{\lambda_i}\)</span>，正奇异值对应 <span class="math inline">\(w_i=Av_i/s_i\)</span>，补齐基后 <span class="math inline">\(A=W\Sigma V^\dagger\)</span>。奇异方阵可取 <span class="math inline">\(U=WV^\dagger\)</span>。</p>
+</section>
+</section>
+<section id="三-量子力学基本假设计算题-2" class="level2">
+<h2 class="anchored" data-anchor-id="三-量子力学基本假设计算题-2">三　量子力学基本假设｜计算题 × 2</h2>
+<section id="measure" class="level3">
+<h3 class="anchored" data-anchor-id="measure">3.1　★ 求概率、测后态、均值和方差</h3>
+<p><strong>先看题给什么。</strong> 给可观测量 <span class="math inline">\(A\)</span>，先做谱分解 <span class="math inline">\(A=\sum_a aP_a\)</span>，结果是 <span class="math inline">\(a\)</span>，取 <span class="math inline">\(M_a=P_a\)</span>。给正交归一测量基 <span class="math inline">\(|b_j\rangle\)</span>，取 <span class="math inline">\(M_j=|b_j\rangle\langle b_j|\)</span>。给一般测量算子，先验 <span class="math inline">\(\sum_mM_m^\dagger M_m=I\)</span>。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>所求</th>
+<th>纯态 <span class="math inline">\({\vert}\psi\rangle\)</span></th>
+<th>密度矩阵 <span class="math inline">\(\rho\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>先算未归一化结果</td>
+<td><span class="math inline">\(v_m=M_m{\vert}\psi\rangle\)</span></td>
+<td><span class="math inline">\(B_m=M_m\rho M_m^\dagger\)</span></td>
+</tr>
+<tr class="even">
+<td>概率</td>
+<td><span class="math inline">\(p_m=v_m^\dagger v_m\)</span></td>
+<td><span class="math inline">\(p_m=\operatorname{tr}B_m\)</span></td>
+</tr>
+<tr class="odd">
+<td>已知结果且 <span class="math inline">\(p_m&gt;0\)</span></td>
+<td><span class="math inline">\(v_m/\sqrt{p_m}\)</span></td>
+<td><span class="math inline">\(B_m/p_m\)</span></td>
+</tr>
+<tr class="even">
+<td>忘记结果</td>
+<td><span class="math inline">\(\sum_m v_mv_m^\dagger\)</span></td>
+<td><span class="math inline">\(\sum_m B_m\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>例 5</strong>　<span class="math inline">\(|\psi\rangle=(\sqrt3|0\rangle+i|1\rangle)/2\)</span>，测 <span class="math inline">\(Y\)</span>。从 2.2 取 <span class="math inline">\(|y_\pm\rangle=(|0\rangle\pm i|1\rangle)/\sqrt2\)</span>，左矢中的 <span class="math inline">\(i\)</span> 要变号。</p>
+<p><span class="math display">\[
+\langle y_\pm|\psi\rangle=\frac{\sqrt3\pm1}{2\sqrt2},
+\quad p_\pm=\frac{2\pm\sqrt3}{4},
+\quad \langle Y\rangle=p_+-p_-=\frac{\sqrt3}{2}.
+\]</span></p>
+<p>测得 <span class="math inline">\(\pm1\)</span> 后为 <span class="math inline">\(|y_\pm\rangle\)</span>，相差整体相位等价。<span class="math inline">\(Y^2=I\)</span>，故方差 <span class="math inline">\(1-3/4=1/4\)</span>，标准差 <span class="math inline">\(1/2\)</span>。再测 <span class="math inline">\(Z\)</span> 时两结果各半，先得 <span class="math inline">\(Y=+1\)</span> 再得 <span class="math inline">\(Z=+1\)</span> 的联合概率为 <span class="math inline">\(p_+/2\)</span>。</p>
+<ul>
+<li><strong>换成 <span class="math inline">\(X\)</span> 基</strong>　对 <span class="math inline">\(\alpha|0\rangle+\beta|1\rangle\)</span>，<span class="math inline">\(p_\pm=|\alpha\pm\beta|^2/2\)</span>。测 <span class="math inline">\(Y\)</span> 基则为 <span class="math inline">\(|\alpha\mp i\beta|^2/2\)</span>。先加振幅再取模平方。</li>
+<li><strong>一般统计量</strong>　<span class="math inline">\(\langle A\rangle=\sum_a a\,p_a=\operatorname{tr}(\rho A)\)</span>，<span class="math inline">\(\operatorname{Var}(A)=\langle A^2\rangle-\langle A\rangle^2\)</span>，<span class="math inline">\(\Delta A=\sqrt{\operatorname{Var}(A)}\)</span>。不确定性关系为 <span class="math inline">\(\Delta A\Delta B\ge|\langle[A,B]\rangle|/2\)</span>。</li>
+<li><strong>★ 沿方向测量</strong>　实单位向量 <span class="math inline">\(\boldsymbol n\)</span>，<span class="math inline">\(A=\boldsymbol n\cdot\boldsymbol\sigma\)</span>，<span class="math inline">\(\boldsymbol\sigma=(X,Y,Z)\)</span>。<span class="math inline">\(A^2=I\)</span> 且迹为 0，故两个本征值分别为 <span class="math inline">\(+1,-1\)</span>。<span class="math inline">\(P_\pm=(I\pm A)/2\)</span>，代入即得 <span class="math inline">\(P_\pm^2=P_\pm,\ AP_\pm=\pm P_\pm\)</span>。</li>
+<li><strong>先演化后测量</strong>　先求 <span class="math inline">\(U|\psi\rangle\)</span> 或 <span class="math inline">\(U\rho U^\dagger\)</span>。时间无关的哈密顿量 <span class="math inline">\(\mathcal H\)</span> 对应 <span class="math inline">\(U=e^{-i\mathcal Ht/\hbar}\)</span>，按 2.4 计算。连续两次测量的联合算子按先右后左写成 <span class="math inline">\(M_mL_l\)</span>。</li>
+</ul>
+<p><strong>★ 出现“构造测量区分两态”时</strong></p>
+<ol type="1">
+<li>两态正交，取各自投影，维数有余则加补投影。若能完美区分，则每个结果 <span class="math inline">\(m\)</span> 至少排除一个输入，因此 <span class="math inline">\(\langle u|v\rangle=\sum_m\langle u|M_m^\dagger M_m|v\rangle=0\)</span>。非正交就矛盾。</li>
+<li>允许“不确定”时，对两个不同的单比特纯态取 <span class="math inline">\(E_u=\tfrac12|v^\perp\rangle\langle v^\perp|,\ E_v=\tfrac12|u^\perp\rangle\langle u^\perp|\)</span>，<span class="math inline">\(E_?=I-E_u-E_v\)</span>。各前项至多 <span class="math inline">\(I/2\)</span>，故余项半正定。<span class="math inline">\(E_u\)</span> 对 <span class="math inline">\(v\)</span> 概率为 0，测到它即可判 <span class="math inline">\(u\)</span>。两态各自的成功率为 <span class="math inline">\((1-|\langle u|v\rangle|^2)/2\)</span>。</li>
+<li>这也给出非投影测量，因为 <span class="math inline">\(E_u^2=E_u/2\)</span>。题给 POVM 元素 <span class="math inline">\(E_m\)</span> 时用 <span class="math inline">\(p_m=\operatorname{tr}(\rho E_m)\)</span>。若要求构造一套测量算子，可取 <span class="math inline">\(M_m=\sqrt{E_m}\)</span>。</li>
+</ol>
+</section>
+<section id="rho" class="level3">
+<h3 class="anchored" data-anchor-id="rho">3.2　★ 密度矩阵、Bloch 向量、偏迹与纠缠</h3>
+<p><strong>分清输入。</strong> 给系综时算 <span class="math inline">\(\rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|\)</span>，给叠加态时先写整个列向量再乘共轭转置。检验顺序为厄米、迹 1、半正定。合法态满足 <span class="math inline">\(1/d\le\operatorname{tr}\rho^2\le1\)</span>，等于 1 当且仅当纯态。</p>
+<p><strong>快速例子</strong>　等概率混合 <span class="math inline">\(|0\rangle,|1\rangle\)</span> 得 <span class="math inline">\(I/2\)</span>，等概率混合 <span class="math inline">\(|+\rangle,|-\rangle\)</span> 也得 <span class="math inline">\(I/2\)</span>。同一密度矩阵对应的制备方式可以不同。</p>
+<p><strong>例 6</strong>　<span class="math inline">\(|\psi\rangle=(|00\rangle+i|01\rangle+|11\rangle)/\sqrt3\)</span>。题问测第一位、求两边约化态、判纠缠。</p>
+<ol type="1">
+<li>第一位为 0 的概率为 <span class="math inline">\(2/3\)</span>，联合测后态为 <span class="math inline">\((|00\rangle+i|01\rangle)/\sqrt2\)</span>。第一位为 1 的概率为 <span class="math inline">\(1/3\)</span>，测后为 <span class="math inline">\(|11\rangle\)</span>。</li>
+<li>按第一位分行、第二位分列填系数矩阵 <span class="math inline">\(C\)</span>。由 <span class="math inline">\((\rho_A)_{ik}=\sum_j C_{ij}C_{kj}^*\)</span>，同理求 <span class="math inline">\(\rho_B\)</span>。</li>
+</ol>
+<p><span class="math display">\[
+C=\frac1{\sqrt3}\begin{pmatrix}1&amp;i\\0&amp;1\end{pmatrix},\quad
+\rho_A=CC^\dagger=\frac13\begin{pmatrix}2&amp;i\\-i&amp;1\end{pmatrix},\quad
+\rho_B=C^T C^*=\frac13\begin{pmatrix}1&amp;-i\\i&amp;2\end{pmatrix}.
+\]</span></p>
+<ol start="3" type="1">
+<li><span class="math inline">\(\det C=1/3\ne0\)</span>，故整体纯态纠缠。交叉检查 <span class="math inline">\(\operatorname{tr}\rho_A^2=1-2\det\rho_A=7/9&lt;1\)</span>。核对符号时单算右上角 <span class="math inline">\((\rho_B)_{01}=C_{00}C_{01}^*+C_{10}C_{11}^*=-i/3\)</span>。</li>
+</ol>
+<p><strong>直接给 <span class="math inline">\(4\times4\)</span> 密度矩阵时</strong>，按第一位分成四个 <span class="math inline">\(2\times2\)</span> 块。留第一位就对各块取迹，留第二位就加两个对角块。</p>
+<p><span class="math display">\[
+\rho_{AB}=\begin{pmatrix}B_{00}&amp;B_{01}\\B_{10}&amp;B_{11}\end{pmatrix}
+\ \Longrightarrow\
+\rho_A=\begin{pmatrix}\operatorname{tr}B_{00}&amp;\operatorname{tr}B_{01}\\
+\operatorname{tr}B_{10}&amp;\operatorname{tr}B_{11}\end{pmatrix},
+\quad \rho_B=B_{00}+B_{11}.
+\]</span></p>
+<p><strong>★ Bloch 球作业 2.72</strong>　比对 <span class="math inline">\(\rho=(I+\boldsymbol r\cdot\boldsymbol\sigma)/2\)</span> 的矩阵元，直接读出</p>
+<p><span class="math display">\[
+\rho=\begin{pmatrix}a&amp;z\\z^*&amp;1-a\end{pmatrix}
+\ \Longrightarrow\
+\boldsymbol r=(2\operatorname{Re}z,-2\operatorname{Im}z,2a-1),\qquad
+p_\pm=\frac{1\pm\boldsymbol r\cdot\boldsymbol n}{2}.
+\]</span></p>
+<p>由 3.1 得本征值 <span class="math inline">\((1\pm\|\boldsymbol r\|)/2\)</span>，故合法当且仅当 <span class="math inline">\(\|\boldsymbol r\|\le1\)</span>，纯度 <span class="math inline">\((1+\|\boldsymbol r\|^2)/2\)</span>。<span class="math inline">\(I/2\)</span> 对应球心，纯态在球面。把 <span class="math inline">\(\cos(\theta/2)|0\rangle+e^{i\phi}\sin(\theta/2)|1\rangle\)</span> 代入得 <span class="math inline">\((\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)\)</span>。例 6 中 <span class="math inline">\(\rho_A\)</span> 的向量为 <span class="math inline">\((0,-2/3,1/3)\)</span>。</p>
+<p><strong>★ 判纯态可分</strong>　<span class="math inline">\(a|00\rangle+b|01\rangle+c|10\rangle+d|11\rangle\)</span> 可分当且仅当 <span class="math inline">\(ad-bc=0\)</span>，因为乘积态系数矩阵秩为 1。<span class="math inline">\(|\Phi^+\rangle\)</span> 的 <span class="math inline">\(ad-bc=1/2\)</span>，故不可分。一般混态不能套此判据。</p>
+</section>
+</section>
+<section id="四-基本量子线路简答题-2" class="level2">
+<h2 class="anchored" data-anchor-id="四-基本量子线路简答题-2">四　基本量子线路｜简答题 × 2</h2>
+<section id="gate" class="level3">
+<h3 class="anchored" data-anchor-id="gate">4.1　读图、化简、证明两条线路等价</h3>
+<p><strong>答题顺序</strong>　先标控制位、目标位和初态。沿图从左到右逐步写态，先 <span class="math inline">\(A\)</span> 后 <span class="math inline">\(B\)</span> 的总矩阵是 <span class="math inline">\(BA\)</span>。要证两线路相等，验遍计算基输入再用线性性推广。仅验证 <span class="math inline">\(|00\rangle\)</span> 不够，各输入若带不同相位也不能忽略。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>图中元素</th>
+<th>直接写下的作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(X,Y,Z,H\)</span></td>
+<td>见 2.2。<span class="math inline">\(X\)</span> 交换振幅，<span class="math inline">\(Z\)</span> 给 1 分量变号，<span class="math inline">\(Y{\vert}a\rangle=i(-1)^a{\vert}1-a\rangle\)</span>，<span class="math inline">\(H\)</span> 将两振幅变成和、差再除 <span class="math inline">\(\sqrt2\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(S,T,R_j\)</span></td>
+<td>均给 1 分量乘相位，依次为 <span class="math inline">\(i,e^{i\pi/4},e^{2\pi i/2^j}\)</span>。<span class="math inline">\(T^2=S,\ S^2=Z\)</span></td>
+</tr>
+<tr class="odd">
+<td>实心控制点、空心控制点</td>
+<td>分别在控制位为 1、0 时施门。上控下靶时 <span class="math inline">\(C(U)=E_{00}\otimes I+E_{11}\otimes U\)</span></td>
+</tr>
+<tr class="even">
+<td>CNOT、Toffoli</td>
+<td><span class="math inline">\({\vert}a,b\rangle\mapsto{\vert}a,b\oplus a\rangle\)</span>，<span class="math inline">\({\vert}a,b,c\rangle\mapsto{\vert}a,b,c\oplus ab\rangle\)</span>。取 <span class="math inline">\(c=0\)</span> 可算 AND</td>
+</tr>
+<tr class="odd">
+<td>SWAP</td>
+<td>依次做 CNOT <span class="math inline">\(1\to2,\ 2\to1,\ 1\to2\)</span>，得到 <span class="math inline">\((a,b)\to(a,a\oplus b)\to(b,a\oplus b)\to(b,a)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>★ 证明 4.7　为何 <span class="math inline">\(XR_y(\theta)X=R_y(-\theta)\)</span>？</strong>　<span class="math inline">\(XY=-YX\)</span> 且 <span class="math inline">\(X^2=I\)</span>，所以 <span class="math inline">\(XYX=-Y\)</span>。代入 <span class="math inline">\(R_y(\theta)=\cos(\theta/2)I-i\sin(\theta/2)Y\)</span>，夹上两个 <span class="math inline">\(X\)</span> 只改变正弦项符号，即得结论。</p>
+<p><strong>★ 证明 4.18　为何受控 <span class="math inline">\(Z\)</span> 可交换控制与目标？</strong>　上控下靶作用为 <span class="math inline">\(|ab\rangle\mapsto(-1)^{ab}|ab\rangle\)</span>，反向为 <span class="math inline">\((-1)^{ba}|ab\rangle\)</span>。两者都只给 <span class="math inline">\(|11\rangle\)</span> 变号，矩阵都是 <span class="math inline">\(\operatorname{diag}(1,1,1,-1)\)</span>。CNOT 方向不同，反转可在门前后各施 <span class="math inline">\(H\otimes H\)</span>。</p>
+<p><strong>遇到门分解</strong>　<span class="math inline">\(HXH=Z,\ HZH=X,\ HYH=-Y\)</span>。任意单比特酉门可写 <span class="math inline">\(U=e^{i\alpha}R_z(\beta)R_y(\gamma)R_z(\delta)\)</span>，其中 <span class="math inline">\(R_j(\eta)=e^{-i\eta\sigma_j/2}\)</span>（<span class="math inline">\(j=x,y,z\)</span>）。若已给 <span class="math inline">\(U=e^{i\alpha}AXBXC,\ ABC=I\)</span>，目标线依次放 <span class="math inline">\(C\)</span>、CNOT、<span class="math inline">\(B\)</span>、CNOT、<span class="math inline">\(A\)</span>。控制为 0 时合成 <span class="math inline">\(I\)</span>，为 1 时合成 <span class="math inline">\(e^{-i\alpha}U\)</span>，控制线再补 <span class="math inline">\(\operatorname{diag}(1,e^{i\alpha})\)</span>。</p>
+<p><strong>若要直接搭建受控门</strong>　上式的 <span class="math inline">\(A,B,C\)</span> 可取 <span class="math inline">\(A=R_z(\beta)R_y(\gamma/2)\)</span>，<span class="math inline">\(B=R_y(-\gamma/2)R_z(-(\beta+\delta)/2)\)</span>，<span class="math inline">\(C=R_z((\delta-\beta)/2)\)</span>。</p>
+<p><strong>遇到原理题</strong>　任意单比特门加 CNOT 精确通用，<span class="math inline">\(H,T,\mathrm{CNOT}\)</span> 忽略整体相位后近似通用。逆线路按倒序逐门取伴随。中途测量若只用于经典控制，可保留量子记录作相干控制，末尾再测。丢弃某系统与测后忘记结果，对其余系统的统计相同。</p>
+</section>
+<section id="bell" class="level3">
+<h3 class="anchored" data-anchor-id="bell">4.2　Bell 制备、隐形传态、超密编码</h3>
+<p><strong>制备与读出</strong>　先对第一位施 <span class="math inline">\(H\)</span>，再 <span class="math inline">\(\mathrm{CNOT}_{1\to2}\)</span>，输入 <span class="math inline">\(|ab\rangle\)</span> 得</p>
+<p><span class="math display">\[
+|\beta_{ab}\rangle=\frac{|0,b\rangle+(-1)^a|1,1\oplus b\rangle}{\sqrt2}.
+\]</span></p>
+<p>编号 <span class="math inline">\(00,01,10,11\)</span> 依次是 <span class="math inline">\(\Phi^+,\Psi^+,\Phi^-,\Psi^-\)</span>。<span class="math inline">\(\Phi\)</span> 表示两位相同，<span class="math inline">\(\Psi\)</span> 表示不同。解码按相反顺序，先 CNOT 后 <span class="math inline">\(H_1\)</span>，测得 <span class="math inline">\(ab\)</span>。</p>
+<p><strong>隐形传态怎么答</strong>　初态 <span class="math inline">\(|\psi\rangle_1|\Phi^+\rangle_{23}\)</span>，Alice 对 1、2 做上述解码，Bob 持第 3 位。测量前的态为</p>
+<p><span class="math display">\[
+\frac12\bigl(|00\rangle|\psi\rangle+|01\rangle X|\psi\rangle+
+|10\rangle Z|\psi\rangle+|11\rangle XZ|\psi\rangle\bigr).
+\]</span></p>
+<p>Alice 的四种结果各占 <span class="math inline">\(1/4\)</span>。她发送 <span class="math inline">\(m_1m_2\)</span>，Bob 先按 <span class="math inline">\(m_2\)</span> 做 <span class="math inline">\(X\)</span>，再按 <span class="math inline">\(m_1\)</span> 做 <span class="math inline">\(Z\)</span>。纠正矩阵依次为 <span class="math inline">\(I,X,Z,ZX\)</span>。原态已被测量，Bob 收消息前的约化态为 <span class="math inline">\(I/2\)</span>，故无法超光速通信。</p>
+<p><strong>超密编码怎么答</strong>　共享 <span class="math inline">\(\Phi^+\)</span>，按 0104 的消息顺序，Alice 对消息 <span class="math inline">\(00,01,10,11\)</span> 分别施 <span class="math inline">\(I,Z,X,ZX\)</span>，发送自己的一位，Bob 做 Bell 解码。消息 <span class="math inline">\(uv\)</span> 的原始读数为 <span class="math inline">\(vu\)</span>，交换顺序即可。消息 <span class="math inline">\(01\)</span> 对应 <span class="math inline">\(\Phi^-\)</span>，Bell 编号为 <span class="math inline">\(10\)</span>。</p>
+<p><strong>不可克隆证明</strong>　若同一酉门可克隆两态，保内积给出 <span class="math inline">\(s=s^2\)</span>，其中 <span class="math inline">\(s=\langle u|v\rangle\)</span>。取 <span class="math inline">\(0&lt;|s|&lt;1\)</span> 即矛盾。</p>
+</section>
+</section>
+<section id="五-复杂量子线路简答题-1" class="level2">
+<h2 class="anchored" data-anchor-id="五-复杂量子线路简答题-1">五　复杂量子线路｜简答题 × 1</h2>
+<p><strong>认图后写四点</strong>　任务与输入 → 关键门如何改变振幅或相位 → 测哪个寄存器、如何解释读数 → 查询次数或成功条件。先看下表识别图形。若题目把多重控制门或传态列入复杂线路，回查 4.1、4.2。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>线路特征</th>
+<th>对应问题</th>
+<th>结尾应写什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(H\)</span>、<span class="math inline">\(U_f\)</span>、<span class="math inline">\(H\)</span>，末位由 <span class="math inline">\({\vert}1\rangle\)</span> 出发</td>
+<td>5.1 Deutsch–Jozsa</td>
+<td>全零判常数，须有承诺</td>
+</tr>
+<tr class="even">
+<td>阶梯状 <span class="math inline">\(H\)</span> 与受控相位，末尾交换</td>
+<td>5.2 QFT</td>
+<td>正负号、归一化、位序</td>
+</tr>
+<tr class="odd">
+<td>受控 <span class="math inline">\(U^{2^j}\)</span> 接逆 QFT</td>
+<td>5.3 相位估计</td>
+<td><span class="math inline">\(m/2^t\)</span> 为归一化相位</td>
+</tr>
+<tr class="even">
+<td>模幂寄存器、逆 QFT、连分数</td>
+<td>5.4 求阶</td>
+<td>约分分母须验证</td>
+</tr>
+<tr class="odd">
+<td>反复标记、扩散，或对 <span class="math inline">\(G\)</span> 估相位</td>
+<td>5.5 搜索、计数</td>
+<td>测候选或由角度算解数</td>
+</tr>
+</tbody>
+</table>
+<section id="oracle" class="level3">
+<h3 class="anchored" data-anchor-id="oracle">5.1　可逆黑箱、相位反冲与 Deutsch–Jozsa</h3>
+<p><span class="math inline">\(U_f|x,y\rangle=|x,y\oplus f(x)\rangle\)</span>。目标位 <span class="math inline">\(|-\rangle\)</span> 是 <span class="math inline">\(X\)</span> 的 <span class="math inline">\(-1\)</span> 本征态，所以 <span class="math inline">\(U_f|x,-\rangle=(-1)^{f(x)}|x,-\rangle\)</span>。若误用 <span class="math inline">\(|+\rangle\)</span>，输出不含 <span class="math inline">\(f\)</span> 的信息。可逆计算产生的辅助数据应在写出答案后逆计算清除，以免干扰后续干涉。</p>
+<p>从 <span class="math inline">\(|0^n\rangle|1\rangle\)</span> 出发，全部施 <span class="math inline">\(H\)</span>，调用一次 <span class="math inline">\(U_f\)</span>，对前 <span class="math inline">\(n\)</span> 位再施 <span class="math inline">\(H\)</span>。全零振幅为 <span class="math inline">\(2^{-n}\sum_x(-1)^{f(x)}\)</span>。在常数或平衡的承诺下，全零振幅在常数情形为 <span class="math inline">\(\pm1\)</span>，平衡情形为 0。量子查询 1 次，经典确定性最坏 <span class="math inline">\(2^{n-1}+1\)</span> 次。<span class="math inline">\(n=1\)</span> 即 Deutsch，读数为 <span class="math inline">\(f(0)\oplus f(1)\)</span>。</p>
+</section>
+<section id="qft" class="level3">
+<h3 class="anchored" data-anchor-id="qft">5.2　★ 三比特 QFT 的定义、矩阵与画图</h3>
+<p><span class="math display">\[
+F_N|j\rangle=\frac1{\sqrt N}\sum_{k=0}^{N-1}e^{2\pi ijk/N}|k\rangle,\qquad
+(F_8)_{kj}=\omega^{kj\bmod8}/\sqrt8,\quad\omega=e^{i\pi/4}.
+\]</span></p>
+<p><strong>以下填的是指数</strong>，答题时把表中每个 <span class="math inline">\(a\)</span> 写成 <span class="math inline">\(\omega^a\)</span>，其中 0 写成 1，整体乘 <span class="math inline">\(1/\sqrt8\)</span>。第 <span class="math inline">\(k\)</span> 行从 0 起每次加 <span class="math inline">\(k\)</span> 再模 8。</p>
+<p><span class="math display">\[
+\begin{pmatrix}
+0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0&amp;0\\
+0&amp;1&amp;2&amp;3&amp;4&amp;5&amp;6&amp;7\\
+0&amp;2&amp;4&amp;6&amp;0&amp;2&amp;4&amp;6\\
+0&amp;3&amp;6&amp;1&amp;4&amp;7&amp;2&amp;5\\
+0&amp;4&amp;0&amp;4&amp;0&amp;4&amp;0&amp;4\\
+0&amp;5&amp;2&amp;7&amp;4&amp;1&amp;6&amp;3\\
+0&amp;6&amp;4&amp;2&amp;0&amp;6&amp;4&amp;2\\
+0&amp;7&amp;6&amp;5&amp;4&amp;3&amp;2&amp;1
+\end{pmatrix}
+\]</span></p>
+<p><strong>画图时按列从左到右抄</strong>，同列控制点与门之间画竖线，最后一列两个叉相连。<span class="math inline">\(R_2=S,\ R_3=T\)</span>。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>线路</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第 1 位（高）</td>
+<td><span class="math inline">\(H\)</span></td>
+<td><span class="math inline">\(R_2\)</span></td>
+<td><span class="math inline">\(R_3\)</span></td>
+<td></td>
+<td></td>
+<td></td>
+<td><span class="math inline">\(\times\)</span></td>
+</tr>
+<tr class="even">
+<td>第 2 位</td>
+<td></td>
+<td><span class="math inline">\(\bullet\)</span></td>
+<td></td>
+<td><span class="math inline">\(H\)</span></td>
+<td><span class="math inline">\(R_2\)</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>第 3 位（低）</td>
+<td></td>
+<td></td>
+<td><span class="math inline">\(\bullet\)</span></td>
+<td></td>
+<td><span class="math inline">\(\bullet\)</span></td>
+<td><span class="math inline">\(H\)</span></td>
+<td><span class="math inline">\(\times\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>末尾交换使输出恢复标准位序。逆 QFT 倒序且相位门取伴随。<span class="math inline">\(n\)</span> 位精确 QFT 有 <span class="math inline">\(n\)</span> 个 <span class="math inline">\(H\)</span>、<span class="math inline">\(n(n-1)/2\)</span> 个受控相位和 <span class="math inline">\(\lfloor n/2\rfloor\)</span> 个交换门，规模 <span class="math inline">\(O(n^2)\)</span>，不能一次读出全部振幅。</p>
+</section>
+<section id="qpe" class="level3">
+<h3 class="anchored" data-anchor-id="qpe">5.3　★ 相位估计 QPE 与本征空间测量</h3>
+<p>设 <span class="math inline">\(U|u\rangle=e^{2\pi i\varphi}|u\rangle\)</span>，<span class="math inline">\(Q=2^t\)</span>。首寄存器 <span class="math inline">\(|0^t\rangle\)</span> 施 <span class="math inline">\(H^{\otimes t}\)</span>，每位控制相应权重的幂。对 <span class="math inline">\(j=\sum_{l=0}^{t-1}j_l2^l\)</span>，各门连乘为 <span class="math inline">\(\prod_l U^{j_l2^l}=U^j\)</span>。这一步对任意目标态成立。输入本征态时得到</p>
+<p><span class="math display">\[
+\frac1{\sqrt Q}\sum_{j=0}^{Q-1}e^{2\pi ij\varphi}|j\rangle|u\rangle.
+\]</span></p>
+<p>首寄存器逆 QFT，测得 <span class="math inline">\(m\)</span>，估计 <span class="math inline">\(\varphi\approx m/Q\)</span>。若 <span class="math inline">\(Q\varphi\)</span> 为整数则必得该整数，如 <span class="math inline">\(t=3,\varphi=5/8\)</span> 得 <span class="math inline">\(101\)</span>。共 <span class="math inline">\(t\)</span> 个受控幂，若逐次重复受控 <span class="math inline">\(U\)</span> 则需 <span class="math inline">\(2^t-1\)</span> 次。误差至多 <span class="math inline">\(2^{-\ell}\)</span>、失败概率至多 <span class="math inline">\(\varepsilon\)</span> 的充分选择为 <span class="math inline">\(t=\ell+\lceil\log(2+1/(2\varepsilon))\rceil\)</span>，相位按模 1 计。</p>
+<p><strong>★ 只有 <span class="math inline">\(\pm1\)</span> 本征值时</strong>　辅助位 <span class="math inline">\(|0\rangle\)</span> 依次经 <span class="math inline">\(H\)</span>、受控 <span class="math inline">\(U\)</span>、<span class="math inline">\(H\)</span>。联合态为 <span class="math inline">\(|0\rangle(I+U)|\psi\rangle/2+|1\rangle(I-U)|\psi\rangle/2\)</span>。测得 0 或 1 分别投影到正、负本征空间，概率取对应分量范数平方。</p>
+</section>
+<section id="shor" class="level3">
+<h3 class="anchored" data-anchor-id="shor">5.4　★ 求阶与 Shor 算法</h3>
+<p>对互素的 <span class="math inline">\(a,N\)</span>，阶 <span class="math inline">\(r\)</span> 是使 <span class="math inline">\(a^r\equiv1\pmod N\)</span> 的最小正整数。模乘 <span class="math inline">\(U_a|y\rangle=|ay\bmod N\rangle\)</span> 在 <span class="math inline">\(0\le y&lt;N\)</span> 上是置换，其余基态保持不变。用 QPE 估计本征相位 <span class="math inline">\(s/r\)</span>。</p>
+<p><strong>★ 为何目标寄存器可从 <span class="math inline">\(|1\rangle\)</span> 开始？</strong>　令 <span class="math inline">\(|u_s\rangle=r^{-1/2}\sum_{j=0}^{r-1}e^{-2\pi isj/r}|a^j\bmod N\rangle\)</span>。将下式左边展开，<span class="math inline">\(j\)</span> 项系数为 <span class="math inline">\(r^{-1}\sum_s e^{2\pi is(k-j)/r}\)</span>，只有 <span class="math inline">\(j\equiv k\pmod r\)</span> 时为 1，其余为 0。因此</p>
+<p><span class="math display">\[
+\frac1{\sqrt r}\sum_{s=0}^{r-1}e^{2\pi isk/r}|u_s\rangle=|a^k\bmod N\rangle.
+\]</span></p>
+<p>取 <span class="math inline">\(k=0\)</span> 即得各本征态的等幅叠加。把测量值 <span class="math inline">\(m/2^t\)</span> 作连分数展开，约分后分母可能只是真阶的因子。若得到真阶且 <span class="math inline">\(r\)</span> 偶、<span class="math inline">\(z=a^{r/2}\not\equiv-1\pmod N\)</span>，则 <span class="math inline">\(z^2\equiv1\)</span> 且 <span class="math inline">\(z\not\equiv1\)</span>，故可由 <span class="math inline">\(\gcd(z\pm1,N)\)</span> 得非平凡因子。例 <span class="math inline">\(N=15,a=7,r=4\)</span>，<span class="math inline">\(z=4\)</span>，得 3 和 5。</p>
+</section>
+<section id="grover" class="level3">
+<h3 class="anchored" data-anchor-id="grover">5.5　Grover 搜索与量子计数</h3>
+<p><span class="math inline">\(N\)</span> 项中有 <span class="math inline">\(M\)</span> 个解。先制备均匀态 <span class="math inline">\(|s\rangle\)</span>，每轮先用 <span class="math inline">\(O\)</span> 给解变号，再用 <span class="math inline">\(D=2|s\rangle\langle s|-I\)</span> 将各振幅 <span class="math inline">\(a_x\)</span> 变为 <span class="math inline">\(2\bar a-a_x\)</span>，其中 <span class="math inline">\(\bar a\)</span> 是变号后的振幅均值。两次反射使状态向解方向旋转。</p>
+<p><span class="math display">\[
+G=DO,\qquad \sin^2(\theta/2)=M/N,\qquad
+p_k=\sin^2((2k+1)\theta/2).
+\]</span></p>
+<p><span class="math inline">\(0&lt;M\le N/2\)</span> 时取最接近 <span class="math inline">\(\pi/(2\theta)-1/2\)</span> 的非负整数，<span class="math inline">\(M\ll N\)</span> 时约为 <span class="math inline">\((\pi/4)\sqrt{N/M}\)</span>。过多迭代未必更好。例 <span class="math inline">\(N=4\)</span> 且唯一解为 <span class="math inline">\(11\)</span>，标记后振幅 <span class="math inline">\((1,1,1,-1)/2\)</span>，均值 <span class="math inline">\(1/4\)</span>，扩散后为 <span class="math inline">\((0,0,0,1)\)</span>。</p>
+<p><strong>计数</strong>　对 <span class="math inline">\(G\)</span> 做 QPE，两个相位为 <span class="math inline">\(\theta/(2\pi)\)</span> 和 <span class="math inline">\(1-\theta/(2\pi)\)</span>，均给出 <span class="math inline">\(M=N\sin^2(\pi\varphi)\)</span>。若扩容则用实际空间大小。受控 <span class="math inline">\(-G\)</span> 会使相位平移 <span class="math inline">\(1/2\)</span>，须先扣除。无结构单解搜索下界为 <span class="math inline">\(\Omega(\sqrt N)\)</span>，所以 Grover 在查询次数上达到最优量级。</p>
+<hr>
+<p><strong>交卷前核对</strong>　bra 取共轭了吗？本征向量归一化了吗？概率和为 1 吗？态矢除 <span class="math inline">\(\sqrt p\)</span>、密度矩阵除 <span class="math inline">\(p\)</span> 了吗？控制位和门序对吗？QPE 的归一化相位换成弧度时乘 <span class="math inline">\(2\pi\)</span> 了吗？</p>
+<p><strong>作业回查</strong>　2.1–2.2 见 0101 第 24 页，2.3–2.4 见 0102 第 23 页。3.1–3.2 见 0103、0104 各第 21 页和 0105 第 22 页。4.1 见 0201 第 25 页。5.2–5.4 依次见 0202 第 23 页、0203 第 21 页、0204 第 23 页。</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lzoi-zjx\.github\.io\/Seme2627\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"可滚动的代码","output":"可滚动的输出"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
